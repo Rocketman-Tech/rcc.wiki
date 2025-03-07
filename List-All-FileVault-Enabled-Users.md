@@ -15,6 +15,9 @@ result=$(rocketman ListAllFileVaultEnabledUsers 2>&1)
 # Check for errors or empty output
 if [[ $? -ne 0 || -z "$result" ]]; then
     result="Rocketman tool failed or returned no output"
+else
+    # Extract text following the last ']'
+    result="${result##*\]}"
 fi
 
 echo "<result>$result</result>"
