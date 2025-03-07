@@ -1,4 +1,4 @@
-Tools that use swiftDialog (such as [Temporary Admin](https://github.com/Rocketman-Tech/rcc/wiki/Temporary-Admin)) now support an additional argument: `--dialogArgs`.
+Tools that use swiftDialog (such as [Temporary Admin](./Temporary-Admin)) now support an additional argument: `--dialogArgs`.
 
 **Usage:**
 Append `--dialogArgs` to the end of your command, followed by any additional swiftDialog options. For example:

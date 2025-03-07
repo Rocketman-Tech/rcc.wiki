@@ -35,4 +35,4 @@ Refer to the screenshot below for an example setup in the Jamf Pro interface:
 ---
 
 ## 4. Launch a Tool!
-➡️ [Learn how](https://github.com/Rocketman-Tech/rcc/wiki/How-to-Launch-a-Tool)
+➡️ [Learn how](./How-to-Launch-a-Tool)
