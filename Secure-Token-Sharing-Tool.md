@@ -3,18 +3,66 @@ Formerly called `FileVault User Enablement`
 The **Secure Token Sharing** Tool allows Jamf Admins to grant a secure token to a user in a variety of ways.
 
 ## Quick Start
+Using this example setup, the tool will grant the LAPS backdoor admin account created through the BreakGlassAdmin tool a secure token by prompting the logged in user (the secure token holder) for their password. In order to set this up you will need a: 
 
-### Example Command
+- Configuration Profile
+- Policy
+- Extension Attribute
 
+### Example Configuration Profile
+
+Below is a Managed PLIST that can be deployed through a Configuration Profile to the following domain: `tech.rocketman.securetokensharingtool`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>secureTokenHolder</key>
+    <array>
+      <string>PromptUser</string>
+    </array>
+    <key>grantSecureToken</key>
+    <array>
+      <string>LAPS</string>
+    </array>
+    <key>LAPSUsername</key>
+    <string>breakglass</string>
+    <key>dialogTitle</key>
+    <string>Secure Token Grant</string>
+    <key>dialogText</key>
+    <string>Please enter your password to grant a secure token.</string>
+  </dict>
+</plist>
+```
+### Example Policy
+When setting up the **Launch a Tool Script** in Jamf Pro, use the following script parameters:
+
+#### Jamf Pro Script Parameters
+
+- **Parameter 4** (Global Options and Tool Name): `SecureTokenSharing`
+
+### Example Extension Attribute
+In order to see if the command was successful, deploy this extension attribute to get a list of all FileVault Enabled Users:
+
+#### Jamf Extension Attribute Script
 ```bash
-rocketman SecureTokenSharingTool \
-  --secureTokenHolder dXNlcm5hbWU6cGFzc3dvcmQ= PromptUser \
-  --grantSecureToken dXNlcm5hbWU6cGFzc3dvcmQ= PromptUser
+#!/bin/zsh
+
+# Run the Rocketman tool
+result=$(rocketman ListAllFileVaultEnabledUsers)
+
+# Check for errors or empty output
+if [[ $? -ne 0 || -z "$result" ]]; then
+    result="Rocketman tool failed or returned no output"
+fi
+
+echo "<result>$result</result>"
 ```
 
-This command:
-1. Identifies an account holding a Secure Token using Base64-encoded credentials or `PromptUser` for interactive authentication.
-2. Grants Secure Tokens to designated accounts
+For details on setting up the Jamf Pro Extension Attribute with local keychain storage, visit:
+[List All FileVault Enabled Users](./List-All-FileVault-Enabled-Users) 
+
 
 ## Command Options
 
