@@ -2,23 +2,38 @@ The **App Setup Helper** tool guides users through enabling **Screen Recording**
 
 ## Quick Start
 
-To start, use the command below to open the App Setup Helper tool with specified applications and configure Screen Recording permissions.
+In this example, we prompt the user to enable screen recording for both Google Chrome and Zoom, with a 5 minute timeout. To set this up, you will need:
 
-### Example Command
+* Configuration Profile
+* Policy
 
-```bash
-rocketman AppSetupHelper \
-  --appNames "Chrome:com.google.chrome" "Zoom:us.zoom.xos" \
-  --title "Enable Screen Recording for Apps" \
-  --message "Screen recording permissions are required for the following applications:" \
-  --icon "/Library/Application Support/Rocketman/logo.png" \
-  --timeout 300
+### Example Configuration Profile
+
+Below is a Managed PLIST that can be deployed through a Configuration Profile to the following domain: `tech.rocketman.appsetuphelper`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>appNames</key>
+    <array>
+      <string>Zoom:us.zoom.xos</string>
+      <string>Chrome:com.google.chrome</string>
+    </array>
+    <key>title</key>
+    <string>Enable Screen Recording for Apps</string>
+    <key>message</key>
+    <string>Screen sharing needs to be enabled for the following application(s).</string>
+    <key>timeout</key>
+    <integer>300</integer>
+  </dict>
+</plist>
 ```
+### Example Policy
+When setting up the **Launch a Tool Script** in Jamf Pro, use the following script parameters:
 
-In this example:
-1. **Chrome** and **Zoom** are specified as applications needing Screen Recording permissions.
-2. Custom title, message, and icon are set for the dialog.
-3. The timeout is configured to allow 5 minutes (300 seconds) for the user to complete the setup.
+- **Parameter 4** (Global Options and Tool Name): `AppSetupHelper`
 
 ## Command Options
 
