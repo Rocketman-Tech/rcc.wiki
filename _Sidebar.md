@@ -6,7 +6,7 @@
 
 # Resources
 
-- [Download Releases](https://github.com/rcc-rocketman/rcc-beta/releases)
+- [Download Releases](https://github.com/Rocketman-Tech/rcc/releases)
 - [Submit Issues](https://github.com/rcc-rocketman/rcc-beta/issues/new/choose)
 - [Join Discussions](https://github.com/rcc-rocketman/rcc-beta/discussions)
 - [Self Service Icons](https://github.com/rcc-rocketman/rcc-beta/wiki/Self-Service-Icons-Repository)
