@@ -2,7 +2,7 @@
 
 - [[Home]]
 - [[First Time Setup]]
-- [[Understand RCC's Global Options]]
+- [[Understand RCC's Global Options|Global Options]]
 
 # Resources
 
