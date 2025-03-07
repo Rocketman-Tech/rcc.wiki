@@ -85,7 +85,7 @@ _The RCC toolbox is modular and organized into individual tools, each tailored f
 ➡️ [Submit an Issue or Request a Feature](https://github.com/Rocketman-Tech/rcc/issues/new/choose)
 
 ### Got Ideas or Questions?  
-➡️ [Join the Discussions](https://github.com/Rocketman-Tech/rcc/discussions)
+➡️ [Join us in the MacAdmin Slack channel](https://macadmins.slack.com/archives/C08GJ3CTS5B)
 
 ---
 
