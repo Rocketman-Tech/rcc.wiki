@@ -17,7 +17,7 @@ Navigate to **Policies** in Jamf Pro, create a new policy, and configure its gen
 
 ### 2. Add the "Launch a Tool Script"
 
-Under the **Scripts** payload, add the **"Launch a Tool Script"** (created during the [RCC configuration](./How-to-Configure-RCC-in-Jamf-Pro)).
+Under the **Scripts** payload, add the **"Launch a Tool Script"** (created during the [RCC configuration](./How-to-Configure-Jamf-Pro-for-RCC)).
 
 ### 3. Define Global and Tool-Specific Parameters
 
