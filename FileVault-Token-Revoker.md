@@ -1,6 +1,6 @@
 # FileVault Token Revoker
 
-The **FileVault Token Revoker** tool facilitates the removal of FileVault secure tokens from specified user accounts. It complements the [Secure Token Sharing Tool](https://github.com/Rocketman-Tech/rocketman-command-center/wiki/Secure-Token-Sharing-Tool), enabling comprehensive management of secure tokens on macOS devices.
+The **FileVault Token Revoker** tool facilitates the removal of FileVault secure tokens from specified user accounts. It complements the [Secure Token Sharing Tool](./Secure-Token-Sharing-Tool), enabling comprehensive management of secure tokens on macOS devices.
 
 ## Quick Start
 
