@@ -7,7 +7,7 @@
 # Resources
 
 - [Download Releases](https://github.com/Rocketman-Tech/rcc/releases)
-- [Submit Issues](https://github.com/Rocketman-Tech/rcc/issues/new/choose)
+- [Submit an Issue](https://github.com/Rocketman-Tech/rcc/issues/new/choose)
 - [Self Service Icons](https://github.com/Rocketman-Tech/rcc/wiki/Self-Service-Icons-Repository)
 - [Troubleshooting](https://github.com/Rocketman-Tech/rcc/wiki/Troubleshooting)
 
