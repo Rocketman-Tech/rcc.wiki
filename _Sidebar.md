@@ -1,7 +1,7 @@
 # Introduction
 
-- [[Home]]
-- [[First Time Setup]]
+- [Home](./Home)
+- [First Time Setup](First-Time-Setup)
 - [Global Options](./Understand-RCC's-Global-Options)
 
 # Resources
