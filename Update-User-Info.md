@@ -23,8 +23,8 @@ Below is a Managed PLIST that can be deployed through a Configuration Profile to
     <string>ldap</string>
     <key>domains</key>
     <array>
-      <string>rocketman.tech</string>
-      <string>rocketblog.tech</string>
+      <string>@rocketman.tech</string>
+      <string>@rocketblog.tech</string>
     </array>
     <key>ignore</key>
     <array>
