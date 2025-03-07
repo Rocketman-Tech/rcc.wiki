@@ -1,10 +1,15 @@
-The **Temporary Admin** tool grants users temporary administrative rights upon request. Designed to enhance security and automate privilege elevation, this tool is integrated with Self Service policies, allowing users to self-manage administrative access for a limited time while logging access and maintaining security controls.
+The **Temporary Admin** tool grants users temporary administrative rights. Designed to enhance security and automate privilege elevation, this tool is integrated with Self Service policies, allowing users to self-manage administrative access for a limited time while logging access and maintaining security controls.
 
 ## Quick Start
+In this example setup, we will set up Temporary Admin on Request by assigning them to a Static Group. Once running the tool from Self Service, they will be prompted for a reason they need admin access, then will be granted admin access for 5 minutes. Once it's complete, it will remove the user from the group so they can only run it once. In order to setup this workflow you will need:
 
-To use the Temporary Admin tool, you need two components:
-1. A **configuration profile (.plist)** for non-sensitive, tool-specific options.
-2. Jamf Pro script parameters for global options, the tool name, and sensitive data (e.g., `clientId` and `clientSecret`).
+- Configuration Profile
+- API Role and Client
+- Static Group
+- Policy
+
+### Example Static Group
+Create a static group with the name Temporary Admin Privileges (or whatever name you like). You will need to define this value in the removeGroup key, and scope the Policy to this group. 
 
 ### Example Configuration Profile
 
@@ -27,12 +32,6 @@ Below is a basic managed plist that can be deployed through a Configuration Prof
 </plist>
 ```
 
-This configuration profile:
-1. Specifies the action to promote the user to admin status.
-2. Grants admin rights for 5 minutes.
-3. Prompts the user for a reason.
-4. Removes the user from the specified group after admin access is granted.
-
 ### Example API Role and Client
 
 Create an API Client with a Role that has the following permissions:
@@ -42,7 +41,7 @@ Create an API Client with a Role that has the following permissions:
 - Create Computers
 
 ### Example Policy
-When setting up the **Launch a Tool Script** in Jamf Pro, use the following script parameters:
+Create a Self Service Policy scoped to the Static Group you created. When setting up the **Launch a Tool Script** in Jamf Pro, use the following script parameters:
 
 #### Jamf Pro Script Parameters
 
