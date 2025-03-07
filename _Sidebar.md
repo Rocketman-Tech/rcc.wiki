@@ -2,7 +2,7 @@
 
 - [[Home]]
 - [[First Time Setup]]
-- [Global Options](./Understand-RCC's-Global-Options.md)
+- [Global Options](./Understand-RCC's-Global-Options)
 
 # Resources
 
