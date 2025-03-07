@@ -10,14 +10,11 @@ To integrate this tool into a Jamf extension attribute, use the following script
 #!/bin/zsh
 
 # Run the Rocketman tool
-result=$(rocketman ListAllFileVaultEnabledUsers 2>&1)
+result=$(rocketman ListAllFileVaultEnabledUsers)
 
 # Check for errors or empty output
 if [[ $? -ne 0 || -z "$result" ]]; then
     result="Rocketman tool failed or returned no output"
-else
-    # Extract text following the last ']'
-    result="${result##*\]}"
 fi
 
 echo "<result>$result</result>"
