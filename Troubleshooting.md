@@ -1,0 +1,4 @@
+- **Bad CPU Error on Apple Silicon Devices:** Some users have reported encountering a "bad CPU error" when running commands on devices that require Rosetta.  
+  - **Workaround:** Update Rosetta on the affected device.
+- **swiftDialog Issues:** Some users report dialog boxes not showing up and/or related errors in the logs.
+  - **Solution:** Ensure you're running the latest version of RCC, since it now has swiftDialog bundled together.
