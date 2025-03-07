@@ -33,13 +33,22 @@ This configuration profile:
 3. Prompts the user for a reason.
 4. Removes the user from the specified group after admin access is granted.
 
-### Jamf Pro Script Parameters
+### Example API Role and Client
 
+Create an API Client with a Role that has the following permissions:
+
+- Update Static Computer Groups
+- Read Static Computer Groups
+- Create Computers
+
+### Example Policy
 When setting up the **Launch a Tool Script** in Jamf Pro, use the following script parameters:
 
-- **Parameter 4 (Global Options and Tool Name)**: `TemporaryAdmin`
-- **Parameter 5 (Tool-Specific Option - Sensitive Data)**: `--clientId YOUR_CLIENT_ID`
-- **Parameter 6 (Tool-Specific Option - Sensitive Data)**: `--clientSecret YOUR_CLIENT_SECRET`
+#### Jamf Pro Script Parameters
+
+- **Parameter 4** (Global Options and Tool Name): `TemporaryAdmin`
+- **Parameter 5** (Tool-Specific Option): `--clientId YOUR_CLIENT_ID`
+- **Parameter 6** (Tool-Specific Option): `--clientSecret YOUR_CLIENT_SECRET`
 
 > **IMPORTANT:** Never include sensitive information such as `clientId` or `clientSecret` in the **configuration profile**, as these will be stored in plaintext. Always place this data in Jamf Pro’s script parameter fields.
 
