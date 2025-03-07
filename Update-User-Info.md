@@ -51,6 +51,8 @@ When setting up the **Launch a Tool Script** in Jamf Pro, use the following scri
 - **Parameter 5** (Tool-Specific Option): `--clientId YOUR_CLIENT_ID`
 - **Parameter 6** (Tool-Specific Option): `--clientSecret YOUR_CLIENT_SECRET`
 
+> **IMPORTANT:** Never include sensitive information such as `clientId` or `clientSecret` in the **configuration profile**, as these will be stored in plaintext. Always place this data in Jamf Pro’s script parameter fields.
+
 ## Command Options
 
 ### Required Parameters
