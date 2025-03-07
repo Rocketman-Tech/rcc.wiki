@@ -1,8 +1,8 @@
 # Introduction
 
 - [[Home]]
-- [First Time Setup](https://github.com/rcc-rocketman/rcc-beta/wiki/First-Time-Setup)
-- [Global Options](https://github.com/rcc-rocketman/rcc-beta/wiki/Understand-RCC's-Global-Options)
+- [[First Time Setup]]
+- [[Global Options]]
 
 # Resources
 
