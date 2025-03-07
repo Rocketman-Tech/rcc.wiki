@@ -170,4 +170,4 @@ Enables preview mode, allowing users to view potential changes without applying 
 
 - Append `--dialogArgs` to the end of your command, followed by any additional swiftDialog options.
 
-  **For more details, see our [Customizing swiftDialog](https://github.com/rcc-rocketman/rcc-beta/wiki/Customizing-swiftDialog) guide.**
+  **For more details, see our [Customizing swiftDialog](https://github.com/Rocketman-Tech/rcc/wiki/Customizing-swiftDialog) guide.**

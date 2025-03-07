@@ -6,7 +6,7 @@ Rocketman Command Center (RCC) is a CLI tool designed to work seamlessly with Ja
 
 ## 1. Upload the Package
 
-Download the Rocketman Command Center package from [here](https://github.com/rcc-rocketman/rcc-beta/releases) and upload it to the **Packages** section in Jamf Pro.
+Download the Rocketman Command Center package from [here](https://github.com/Rocketman-Tech/rcc/releases) and upload it to the **Packages** section in Jamf Pro.
 
 ---
 
@@ -35,4 +35,4 @@ Refer to the screenshot below for an example setup in the Jamf Pro interface:
 ---
 
 ## 4. Launch a Tool!
-➡️ [Learn how](https://github.com/rcc-rocketman/rcc-beta/wiki/How-to-Launch-a-Tool)
+➡️ [Learn how](https://github.com/Rocketman-Tech/rcc/wiki/How-to-Launch-a-Tool)

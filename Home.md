@@ -18,13 +18,13 @@ The **Rocketman Command Center (RCC)** is your streamlined solution for macOS de
 ## 💡 Get Started
 
 ### First Time Setup?
-➡️ [Start Here](https://github.com/rcc-rocketman/rcc-beta/wiki/First-Time-Setup)
+➡️ [Start Here](https://github.com/Rocketman-Tech/rcc/wiki/First-Time-Setup)
 
 ### Ready to Download?  
-➡️ [Access the Latest Releases](https://github.com/rcc-rocketman/rcc-beta/releases)
+➡️ [Access the Latest Releases](https://github.com/Rocketman-Tech/rcc/releases)
 
 ### Need a little more control?
-➡️ [Understand RCC's Global Options](https://github.com/rcc-rocketman/rcc-beta/wiki/Understand-RCC's-Global-Options)
+➡️ [Understand RCC's Global Options](https://github.com/Rocketman-Tech/rcc/wiki/Understand-RCC's-Global-Options)
 
 ---
 
@@ -32,49 +32,49 @@ The **Rocketman Command Center (RCC)** is your streamlined solution for macOS de
 
 _The RCC toolbox is modular and organized into individual tools, each tailored for specific tasks. Below is a summary of each tool's purpose to help you quickly understand their functionalities._
 
-- **[App Setup Helper](https://github.com/rcc-rocketman/rcc-beta/wiki/App-Setup-Helper)**  
+- **[App Setup Helper](https://github.com/Rocketman-Tech/rcc/wiki/App-Setup-Helper)**  
   Streamlines enabling Screen Recording permissions for multiple macOS applications through a single prompt.
 
-- **[Break Glass Admin](https://github.com/rcc-rocketman/rcc-beta/wiki/Break-Glass-Admin)**  
+- **[Break Glass Admin](https://github.com/Rocketman-Tech/rcc/wiki/Break-Glass-Admin)**  
   Manages a secure backdoor admin account for emergency access to user devices.
 
-- **[Edit User Profile](https://github.com/rcc-rocketman/rcc-beta/wiki/Edit-User-Profile)**  
+- **[Edit User Profile](https://github.com/Rocketman-Tech/rcc/wiki/Edit-User-Profile)**  
   Allows users to select their building and department, updating this information in Jamf Pro.
 
-- **[FileVault Token Revoker](https://github.com/rcc-rocketman/rcc-beta/wiki/FileVault-Token-Revoker)**  
+- **[FileVault Token Revoker](https://github.com/Rocketman-Tech/rcc/wiki/FileVault-Token-Revoker)**  
   Removes FileVault secure tokens from specified user accounts to manage encryption access.
 
-- **[Get Backdoor Admin Password From Keychain](https://github.com/rcc-rocketman/rcc-beta/wiki/Get-Backdoor-Admin-Password-From-Keychain)**  
+- **[Get Backdoor Admin Password From Keychain](https://github.com/Rocketman-Tech/rcc/wiki/Get-Backdoor-Admin-Password-From-Keychain)**  
   Retrieves the password of a designated backdoor admin account from the system keychain.
 
-- **[List All FileVault Enabled Users](https://github.com/rcc-rocketman/rcc-beta/wiki/List-All-FileVault-Enabled-Users)**  
+- **[List All FileVault Enabled Users](https://github.com/Rocketman-Tech/rcc/wiki/List-All-FileVault-Enabled-Users)**  
   Displays all user accounts on a macOS device that have FileVault enabled for compliance monitoring.
 
-- **[Rapid Response](https://github.com/rcc-rocketman/rcc-beta/wiki/Rapid-Response)**  
+- **[Rapid Response](https://github.com/Rocketman-Tech/rcc/wiki/Rapid-Response)**  
   Runs scripts as soon as a config profile deploys—no waiting around for a Jamf check-in.
 
-- **[Rename Computer](https://github.com/rcc-rocketman/rcc-beta/wiki/Rename-Computer)**  
+- **[Rename Computer](https://github.com/Rocketman-Tech/rcc/wiki/Rename-Computer)**  
   Programmatically renames macOS computers based on a customizable naming scheme.
 
-- **[Reset Jamf Connect Login Screen](https://github.com/rcc-rocketman/rcc-beta/wiki/Reset-Jamf-Connect-Login-Screen)**  
+- **[Reset Jamf Connect Login Screen](https://github.com/Rocketman-Tech/rcc/wiki/Reset-Jamf-Connect-Login-Screen)**  
   Reverts the login screen from Jamf Connect back to the macOS native login screen for enhanced security.
 
-- **[Secure Token Sharing Tool](https://github.com/rcc-rocketman/rcc-beta/wiki/Secure-Token-Sharing-Tool)**  
+- **[Secure Token Sharing Tool](https://github.com/Rocketman-Tech/rcc/wiki/Secure-Token-Sharing-Tool)**  
   Grants secure tokens to users in various ways, facilitating FileVault management.
 
-- **[Self Service Email](https://github.com/rcc-rocketman/rcc-beta/wiki/Self-Service-Email)**  
+- **[Self Service Email](https://github.com/Rocketman-Tech/rcc/wiki/Self-Service-Email)**  
   Generates pre-filled email templates for users to send via their email client or save as plain text.
 
-- **[Temporary Admin](https://github.com/rcc-rocketman/rcc-beta/wiki/Temporary-Admin)**  
+- **[Temporary Admin](https://github.com/Rocketman-Tech/rcc/wiki/Temporary-Admin)**  
   Grants users temporary administrative rights while maintaining security controls.
 
-- **[Update User Info](https://github.com/rcc-rocketman/rcc-beta/wiki/Update-User-Info)**  
+- **[Update User Info](https://github.com/Rocketman-Tech/rcc/wiki/Update-User-Info)**  
   Identifies and updates the correct username of the logged-in user in Jamf Pro using directory integrations.
 
-- **[Upload Jamf Logs](https://github.com/rcc-rocketman/rcc-beta/wiki/Upload-Jamf-Logs)**  
+- **[Upload Jamf Logs](https://github.com/Rocketman-Tech/rcc/wiki/Upload-Jamf-Logs)**  
   Uploads specified log files to Jamf Pro, compressing multiple files if necessary to adhere to size limits.
 
-- **[User Privilege Management](https://github.com/rcc-rocketman/rcc-beta/wiki/User-Privilege-Management)**  
+- **[User Privilege Management](https://github.com/Rocketman-Tech/rcc/wiki/User-Privilege-Management)**  
   Controls user privileges by promoting or demoting user accounts between standard and admin roles.
 
 ---
@@ -82,10 +82,10 @@ _The RCC toolbox is modular and organized into individual tools, each tailored f
 ## 💬 Feedback
 
 ### Have Feedback or Found a Bug?  
-➡️ [Submit an Issue or Request a Feature](https://github.com/rcc-rocketman/rcc-beta/issues/new/choose)
+➡️ [Submit an Issue or Request a Feature](https://github.com/Rocketman-Tech/rcc/issues/new/choose)
 
 ### Got Ideas or Questions?  
-➡️ [Join the Discussions](https://github.com/rcc-rocketman/rcc-beta/discussions)
+➡️ [Join the Discussions](https://github.com/Rocketman-Tech/rcc/discussions)
 
 ---
 

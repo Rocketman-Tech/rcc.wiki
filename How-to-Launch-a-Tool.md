@@ -17,7 +17,7 @@ Navigate to **Policies** in Jamf Pro, create a new policy, and configure its gen
 
 ### 2. Add the "Launch a Tool Script"
 
-Under the **Scripts** payload, add the **"Launch a Tool Script"** (created during the [RCC configuration](https://github.com/rcc-rocketman/rcc-beta/wiki/How-to-Configure-RCC-in-Jamf-Pro)).
+Under the **Scripts** payload, add the **"Launch a Tool Script"** (created during the [RCC configuration](https://github.com/Rocketman-Tech/rcc/wiki/How-to-Configure-RCC-in-Jamf-Pro)).
 
 ### 3. Define Global and Tool-Specific Parameters
 
@@ -67,9 +67,9 @@ This configuration profile:
 3. Prompts the user for a reason, ensuring accountability.
 4. Removes the user from the specified group after admin access is granted.
 
-For detailed instructions on creating a configuration profile, refer to the [How to Create a Configuration Profile](https://github.com/rcc-rocketman/rcc-beta/wiki/How-to-Create-a-Configuration-Profile) guide.
+For detailed instructions on creating a configuration profile, refer to the [How to Create a Configuration Profile](https://github.com/Rocketman-Tech/rcc/wiki/How-to-Create-a-Configuration-Profile) guide.
 
-Refer to the [Temporary Admin Tool Documentation](https://github.com/rcc-rocketman/rcc-beta/wiki/Temporary-Admin) for more details on configuration options.
+Refer to the [Temporary Admin Tool Documentation](https://github.com/Rocketman-Tech/rcc/wiki/Temporary-Admin) for more details on configuration options.
 
 ### 5. Deploy and Test
 

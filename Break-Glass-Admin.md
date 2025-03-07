@@ -65,7 +65,7 @@ fi
 ```
 
 For details on setting up the Jamf Pro Extension Attribute with local keychain storage, visit:
-[Get Backdoor Admin Password From Keychain](https://github.com/rcc-rocketman/rcc-beta/wiki/Get-Backdoor-Admin-Password-From-Keychain) 
+[Get Backdoor Admin Password From Keychain](https://github.com/Rocketman-Tech/rcc/wiki/Get-Backdoor-Admin-Password-From-Keychain) 
 
 ### Example Policy
 When setting up the **Launch a Tool Script** in Jamf Pro, use the following script parameters:
@@ -98,7 +98,7 @@ Specifies where the password will be stored.
 > For security and stability, use the `local` storage method. The `both` and `remote` options are advanced storage options provided only for legacy scenarios and migration from older LAPS methods.
 - **Default:** `local`
 - **Options:**
-  - `local`: Stores the password in a hidden, secure file on the system keychain. This file is accessible only by Rocketman Command Center and can (if desired) be synced to Jamf Pro through an Extension Attribute. For details on setting up this Extension Attribute, see [Get Backdoor Admin Password From Keychain](https://github.com/rcc-rocketman/rcc-beta/wiki/Get-Backdoor-Admin-Password-From-Keychain).
+  - `local`: Stores the password in a hidden, secure file on the system keychain. This file is accessible only by Rocketman Command Center and can (if desired) be synced to Jamf Pro through an Extension Attribute. For details on setting up this Extension Attribute, see [Get Backdoor Admin Password From Keychain](https://github.com/Rocketman-Tech/rcc/wiki/Get-Backdoor-Admin-Password-From-Keychain).
   - `remote`: Stores the password directly in Jamf Pro via the API as an Extension Attribute. This legacy method is less secure and stable than `local` storage because it involves sending Jamf Pro API credentials in plain text. It is only required in certain use cases. Requires `--clientId` and `--clientSecret`
   - `both`: Stores the password in both the `local` system keychain and in the `remote` Jamf Pro Extension Attribute. This option is useful when migrating from older LAPS methods where the password is only stored within a Jamf Pro Extension Attribute. Once all passwords are stored locally, you can eliminate the API call and use the more secure `local` method exclusively. Requires `--clientId` and `--clientSecret`
 - **Example:**
@@ -221,4 +221,4 @@ Specifies the domain for setting options in local or managed plists.
 ## Additional Resources
 
 - For details on setting up the Jamf Pro Extension Attribute with local keychain storage, visit:  
-  [Get Backdoor Admin Password From Keychain](https://github.com/rcc-rocketman/rcc-beta/wiki/Get-Backdoor-Admin-Password-From-Keychain)
+  [Get Backdoor Admin Password From Keychain](https://github.com/Rocketman-Tech/rcc/wiki/Get-Backdoor-Admin-Password-From-Keychain)
