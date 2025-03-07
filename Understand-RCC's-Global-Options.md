@@ -1,5 +1,3 @@
-# Understand RCC's Global Options
-
 Rocketman Command Center (RCC) is a versatile CLI tool that provides multiple functionalities through various sub-tools. These tools can be invoked using a specific structure:
 
 ```

@@ -1,5 +1,3 @@
-# Secure Token Sharing Tool
-
 Formerly called `FileVault User Enablement`
 
 The **Secure Token Sharing** Tool allows Jamf Admins to grant a secure token to a user in a variety of ways.

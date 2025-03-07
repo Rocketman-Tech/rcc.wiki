@@ -1,5 +1,3 @@
-# How to Configure Jamf Pro for RCC
-
 Rocketman Command Center (RCC) is a CLI tool designed to work seamlessly with Jamf Pro. To get started, follow these steps to set up the necessary environment in Jamf Pro:
 
 ---

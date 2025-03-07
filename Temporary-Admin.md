@@ -1,5 +1,3 @@
-# Temporary Admin
-
 The **Temporary Admin** tool grants users temporary administrative rights upon request. Designed to enhance security and automate privilege elevation, this tool is integrated with Self Service policies, allowing users to self-manage administrative access for a limited time while logging access and maintaining security controls.
 
 ## Quick Start

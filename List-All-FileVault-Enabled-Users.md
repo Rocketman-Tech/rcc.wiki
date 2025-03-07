@@ -1,5 +1,3 @@
-# List All FileVault Enabled Users
-
 The **List All FileVault Enabled Users** tool identifies and displays all user accounts on a macOS device that have FileVault enabled. Designed primarily for use within a Jamf extension attribute, this tool simplifies automated reporting and compliance monitoring.
 
 ## Recommended Usage: Jamf Extension Attribute

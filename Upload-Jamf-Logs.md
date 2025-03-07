@@ -1,5 +1,3 @@
-# Upload Jamf Logs
-
 The **Upload Jamf Logs** tool supports **multiple upload destinations** for specified files, such as log files. You can upload these files to:
 
 - **Amazon Web Services (AWS S3)** (default, if `--uploadDestination` is omitted)

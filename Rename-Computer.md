@@ -1,5 +1,3 @@
-# Rename Computer
-
 The **Rename Computer** tool programmatically renames macOS computers based on a customizable naming scheme. This tool retrieves system and configuration data, applies user-defined formatting, and sets the new computer name using Jamf.
 
 ## Quick Start

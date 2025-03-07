@@ -1,5 +1,3 @@
-# Update User Info
-
 The **Update User Info** tool identifies and validates the correct username of the currently logged-in user, leveraging various directory integrations (LDAP and Cloud Identity Providers) associated with Jamf Pro. Once a match is confirmed, this information is sent to Jamf Pro to ensure accurate user data within the system.
 
 ## Quick Start

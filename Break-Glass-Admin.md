@@ -1,5 +1,3 @@
-# Break Glass Admin
-
 The **Break Glass Admin** tool creates or manages a backdoor administrator account with a customizable, secure password. It supports both static and randomized password generation methods and is designed for emergency access to user devices. Passwords can be stored securely in the system keychain (`local`), in Jamf Pro as an Extension Attribute (`remote`), or in `both` locations.
 
 ## Quick Start

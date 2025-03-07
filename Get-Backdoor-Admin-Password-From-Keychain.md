@@ -1,5 +1,3 @@
-# Get Backdoor Admin Password From Keychain
-
 The **Get Backdoor Admin Password From Keychain** tool retrieves the password of a designated "backdoor" or breakglass admin account from the system keychain. It is primarily designed for integration with Jamf extension attributes.
 
 ## Recommended Usage: Jamf Extension Attribute

@@ -1,5 +1,3 @@
-# User Privilege Management
-
 The **User Privilege Management** tool provides control over user privileges on macOS devices. It enables administrators to promote a standard user to an admin or demote an admin to a standard user. This tool allows targeting of specific user accounts and the exclusion of others, providing flexibility and precise control over account privileges.
 
 ## Example Usage

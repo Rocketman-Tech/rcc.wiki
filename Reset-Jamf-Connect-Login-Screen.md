@@ -1,5 +1,3 @@
-# Reset Jamf Connect Login Screen
-
 The **Reset Jamf Connect Login Screen** tool reverts the login screen from Jamf Connect back to the macOS native login screen. This reset is essential for user experience and security, especially when granting full administrator access to accounts through Jamf Connect, as it helps prevent unintended admin access by other users.
 
 ## Quick Start

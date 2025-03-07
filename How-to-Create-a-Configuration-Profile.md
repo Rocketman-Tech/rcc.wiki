@@ -1,5 +1,3 @@
-# How to Create a Configuration Profile
-
 Configuration profiles define non-sensitive, tool-specific parameters for RCC tools, enabling streamlined deployments. This guide demonstrates how to create a profile using **[Temporary Admin](./Temporary-Admin)** as an example.
 
 ---

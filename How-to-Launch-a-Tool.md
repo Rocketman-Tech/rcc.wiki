@@ -1,5 +1,3 @@
-# How to Launch a Tool
-
 ## Overview
 
 RCC tools can be deployed in two main ways:
