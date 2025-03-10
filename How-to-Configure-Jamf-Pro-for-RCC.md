@@ -28,7 +28,7 @@ To streamline launching tools, RCC includes a script that utilizes policy parame
 
 Refer to the screenshot below for an example setup in the Jamf Pro interface:
 
-<img width="524" alt="Parameter Labels Example" src="https://github.com/user-attachments/assets/1e0a5d8c-b2ad-45f3-85c6-2216b5146637" />
+<img width="524" alt="Parameter Labels Example" src="https://github.com/user-attachments/assets/36251c21-6efe-4a4c-9a4e-984d0493c5bf" />
 
 ---
 
