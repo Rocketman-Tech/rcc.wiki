@@ -172,7 +172,7 @@ Once this configuration profile is deployed, the following tokens become availab
 
 ## Redefining Token Values
 
-You can redefine token values using substitution rules stored in the `tech.rocketman.rename` plist. For example:
+You can redefine token values using substitution rules stored in the same managed plist defined by `--domain` (defaults to `tech.rocketman.rename` if `--domain` is omitted). For example:
 
 ### Managed Substitution Example
 ```xml
