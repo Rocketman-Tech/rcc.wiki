@@ -172,7 +172,13 @@ Once this configuration profile is deployed, the following tokens become availab
 
 ## Redefining Token Values
 
-You can redefine token values using substitution rules stored in a managed plist named `tech.rocketman.tokensubstitution` (this filename cannot be changed). Wildcard matching is supported—use the asterisk (`*`) as a wildcard at the beginning or end of the string to match any characters. Rules are processed in order, so ensure that any default or catch-all rule is placed last.
+You can redefine token values using substitution rules stored in a managed plist named `tech.rocketman.tokensubstitution` (this filename cannot be changed).
+
+> [!TIP]
+> Wildcard matching is supported—use the asterisk (`*`) as a wildcard at the beginning or end of the string to match any characters.
+
+> [!IMPORTANT]
+> Rules are processed in order, so ensure that any default or catch-all rule is placed last.
 
 For example, to handle variations in model names (such as `Mac mini (M2, 2023)` or `Mac mini (M1, 2020)`) you can define the following:
 
