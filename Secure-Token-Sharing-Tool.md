@@ -130,6 +130,16 @@ Sets the username of the LAPS account on the device, needed for LAPS-based authe
   rocketman --LAPSUsername "username"
   ```
 
+#### `--domain [string]`
+Specifies the domain for setting options in local or managed plists.
+
+- **Type**: string
+- **Default**: `tech.rocketman.securetokensharingtool`
+- **Example**:
+  ```bash
+  --domain "tech.rocketman.customdomain"
+  ```
+
 ### User Interaction Options
 
 #### `--dialogTitle [string]`
@@ -161,16 +171,6 @@ Indicates the file path for a logo image to display in the dialog, for branding 
   ```bash
   rocketman --dialogLogo /path/to/logo.png
   ```
-#### `--domain [string]`
-Specifies the domain for setting options in local or managed plists.
-
-- **Type**: string
-- **Default**: `tech.rocketman.securetokensharingtool`
-- **Example**:
-  ```bash
-  --domain "tech.rocketman.customdomain"
-  ```
-
 
 ## Advanced Usage Example
 
