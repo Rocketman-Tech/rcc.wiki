@@ -172,7 +172,9 @@ Once this configuration profile is deployed, the following tokens become availab
 
 ## Redefining Token Values
 
-You can redefine token values using substitution rules stored in the same managed plist defined by `--domain` (defaults to `tech.rocketman.rename` if `--domain` is omitted). For example:
+You can redefine token values using substitution rules stored in a managed plist named `tech.rocketman.tokensubstitution` (this filename cannot be changed). Wildcard matching is supported—use the asterisk (`*`) as a wildcard at the beginning or end of the string to match any characters. Rules are processed in order, so ensure that any default or catch-all rule is placed last.
+
+For example, to handle variations in model names (such as `Mac mini (M2, 2023)` or `Mac mini (M1, 2020)`) you can define the following:
 
 ### Managed Substitution Example
 ```xml
@@ -185,7 +187,11 @@ You can redefine token values using substitution rules stored in the same manage
     </array>
     <key>MODEL</key>
     <array>
-      <string>MacBook Pro:MBP</string>
+      <string>MacBook Pro*:MBP</string>
+      <string>MacBook Air*:MBA</string>
+      <string>iMac*:IMC</string>
+      <string>Mac Mini*:MCM</string>
+      <string>*:UNK</string>
     </array>
   </dict>
 </plist>
