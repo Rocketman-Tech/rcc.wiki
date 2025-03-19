@@ -81,7 +81,7 @@ Adding `PromptUser` as the final "last resort" option is a practical fallback—
 - **Default**: None
 - **Example**:
   ```bash
-  rocketman --secureTokenHolder LAPS dXNlcm5hbWU6cGFzc3dvcmQ= PromptUser
+  --secureTokenHolder LAPS dXNlcm5hbWU6cGFzc3dvcmQ= PromptUser
   ```
 
 #### `--grantSecureToken [LAPS | Base64 | PromptUser]`
@@ -93,7 +93,7 @@ The `Base64` option requires credentials in the format `username:password` encod
 - **Default**: None
 - **Example**:
   ```bash
-  rocketman --grantSecureToken LAPS dXNlcm5hbWU6cGFzc3dvcmQ= PromptUser
+  --grantSecureToken LAPS dXNlcm5hbWU6cGFzc3dvcmQ= PromptUser
   ```
 
 ### Optional Parameters
@@ -107,7 +107,7 @@ The `Base64` option requires credentials in the format `username:password` encod
 - **Required**: Yes, if `LAPS` is used
 - **Example**:
   ```bash
-  rocketman --basicAuth dXNlcm5hbWU6cGFzc3dvcmQ=
+  --basicAuth dXNlcm5hbWU6cGFzc3dvcmQ=
   ```
 
 #### `--LAPSExtensionAttribute [string]`
@@ -117,7 +117,7 @@ Specifies the extension attribute where the Local Administrator Password Solutio
 - **Required**: Yes, for `LAPS`
 - **Example**:
   ```bash
-  rocketman --LAPSExtensionAttribute "Attribute Name"
+  --LAPSExtensionAttribute "Attribute Name"
   ```
 
 #### `--LAPSUsername [string]`
@@ -127,7 +127,7 @@ Sets the username of the LAPS account on the device, needed for LAPS-based authe
 - **Required**: Yes, if using `LAPS`
 - **Example**:
   ```bash
-  rocketman --LAPSUsername "username"
+  --LAPSUsername "username"
   ```
 
 #### `--domain [string]`
@@ -149,7 +149,7 @@ Sets the title of the dialog box presented to the user during authentication.
 - **Default**: None
 - **Example**:
   ```bash
-  rocketman --dialogTitle "Secure Token Grant"
+  --dialogTitle "Secure Token Grant"
   ```
 
 #### `--dialogText [string]`
@@ -159,7 +159,7 @@ Specifies custom text to display within the user prompt dialog.
 - **Default**: None
 - **Example**:
   ```bash
-  rocketman --dialogText "Please authenticate to grant a secure token."
+  --dialogText "Please authenticate to grant a secure token."
   ```
 
 #### `--dialogLogo [path]`
@@ -169,7 +169,7 @@ Indicates the file path for a logo image to display in the dialog, for branding 
 - **Default**: None
 - **Example**:
   ```bash
-  rocketman --dialogLogo /path/to/logo.png
+  --dialogLogo /path/to/logo.png
   ```
 
 ## Advanced Usage Example
