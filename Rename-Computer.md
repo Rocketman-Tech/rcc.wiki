@@ -86,9 +86,25 @@ Simulates renaming the computer without applying changes. This is useful for tes
   rocketman RenameComputer --simulate
   ```
 
+#### `--computerRecordFieldPaths`
+Specifies one or more `alias:field` pairs used to retrieve additional data from the computer's Jamf record via the API. These values are fetched using the computer's Jamf record and become available as tokens in the naming scheme. Provide each field as either an `alias:field` combo or simply as a field path using dot notation (e.g. `general.asset_tag`).
+
+> [!NOTE]
+> If no alias is provided (i.e. no colon is present), the token defaults to the last segment of the field path (delimited by a dot).
+
+> [!IMPORTANT]
+> This requires API credentials to authenticate with Jamf and retrieve the specified fields.
+
+- **Type**: List of strings
+- **Example**:
+  ```bash
+  --computerRecordFieldPaths general.asset_tag SITE:general.site.name
+  ```
+  In this example, the retrieved Jamf record fields are available as `%asset_tag%` and `%SITE%` respectively.
+
 ### Naming Scheme Tokens
 
-The tool supports tokens enclosed in `%` that are replaced with corresponding data. Tokens can be formatted to extract substrings:
+The tool supports tokens enclosed in `%` that are replaced with corresponding data. In addition to local and managed plist tokens, tokens can also be derived from the computer’s Jamf record via the API using the new parameter (see `--computerRecordFieldPaths`). Tokens can be formatted to extract substrings:
 
 - **`:n`**: Uses the first `n` characters.
 - **`:-n`**: Uses the last `n` characters.
