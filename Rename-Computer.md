@@ -90,7 +90,7 @@ Simulates renaming the computer without applying changes. This is useful for tes
 Specifies one or more `alias:field` pairs used to retrieve additional data from the computer's Jamf record via the API. These values are fetched using the computer's Jamf record and become available as tokens in the naming scheme. Provide each field as either an `alias:field` combo or simply as a field path using dot notation (e.g. `general.asset_tag`).
 
 > [!NOTE]
-> If no alias is provided (i.e. no colon is present), the token defaults to the last segment of the field path (delimited by a dot).
+> If no alias is provided (i.e. no colon is present), the token defaults to the last segment of the field path (delimited by a dot) and uppercase.
 
 > [!IMPORTANT]
 > This requires API credentials to authenticate with Jamf and retrieve the specified fields.
@@ -100,7 +100,7 @@ Specifies one or more `alias:field` pairs used to retrieve additional data from 
   ```bash
   --computerRecordFieldPaths general.asset_tag SITE:general.site.name
   ```
-  In this example, the retrieved Jamf record fields are available as `%asset_tag%` and `%SITE%` respectively.
+  In this example, the retrieved Jamf record fields are available as `%ASSET_TAG%` and `%SITE%` respectively.
 
 ### Naming Scheme Tokens
 
