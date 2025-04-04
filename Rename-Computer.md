@@ -186,6 +186,16 @@ Once this configuration profile is deployed, the following tokens become availab
 - **`%PROFILEJSSID%`**: Jamf Pro ID of the Configuration Profile
 - **`%EXTENSIONATTRIBUTE_#%`**: Extension Attribute ID Number (replace `#` with the attribute ID).
 
+> [!NOTE]
+> **Data Sourcing Order**
+> 
+> The tool now populates tokens using a cascading fallback system:
+> - **Local Data**: Tokens are first populated from data available on the local computer.
+> - **Managed Preferences**: If a token isn’t found locally, the tool checks the managed preferences plist
+> - **Jamf Inventory**: Finally, any unresolved tokens are filled using data from Jamf Inventory (including General, Location, and Hardware information).
+> 
+> This layered approach ensures that the most relevant data is used for naming, with graceful fallbacks if certain values are missing.
+
 ## Redefining Token Values
 
 You can redefine token values using substitution rules stored in a managed plist named `tech.rocketman.tokensubstitution` (this filename cannot be changed).
