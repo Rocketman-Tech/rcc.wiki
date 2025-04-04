@@ -112,6 +112,17 @@ The tool supports tokens enclosed in `%` that are replaced with corresponding da
 
 If a token cannot be resolved, the tool logs an error and exits.
 
+#### Flexible Token Substitution for Managed Variables
+
+In addition to the predefined local tokens, the tool also supports injecting any managed configuration variable directly into the naming scheme using an extended syntax. To do this, simply prefix the token with an equals sign (`=`) within the percent delimiters. 
+
+For example, using:
+```xml
+<key>computerName</key>
+<string>%=BUILDINGNAME:3%-%=USERNAME:5%</string>
+```
+will extract the first 3 characters of the `BUILDINGNAME` and the first 5 characters of the `USERNAME` values—even if these tokens aren’t defined as local computer variables. If a variable does not exist, its literal value is used without causing an error.
+
 #### Local Computer Variables
 
 These tokens are available on every system:
