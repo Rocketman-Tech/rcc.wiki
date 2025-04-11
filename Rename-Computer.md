@@ -104,7 +104,7 @@ Specifies one or more `alias:field` pairs used to retrieve additional data from 
 
 ### Naming Scheme Tokens
 
-The tool supports tokens enclosed in `%` that are replaced with corresponding values. Tokens can be formatted to extract substrings:
+Tokens enclosed in `%` that are replaced with corresponding values can be formatted to extract substrings:
 
 - **`:n`**: Uses the first `n` characters.
 - **`:-n`**: Uses the last `n` characters.
@@ -114,7 +114,7 @@ If a token cannot be resolved, the tool logs an error and exits.
 
 #### Flexible Token Substitution for Managed Variables
 
-The tool supports injecting any managed configuration variable directly into the naming scheme using an extended syntax. **All tokens (both local and managed) must include an equals sign (`=`) immediately after the opening `%` to be substituted with their corresponding values.** Tokens without the equals sign will be interpreted as literal strings.
+The tool supports injecting any managed configuration variable directly into the naming scheme using an extended syntax. **All such tokens (both local and managed) must include an equals sign (`=`) immediately after the opening `%` to be substituted with their corresponding values.** Tokens without the equals sign will be interpreted as literal strings.
 
 For example, using:
 ```xml
