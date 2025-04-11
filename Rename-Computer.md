@@ -14,13 +14,13 @@ To do this, we will need to create the following:
 ### Example Configuration Profile
 Below is a Managed PLIST that can be deployed through a Configuration Profile to the following domain: `tech.rocketman.rename`
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
   <dict>
     <key>computerName</key>
-    <string>%SERIAL:6%-%LOCALUSERNAME:8%</string>
+    <string>%=SERIAL:6%-%=LOCALUSERNAME:8%</string>
     <key>case</key>
     <string>upper</string>
   </dict>
@@ -40,13 +40,13 @@ hen setting up the **Launch a Tool Script** in Jamf Pro, use the following scrip
 ### Required Parameters
 
 #### `--computerName`
-Specifies the naming scheme for the computer. The scheme supports tokens enclosed in `%` that are replaced with values derived from local and managed sources.
+Specifies the naming scheme for the computer. The scheme supports tokens enclosed in `%` that are replaced with values derived from local and managed sources. **Important:** All tokens that are intended for dynamic substitution **must include an equals sign (`=`) immediately after the opening `%`**. Tokens written without the equals sign will be treated as literal text.
 
 - **Type**: string
 - **Required**: Yes
 - **Example**:
   ```bash
-  rocketman RenameComputer --computerName %MODEL:3%-%BUILDINGNAME:3%-%LOCALUSERNAME%
+  rocketman RenameComputer --computerName %=MODEL:3%-%=BUILDINGNAME:3%-%=LOCALUSERNAME%
   ```
 
 ### Optional Parameters
@@ -114,96 +114,64 @@ If a token cannot be resolved, the tool logs an error and exits.
 
 #### Flexible Token Substitution for Managed Variables
 
-The tool also supports injecting any managed configuration variable directly into the naming scheme using an extended syntax. To do this, simply prefix the token with an equals sign (`=`) within the percent delimiters. 
+The tool supports injecting any managed configuration variable directly into the naming scheme using an extended syntax. **All tokens (both local and managed) must include an equals sign (`=`) immediately after the opening `%` to be substituted with their corresponding values.** Tokens without the equals sign will be interpreted as literal strings.
 
 For example, using:
 ```xml
 <key>computerName</key>
 <string>%=BUILDINGNAME:3%-%=USERNAME:5%</string>
 ```
-will extract the first 3 characters of the `BUILDINGNAME` and the first 5 characters of the `USERNAME` values. If a variable does not exist, its literal value is used without causing an error.
+will extract the first 3 characters of the `BUILDINGNAME` and the first 5 characters of the `USERNAME` values. If a variable does not exist, its literal string is used instead.
 
 #### Local Computer Variables
 
-These tokens are available on every system:
-- **`%SERIAL%`**: Device serial number.
-- **`%MAC%`**: MAC address of the primary network interface.
-- **`%UDID%`**: Unique Device Identifier.
-- **`%LOCALUSERNAME%`**: Currently logged-in user’s short username.
-- **`%LOCALFULLNAME%`**: Currently logged-in user’s full name.
-- **`%MODEL%`**: Model identifier.
-- **`%ARCH%`**: Architecture type.
+These tokens are available on every system. **Remember: to have these tokens substituted dynamically, they must be prefixed with an equals sign (`=`) immediately after the opening `%`.** For example:
+
+- **`%=SERIAL%`**: Device serial number.
+- **`%=MAC%`**: MAC address of the primary network interface.
+- **`%=UDID%`**: Unique Device Identifier.
+- **`%=LOCALUSERNAME%`**: Currently logged-in user’s short username.
+- **`%=LOCALFULLNAME%`**: Currently logged-in user’s full name.
+- **`%=MODEL%`**: Model identifier.
+- **`%=ARCH%`**: Architecture type.
 
 #### Managed Plist Variables
 
-To access these tokens, a configuration profile must be deployed with the domain `tech.rocketman.computerinventory`. Below is an example configuration:
+To access these tokens, deploy a configuration profile with the domain `tech.rocketman.computerinventory`. For example:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-  <dict>    
+  <dict>
     <key>MANAGEMENTID</key>
-    <string>$MANAGEMENTID</string>
+    <string>RM123456</string>
     <key>SITENAME</key>
-    <string>$SITENAME</string>
+    <string>RocketSite</string>
     <key>SITEID</key>
-    <string>$SITEID</string>
-    <key>JAMFUSERNAME</key>
-    <string>$USERNAME</string>
-    <key>JAMFFULLNAME</key>
-    <string>$FULLNAME</string>
+    <string>RS001</string>
     <key>EMAIL</key>
-    <string>$EMAIL</string>
-    <key>PHONE</key>
-    <string>$PHONE</string>
-    <key>POSITION</key>
-    <string>$POSITION</string>
-    <key>DEPARTMENTNAME</key>
-    <string>$DEPARTMENTNAME</string>
-    <key>DEPARTMENTID</key>
-    <string>$DEPARTMENTID</string>
-    <key>BUILDINGNAME</key>
-    <string>$BUILDINGNAME</string>
-    <key>BUILDINGID</key>
-    <string>$BUILDINGID</string>
-    <key>ROOM</key>
-    <string>$ROOM</string>
-    <key>MACADDRESS</key>
-    <string>$MACADDRESS</string>
-    <key>JSSID</key>
-    <string>$JSSID</string>
-    <key>PROFILEJSSID</key>
-    <string>$PROFILEJSSID</string>
+    <string>admin@rocketman.com</string>
+    <!--... and so on... -->
   </dict>
 </plist>
 ```
 
-Once this configuration profile is deployed, the following tokens become available:
-- **`%MANAGEMENTID%`**: Device management ID assigned by Jamf Pro
-- **`%SITENAME%`**: Site Name
-- **`%SITEID%`**: Site ID
-- **`%USERNAME%`**: Username associated with the computer in Jamf Pro (computer-level profiles only)
-- **`%FULLNAME%`** or **`%REALNAME%`**: Full Name
-- **`%EMAIL%`**: Email Address
-- **`%PHONE%`**: Phone Number
-- **`%POSITION%`**: Position
-- **`%DEPARTMENTNAME%`**: Department Name
-- **`%DEPARTMENTID%`**: Department ID
-- **`%BUILDINGNAME%`**: Building Name
-- **`%BUILDINGID%`**: Building ID
-- **`%ROOM%`**: Room
-- **`%JSSID%`**: Jamf Pro ID
-- **`%PROFILEJSSID%`**: Jamf Pro ID of the Configuration Profile
-- **`%EXTENSIONATTRIBUTE_#%`**: Extension Attribute ID Number (replace `#` with the attribute ID).
+Once this configuration profile is deployed, the following tokens become available for dynamic substitution (remember to prefix them with the equals sign `=` when using them in your naming scheme):
+
+- **`%=MANAGEMENTID%`**: Device management ID assigned by Jamf Pro
+- **`%=SITENAME%`**: Site Name  
+- **`%=SITEID%`**: Site ID  
+- **`%=EMAIL%`**: Email Address
+- ... and so on...
 
 > [!NOTE]
 > **Data Sourcing Order**
 > 
-> The tool now populates tokens using a cascading fallback system:
-> - **Local Data**: Tokens are first populated from data available on the local computer.
-> - **Managed Preferences**: If a token isn’t found locally, the tool checks the managed preferences plist
-> - **Jamf Inventory**: Finally, any unresolved tokens are filled using data from Jamf Inventory (including General, Location, and Hardware information).
+> The tool populates token values using a cascading fallback:
+> - **Local Data**: Data is first retrieved from the local system.
+> - **Managed Preferences**: If a token isn’t found locally, the tool checks the managed preferences plist (`tech.rocketman.computerinventory`).
+> - **Jamf Inventory**: Finally, if still unresolved (and if API credentials are provided), data is fetched from Jamf Inventory (including General, Location, and Hardware information).
 > 
 > This layered approach ensures that the most relevant data is used for naming, with graceful fallbacks if certain values are missing.
 
@@ -244,12 +212,13 @@ This configuration replaces `Minneapolis` with `MSP` and `MacBook Pro` with `MBP
 
 ## Advanced Usage Example
 
-The following example renames the computer with complex formatting and substitution:
+The following example renames the computer using complex formatting and substitution:
 
 ```bash
 rocketman RenameComputer \
-  --computerName %MODEL:3%-%BUILDINGNAME:3%-%SERIAL:-4% \
+  --computerName %=MODEL:3%-%=BUILDINGNAME:3%-%=SERIAL:-4%-%=ASSET_TAG%-%=SITE% \
   --case lower \
+  --computerRecordFieldPaths general.asset_tag SITE:general.site.name \
   --simulate
 ```
 
@@ -262,7 +231,7 @@ This outputs a simulated name like `mbp-fln-1hw9`.
    jamf setComputerName -name $COMPUTERNAME
    ```
 2. **Testing**: Use `--simulate` to verify the naming scheme before applying changes.
-3. **Substitution Scope**: Substitution only applies to tokens with finite values, such as `BUILDINGNAME` or `MODEL`.
+3. **Substitution Scope**: Substitution only applies to tokens written with the equals sign (e.g. `%=VARIABLE%`). Tokens without the equals sign are treated as literal text and will not be substituted.
 
 ## Inspiration
 
