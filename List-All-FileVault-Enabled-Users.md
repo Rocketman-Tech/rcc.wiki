@@ -6,19 +6,7 @@ To integrate this tool into a Jamf extension attribute, use the following script
 
 ### Jamf Extension Attribute Script
 
-```bash
-#!/bin/zsh
-
-# Run the Rocketman tool
-result=$(rocketman ListAllFileVaultEnabledUsers)
-
-# Check for errors or empty output
-if [[ $? -ne 0 || -z "$result" ]]; then
-    result="Rocketman tool failed or returned no output"
-fi
-
-echo "<result>$result</result>"
-```
+See it in [this GitHub Gist](https://gist.github.com/rocketman-pat/967cfbd056e73c4ccfb78e1dc1c6b1f1).
 
 This script:
 1. Executes the tool to retrieve a list of FileVault-enabled users.
