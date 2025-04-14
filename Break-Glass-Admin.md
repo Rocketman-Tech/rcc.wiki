@@ -30,37 +30,11 @@ Below is a Managed PLIST that can be deployed through a Configuration Profile to
 ```
 
 ### Example Extension Attribute
-When using the `local` storage method for the backdoor admin password, you will need to create an Extension Attribute to retrieve the backdoor admin password, as shown below: 
+When using the `local` storage method for the backdoor admin password, you will need to create an Extension Attribute to retrieve the backdoor admin password: 
 
 #### Jamf Extension Attribute Script
-```bash
-#!/bin/zsh
 
-# Define the username of the backdoor admin account
-BreakglassAdminUsername=$(defaults read "/Library/Managed Preferences/tech.rocketman.breakglass.plist" shortName)
-
-# Check if rocketman (RCC) is installed
-if ! command -v rocketman &>/dev/null; then
-    echo "<result>RCC Not Installed</result>"
-    exit 0
-fi
-
-# Retrieve the password from the keychain
-BreakglassAdminPassword=$(rocketman GetBackdoorAdminPasswordFromKeychain --shortName "${BreakglassAdminUsername}" 2>/dev/null)
-exitCode=$?
-
-# Evaluate the result
-if [[ $exitCode -eq 0 && -n "$BreakglassAdminPassword" ]]; then
-    # Successfully retrieved password
-    echo "<result>$BreakglassAdminPassword</result>"
-elif [[ $exitCode -eq 1 ]]; then
-    # Tool indicates no password set
-    echo "<result>No Backdoor Admin Password Set</result>"
-else
-    # Any other non-zero exit code is considered an unknown error
-    echo "<result>Other Error Occurred</result>"
-fi
-```
+See it in [this GitHub Gist](https://gist.github.com/rocketman-pat/967cfbd056e73c4ccfb78e1dc1c6b1f1).
 
 For details on setting up the Jamf Pro Extension Attribute with local keychain storage, visit:
 [Get Backdoor Admin Password From Keychain](./Get-Backdoor-Admin-Password-From-Keychain) 
