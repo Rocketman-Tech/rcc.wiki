@@ -2,16 +2,7 @@ The **List All FileVault Enabled Users** tool identifies and displays all user a
 
 ## Recommended Usage: Jamf Extension Attribute
 
-To integrate this tool into a Jamf extension attribute, use the following script example:
-
-### Jamf Extension Attribute Script
-
-Get it from [this GitHub Gist](https://gist.github.com/rocketman-pat/967cfbd056e73c4ccfb78e1dc1c6b1f1).
-
-This script:
-1. Executes the tool to retrieve a list of FileVault-enabled users.
-2. Handles potential errors or empty output to ensure robust reporting in Jamf Pro.
-3. Returns the result in a format suitable for Jamf Pro inventory data.
+To integrate this tool into a Jamf extension attribute, use the script from [this GitHub Gist](https://gist.github.com/rocketman-pat/967cfbd056e73c4ccfb78e1dc1c6b1f1).
 
 ## Quick Start
 
