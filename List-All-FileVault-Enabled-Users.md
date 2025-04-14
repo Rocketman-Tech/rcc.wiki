@@ -6,7 +6,7 @@ To integrate this tool into a Jamf extension attribute, use the following script
 
 ### Jamf Extension Attribute Script
 
-See it in [this GitHub Gist](https://gist.github.com/rocketman-pat/967cfbd056e73c4ccfb78e1dc1c6b1f1).
+Get it from [this GitHub Gist](https://gist.github.com/rocketman-pat/967cfbd056e73c4ccfb78e1dc1c6b1f1).
 
 This script:
 1. Executes the tool to retrieve a list of FileVault-enabled users.
