@@ -1,5 +1,8 @@
 The **Break Glass Admin** tool creates or manages a backdoor administrator account with a customizable, secure password. It supports both static and randomized password generation methods and is designed for emergency access to user devices. Passwords can be stored securely in the system keychain (`local`), in Jamf Pro as an Extension Attribute (`remote`), or in `both` locations.
 
+> [!NOTE]
+> If the specified backdoor admin account already exists on the system, Break Glass Admin will automatically rotate its password using the configured method. It will not delete or recreate the account unless the `--force` flag is provided *and* a password change attempt fails. This ensures a safe and non-destructive update flow by default.
+
 ## Quick Start
 
 To quickly create a backdoor admin account with a randomized password (generated using the NATO phonetic alphabet) that is stored in the local keychain and in Jamf Pro, you will need to deploy the following: 
