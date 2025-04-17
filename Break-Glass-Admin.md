@@ -50,6 +50,9 @@ When setting up the **Launch a Tool Script** in Jamf Pro, use the following scri
 > [!TIP]
 > Make sure to check the **“Update Inventory”** box in the policy's maintenance payload. Without it, extension attributes won’t refresh during recurring check-in.
 
+> [!TIP]
+> Best practice: Run the Break Glass Admin tool on a **weekly schedule** via a recurring check-in policy to rotate the password regularly. For new devices, consider using a separate **one-time onboarding policy** to create the account and set the initial password.
+
 ## Command Options
 
 ### Primary Parameters
