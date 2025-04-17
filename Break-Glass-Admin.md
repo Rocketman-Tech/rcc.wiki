@@ -47,7 +47,7 @@ When setting up the **Launch a Tool Script** in Jamf Pro, use the following scri
 
 - **Parameter 4** (Global Options and Tool Name): `BreakGlassAdmin`
 
-> [!TIP]
+> [!IMPORTANT]
 > Make sure to check the **“Update Inventory”** box in the policy's maintenance payload. Without it, extension attributes won’t refresh during recurring check-in.
 
 > [!TIP]
