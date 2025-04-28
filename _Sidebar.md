@@ -7,7 +7,6 @@
 # Resources
 
 - [Download Releases](https://github.com/Rocketman-Tech/rcc/releases)
-- [Submit an Issue](https://github.com/Rocketman-Tech/rcc/issues/new/choose)
 - [Self Service Icons](./Self-Service-Icons-Repository)
 - [Troubleshooting](./Troubleshooting)
 
@@ -52,3 +51,9 @@
 # Pipeline
 
 - [See the Roadmap](https://github.com/orgs/Rocketman-Tech/projects/10/views/1)
+
+# Submit an Issue
+
+- [Bug report](https://github.com/Rocketman-Tech/rcc/issues/new?template=bug-report.md)  
+- [Feature request](https://github.com/Rocketman-Tech/rcc/issues/new?template=feature-request.md)  
+- [New tool proposal](https://github.com/Rocketman-Tech/rcc/issues/new?template=new-tool-proposal.md)
