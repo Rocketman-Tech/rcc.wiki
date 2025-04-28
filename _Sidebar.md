@@ -54,6 +54,6 @@
 
 # Submit an Issue
 
-- [Bug report](https://github.com/Rocketman-Tech/rcc/issues/new?template=bug-report.md)  
-- [Feature request](https://github.com/Rocketman-Tech/rcc/issues/new?template=feature-request.md)  
-- [New tool proposal](https://github.com/Rocketman-Tech/rcc/issues/new?template=new-tool-proposal.md)
+- [Bug report](https://github.com/Rocketman-Tech/rcc/issues/new?template=bug_report.md)  
+- [Feature request](https://github.com/Rocketman-Tech/rcc/issues/new?template=feature_request.md)  
+- [New tool proposal](https://github.com/Rocketman-Tech/rcc/issues/new?template=tool_request.md)
