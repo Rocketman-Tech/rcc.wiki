@@ -31,7 +31,7 @@ Specifies the Jamf API Client ID for authentication.
 - **Required**: Yes
 - **Example**:
   ```bash
-  rocketman --clientId "YOUR_CLIENT_ID"
+  --clientId "YOUR_CLIENT_ID"
   ```
 
 #### `--clientSecret [string]`
@@ -41,7 +41,7 @@ Specifies the Jamf API Client Secret for authentication.
 - **Required**: Yes
 - **Example**:
   ```bash
-  rocketman --clientSecret "YOUR_CLIENT_SECRET"
+  --clientSecret "YOUR_CLIENT_SECRET"
   ```
 
 ### Optional Parameters
@@ -53,7 +53,7 @@ Defines the domain for options set in local or managed plists.
 - **Default**: `tech.rocketman.edituserprofile`
 - **Example**:
   ```bash
-  rocketman --domain "custom.domain.selectTool"
+  --domain "custom.domain.selectTool"
   ```
 
 #### `--logo [path]`
@@ -63,7 +63,7 @@ Specifies the file path to a logo to display in the dialog.
 - **Default**: None
 - **Example**:
   ```bash
-  rocketman --logo /path/to/logo.png
+  --logo /path/to/logo.png
   ```
 
 #### `--title [string]`
@@ -73,7 +73,7 @@ Sets the title of the dialog window that the user sees.
 - **Default**: `Gathering Company Information`
 - **Example**:
   ```bash
-  rocketman --title "Select Your Location and Department"
+  --title "Select Your Location and Department"
   ```
 
 #### `--description [string]`
@@ -83,7 +83,7 @@ Defines the description text displayed in the dialog.
 - **Default**: `Please provide the following information.`
 - **Example**:
   ```bash
-  rocketman --description "Select the options that apply to your work location."
+  --description "Select the options that apply to your work location."
   ```
 
 #### `--width [string]`
@@ -93,7 +93,7 @@ Specifies the width of the dialog box.
 - **Default**: `615`
 - **Example**:
   ```bash
-  rocketman --width 800
+  --width 800
   ```
 
 #### `--height [string]`
@@ -103,7 +103,7 @@ Specifies the height of the dialog box.
 - **Default**: `300`
 - **Example**:
   ```bash
-  rocketman --height 500
+  --height 500
   ```
 
 #### `--selection [building | department | both]`
@@ -114,7 +114,7 @@ Determines whether the user selects a building, department, or both.
 - **Default**: `both`
 - **Example**:
   ```bash
-  rocketman --selection building
+  --selection building
   ```
 
 #### `--simulate`
@@ -124,7 +124,7 @@ Enables simulation mode, which prevents sending updates to Jamf Pro.
 - **Default**: False
 - **Example**:
   ```bash
-  rocketman --simulate
+  --simulate
   ```
 
 ## Required API Permissions
