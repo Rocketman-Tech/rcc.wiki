@@ -1,24 +1,43 @@
-The **Edit User Profile** tool facilitates user selection of a building, department, or both, based on the information available in Jamf Pro. This tool simplifies the configuration process by presenting users with a dialog box to make their selections, which are then updated in Jamf Pro.
+The **Edit User Profile** tool facilitates user input for a range of account and device details based on the information available in Jamf Pro. This tool simplifies the configuration process by presenting users with a dialog box to make their selections.
+
+Users can supply:
+
+- User Name  
+- Full Name  
+- E‑Mail  
+- Computer Name  
+- Asset Tag  
+- Room  
+- Position  
+- Configuration  
+- Building  
+- Department  
+
+All inputs are collected via a single dialog and then updated in Jamf Pro.
 
 ## Quick Start
 
-To quickly prompt users for their building and department, use the following command:
+To launch the tool and prompt for all fields, including support‑team name and custom window sizing:
 
 ### Example Command
 
 ```bash
-rocketman EditUserProfile \
-  --clientId "YOUR_CLIENT_ID" \
-  --clientSecret "YOUR_CLIENT_SECRET" \
-  --title "Please select your Building and Department" \
-  --description "In order for IT to provide you with the applications and configurations you need, we need you to select your Building and your Department. If you need help, contact your hiring manager." \
-  --selection both
+sudo rocketman EditUserProfile \
+--clientId "YOUR_CLIENT_ID" \
+--clientSecret "YOUR_CLIENT_SECRET" \
+--selection both \
+--description "Please fill out the form below in order for IT to provide you with the applications and configurations you need.\n\nIf you need help, contact your hiring manager." \
+--title " " \
+--width 1000
 ```
 
 This command will:
 1. Retrieve available buildings and/or departments from Jamf Pro using the provided API credentials.
-2. Display a dialog box prompting the user to select from the options.
-3. Update the user's building and department information in Jamf Pro.
+2. Display a dialog box prompting the user for all fields.
+3. Define a description.
+5. Clear out the title field so the default banner can stand by itself.
+6. Set width to 1000 for more breathing room.
+7. Update the user's information in Jamf Pro.
 
 ## Command Options
 
@@ -66,31 +85,68 @@ Specifies the file path to a logo to display in the dialog.
   --logo /path/to/logo.png
   ```
 
-#### `--title [string]`
-Sets the title of the dialog window that the user sees.
-
-- **Type**: string
-- **Default**: `Gathering Company Information`
+#### `--backgroundImage [string]`
+Specifies the file path to an image to display in the header
+- **Type**: string  
+- **Required**: No  
 - **Example**:
   ```bash
-  --title "Select Your Location and Department"
+  --backgroundImage "/path/to/background.png"
+  ```
+
+#### `--supportTeamName [string]`
+
+Specifies the name of the support team for use in the default description template (see defaults for `--description`).
+
+* **Type**: string
+* **Required**: No (only needed if you rely on the default `--description`)
+* **Example**:
+
+  ```bash
+  --supportTeamName "IT Support"
+  ```
+
+#### `--title [string]`
+
+Sets the title of the dialog window. If omitted, defaults to:
+
+```
+Happy %=WEEKDAY%!, %=LOCALUSERNAME%! 
+Welcome to your new %=MODEL%
+```
+
+* **Type**: string
+* **Default**: the template shown above
+* **Example**:
+
+  ```bash
+  --title "Welcome to your new %=MODEL%!"
   ```
 
 #### `--description [string]`
-Defines the description text displayed in the dialog.
 
-- **Type**: string
-- **Default**: `Please provide the following information.`
-- **Example**:
+Defines the description text displayed in the dialog. If omitted, defaults to:
+
+```
+Please enter the **required** (\*) information for your %=MODEL%, select your preferred
+**Configuration** then click **Continue** to start applying settings to your new Mac.
+
+If you need assistance, please contact the **%=SUPPORTTEAM%**.
+```
+
+* **Type**: string
+* **Default**: the template shown above (requires `--supportTeamName` to populate `%=SUPPORTTEAM%` if `--description` is omitted)
+* **Example**:
+
   ```bash
-  --description "Select the options that apply to your work location."
+  --description "Please fill out the form below in order for IT to provide you with the applications and configurations you need.\n\nIf you need help, contact your hiring manager."
   ```
 
 #### `--width [string]`
 Specifies the width of the dialog box.
 
 - **Type**: string
-- **Default**: `615`
+- **Default**: `750`
 - **Example**:
   ```bash
   --width 800
@@ -100,7 +156,7 @@ Specifies the width of the dialog box.
 Specifies the height of the dialog box.
 
 - **Type**: string
-- **Default**: `300`
+- **Default**: `720`
 - **Example**:
   ```bash
   --height 500
@@ -117,6 +173,18 @@ Determines whether the user selects a building, department, or both.
   --selection building
   ```
 
+#### `--dialogArgs [ARGS...]`
+
+Passes any additional raw arguments directly through to SwiftDialog. Use this to leverage custom SwiftDialog flags or options not otherwise exposed by this tool.
+
+* **Type**: array of strings
+* **Required**: No
+* **Example**:
+
+  ```bash
+  --dialogArgs --button1text "Continue" --icon "/path/to/icon.icns"
+  ```
+
 #### `--simulate`
 Enables simulation mode, which prevents sending updates to Jamf Pro.
 
@@ -131,8 +199,9 @@ Enables simulation mode, which prevents sending updates to Jamf Pro.
 
 The Jamf Pro API Roles and Clients used with **Update User Info** must have the following permissions to ensure proper functionality:
 
-- **Read Buildings**
-- **Read Departments**
+* **Read Buildings**
+* **Read Departments**
+* **Read Computers**
 
 Ensure that these permissions are assigned to your API client configuration in Jamf Pro prior to executing the tool.
 
@@ -141,15 +210,16 @@ Ensure that these permissions are assigned to your API client configuration in J
 To create a fully customized dialog box for building and department selection, including logo and window size adjustments:
 
 ```bash
-rocketman EditUserProfile \
-  --clientId "YOUR_CLIENT_ID" \
-  --clientSecret "YOUR_CLIENT_SECRET" \
-  --logo "/path/to/company_logo.png" \
-  --title "Select Your Building and Department" \
-  --description "Choose the most appropriate options to ensure correct configuration." \
-  --width 800 \
-  --height 500 \
-  --selection both
+sudo rocketman -l DEBUG EditUserProfile \
+--clientId "YOUR_CLIENT_ID" \
+--clientSecret "YOUR_CLIENT_SECRET" \
+--selection both \
+--supportTeamName "Support Department" \
+--description "Please fill out the form below in order for IT to provide you with the applications and configurations you need.\n\nIf you need help, contact your hiring manager." \
+--title " " \
+--width 1000 \
+--logo '/Users/admin-primary/Downloads/Rocketman R - Blue - Margins.png' \
+--backgroundImage '/Users/admin-primary/Downloads/Google Docs Banner_ - Other Pages.png'
 ```
 
 ## Important Notes
