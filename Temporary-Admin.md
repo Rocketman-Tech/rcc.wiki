@@ -99,15 +99,6 @@ Specifies the name of a static group from which the user will be removed after r
   --removeGroup "Temporary Admin Privileges"
   ```
 
-#### `--uploadLog`
-Uploads system logs for the duration of admin rights to the computer's record as an attachment, enhancing accountability.
-
-- **Type**: boolean flag
-- **Example**:
-  ```bash
-  --uploadLog
-  ```
-
 #### `--clientId [string]` and `--clientSecret [string]`
 Jamf API credentials are required if `--removeGroup` or `--uploadLog` is used to authenticate and perform group modifications or log uploads.
 
@@ -161,6 +152,168 @@ Enables preview mode, allowing users to view potential changes without applying 
   ```bash
   --simulate
   ```
+
+### Optional Upload Log Parameters
+
+#### `--uploadLog [sharepoint | s3 | gcs]`
+
+Defines the upload destination for logs collected during the admin session.
+
+* **Type**: string
+* **Choices**: `sharepoint`, `s3`, `gcs`
+* **Example**:
+
+  ```bash
+  rocketman TemporaryAdmin --uploadLog gcs
+  ```
+
+#### `--filePaths [list of strings]`
+
+Absolute paths of log files to include in the upload bundle.
+
+* **Type**: array
+* **Required**: Yes, when `--uploadLog` is set
+* **Example**:
+
+  ```bash
+  --uploadLog s3 --filePaths /var/log/jamf.log /var/log/install.log
+  ```
+
+#### `--bucketName [string]`
+
+Destination bucket name for `s3` or `gcs` uploads.
+
+* **Type**: string
+* **Required**: Yes for `s3` or `gcs`
+* **Example**:
+
+  ```bash
+  --bucketName my-logs-bucket
+  ```
+
+#### `--awsRegion [string]`
+
+AWS region of the S3 bucket.
+
+* **Type**: string
+* **Required**: Yes for `s3`
+* **Example**:
+
+  ```bash
+  --awsRegion us-east-1
+  ```
+
+#### `--sharepointSiteUrl [string]`
+
+SharePoint site URL for `sharepoint` uploads.
+
+* **Type**: string
+* **Required**: Yes for `sharepoint`
+* **Example**:
+
+  ```bash
+  --sharepointSiteUrl https://contoso.sharepoint.com/sites/logs
+  ```
+
+#### `--uploadName [string]`
+
+Filename for the ZIP archive containing the logs.
+
+* **Type**: string
+* **Default**: `upload-zip`
+* **Example**:
+
+  ```bash
+  --uploadName admin-session-logs
+  ```
+
+#### `--maxFileSize [int]`
+
+Maximum allowed size (MB) per file in the upload bundle.
+
+* **Type**: integer
+* **Default**: 50
+* **Example**:
+
+  ```bash
+  --maxFileSize 100
+  ```
+
+#### `--uploadClientId [string]`
+
+Client ID or Access Key for the Upload Jamf Logs tool.
+
+* **Type**: string
+* **Required**: Yes when `--uploadLog` is set
+* **Example**:
+
+  ```bash
+  --uploadClientId YOUR_UPLOAD_TOOL_CLIENT_ID
+  ```
+
+#### `--uploadClientSecret [string]`
+
+Client Secret, Auth Token, or credentials path for the Upload Jamf Logs tool.
+
+* **Type**: string
+* **Required**: Yes when `--uploadLog` is set
+* **Example**:
+
+  ```bash
+  --uploadClientSecret /path/to/credentials.json
+  ```
+
+## Advanced Usage Example
+
+Below is an advanced managed plist that can be deployed through a Configuration Profile to the following domain: `tech.rocketman.tempadmin`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>action</key>
+    <string>promote</string>
+    <key>timeMin</key>
+    <integer>5</integer>
+    <key>askReason</key>
+    <string>Please state your reason for needing admin rights.</string>
+    <key>removeGroup</key>
+    <string>Temporary Admin Privileges</string>
+
+    <!-- Jamf API credentials for group modifications -->
+    <key>clientId</key>
+    <string>YOUR_JAMF_CLIENT_ID</string>
+    <key>clientSecret</key>
+    <string>YOUR_JAMF_CLIENT_SECRET</string>
+
+    <!-- Upload Jamf Logs integration -->
+    <key>uploadLog</key>
+    <string>gcs</string>            <!-- one of "sharepoint", "s3", or "gcs" -->
+    <key>bucketName</key>
+    <string>rcc-logs</string>       <!-- for S3 or GCS -->
+    <key>uploadClientId</key>
+    <string>YOUR_UPLOAD_TOOL_CLIENT_ID</string>
+    <key>uploadClientSecret</key>
+    <string>/path/to/credentials.json</string>  <!-- for GCS or S3 secret key -->
+    <key>filePaths</key>
+    <array>
+      <string>/var/log/jamf.log</string>
+      <string>/var/log/rocketman.log</string>
+    </array>
+    <key>uploadName</key>
+    <string>admin-session-logs</string>
+    <key>maxFileSize</key>
+    <integer>50</integer>           <!-- max MB per file -->
+
+    <!-- Optional for SharePoint or S3 -->
+    <key>sharepointSiteUrl</key>
+    <string>https://contoso.sharepoint.com/sites/logs</string>
+    <key>awsRegion</key>
+    <string>us-east-1</string>
+  </dict>
+</plist>
+```
 
 ## Important Notes
 
