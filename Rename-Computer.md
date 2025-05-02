@@ -51,8 +51,8 @@ Specifies the naming scheme for the computer. The scheme supports tokens enclose
 
 ### Optional Parameters
 
-#### `--clientId [string]`
-Specifies the Jamf API Client ID for authentication.
+#### `--clientId`
+Specifies the Jamf API Client ID.
 
 - **Type**: string
 - **Required**: Yes
@@ -61,8 +61,8 @@ Specifies the Jamf API Client ID for authentication.
   --clientId "YOUR_CLIENT_ID"
   ```
 
-#### `--clientSecret [string]`
-Specifies the Jamf API Client Secret for authentication.
+#### `--clientSecret`
+Specifies the Jamf API Client Secret.
 
 - **Type**: string
 - **Required**: Yes
