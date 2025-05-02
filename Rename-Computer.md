@@ -51,14 +51,24 @@ Specifies the naming scheme for the computer. The scheme supports tokens enclose
 
 ### Optional Parameters
 
-#### `--domain`
-Defines the domain for the managed plist. The plist includes configuration and substitution data.
+#### `--clientId [string]`
+Specifies the Jamf API Client ID for authentication.
 
 - **Type**: string
-- **Default**: `tech.rocketman.rename`
+- **Required**: Yes
 - **Example**:
   ```bash
-  rocketman RenameComputer --domain "custom.domain.name"
+  --clientId "YOUR_CLIENT_ID"
+  ```
+
+#### `--clientSecret [string]`
+Specifies the Jamf API Client Secret for authentication.
+
+- **Type**: string
+- **Required**: Yes
+- **Example**:
+  ```bash
+  --clientSecret "YOUR_CLIENT_SECRET"
   ```
 
 #### `--case`
