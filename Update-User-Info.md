@@ -58,23 +58,26 @@ When setting up the **Launch a Tool Script** in Jamf Pro, use the following scri
 ### Required Parameters
 
 #### `--clientId [string]`
-Provides the Jamf API Client ID required to authenticate with the Jamf Pro API.
-
+Provides the Jamf API Client ID required to authenticate with the Jamf Pro API when performing directory lookups.  
 - **Type**: string
-- **Required**: Yes
+- **Required**: Depends
+  - **Required** when `--server` is set to `ldap`, `idp`, or `both`.  
+  - **Not required** if `--server none` is specified.
 - **Example**:
   ```bash
-  rocketman --clientId "yourClientId"
+  --clientId "yourClientId"
   ```
 
 #### `--clientSecret [string]`
-Supplies the Jamf API Client Secret for authentication, used in conjunction with the `--clientId`.
+Supplies the Jamf API Client Secret for authentication, used in conjunction with the `--clientId`.  
 
 - **Type**: string
-- **Required**: Yes
+- **Required**: Depends
+  - **Required** when `--server` is set to `ldap`, `idp`, or `both`.  
+  - **Not required** if `--server none` is specified.
 - **Example**:
   ```bash
-  rocketman --clientSecret "yourClientSecret"
+  --clientSecret "yourClientSecret"
   ```
 
 ### Optional Parameters
@@ -86,18 +89,20 @@ Defines the domain for configuration options, including plist configurations. De
 - **Default**: `tech.rocketman.updateUserInfo`
 - **Example**:
   ```bash
-  rocketman --domain "custom.domain.updateUserInfo"
+  --domain "custom.domain.updateUserInfo"
   ```
 
-#### `--server [ldap | idp | both]`
-Specifies the type of directory server for username lookup: LDAP, Identity Provider (IDP), or both.
+#### `--server [ldap | idp | both | none]`
+Specifies the type of directory server lookup to perform before updating Jamf Pro:
+- `ldap` – query an LDAP directory  
+- `idp` – query an Identity Provider  
+- `both` – perform both lookups in sequence  
+- `none` – **skip all directory lookups** and update Jamf Pro directly with the local username and full name
 
-- **Type**: string
-- **Choices**: `ldap`, `idp`, `both`
-- **Example**:
-  ```bash
-  rocketman --server both
-  ```
+**Example:**
+```bash
+rocketman UpdateUserInfo --server none
+```
 
 #### `--domains [list of strings]`
 A list of domains to append to the username for more accurate matching in systems where users may have multiple domain associations. This is crucial when users have email-like usernames (e.g., `chris@rocketman.tech`).
@@ -106,7 +111,7 @@ A list of domains to append to the username for more accurate matching in system
 - **Required**: No
 - **Example**:
   ```bash
-  rocketman --domains @rocketman.tech @support.rocketman.com
+  --domains @rocketman.tech @support.rocketman.com
   ```
 
 #### `--ignore [list of strings]`
@@ -115,7 +120,7 @@ Specifies local accounts (such as backdoor admin accounts) to ignore when determ
 - **Type**: array
 - **Example**:
   ```bash
-  rocketman --ignore admin backup
+  --ignore admin backup
   ```
 
 #### `--simulate`
@@ -124,7 +129,7 @@ Runs the tool in simulation mode, displaying the actions that would be performed
 - **Type**: boolean (flag)
 - **Example**:
   ```bash
-  rocketman --simulate
+  --simulate
   ```
 
 ## Required API Permissions
@@ -164,7 +169,29 @@ rocketman UpdateUserInfo \
 
 This example performs a simulated lookup on both LDAP and IDP servers, previewing changes without sending updates to Jamf Pro.
 
+### Example 3: Local Recon without API Credentials
+
+```bash
+rocketman UpdateUserInfo \
+  --server none
+```
+
+This will bypass any directory integration and internally run:
+
+```bash
+jamf recon -endUsername <localUsername> -realname <localFullName>
+```
+
+to update the computer’s inventory record with the logged‑in user’s local information.
+
 ## Important Notes
 
 - **Domain Cycling**: Each provided domain is appended to the username in succession until a match is found. This process is repeated for each directory server (LDAP and/or IDP).
 - **Error Handling**: If no match is found, the tool outputs a summary of all attempted username guesses and an error message.
+- **No Directory Integration**: If `--server none` is used or API credentials are omitted, the tool bypasses all directory checks and runs:
+
+  ```bash
+  jamf recon -endUsername <localUsername> -realname <localFullName>
+  ```
+
+  to populate the Computer Inventory record directly with the local user’s name.
