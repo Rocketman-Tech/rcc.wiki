@@ -119,6 +119,8 @@ Tokens enclosed in `%` that are replaced with corresponding values can be format
 - **`:n`**: Uses the first `n` characters.
 - **`:-n`**: Uses the last `n` characters.
 - **`:=n`**: Uses the center `n` characters.
+- **`:wX:Y`**: Extracts `Y` characters starting at the beginning of the `X`-th word.
+  For example, `%=LOCALFULLNAME:w1:1%` gets the **first letter of the first word**, and `%=LOCALFULLNAME:w2:4%` gets the **first 4 letters of the second word**.
 
 If a token cannot be resolved, the tool logs an error and exits.
 
