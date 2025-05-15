@@ -9,7 +9,6 @@ Users can supply:
 - Asset Tag  
 - Room  
 - Position  
-- Configuration  
 - Building  
 - Department  
 
