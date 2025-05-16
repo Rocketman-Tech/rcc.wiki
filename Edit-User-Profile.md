@@ -24,7 +24,6 @@ To launch the tool and prompt for all fields, including support‑team name and 
 sudo rocketman EditUserProfile \
 --clientId "YOUR_CLIENT_ID" \
 --clientSecret "YOUR_CLIENT_SECRET" \
---selection both \
 --description "Please fill out the form below in order for IT to provide you with the applications and configurations you need.\n\nIf you need help, contact your hiring manager." \
 --title " " \
 --width 1000
@@ -72,6 +71,66 @@ Defines the domain for options set in local or managed plists.
 - **Example**:
   ```bash
   --domain "custom.domain.selectTool"
+  ```
+
+#### `--requiredFields [string]`
+
+Specifies a space-separated list of fields that **must** be completed in the dialog.
+
+* **Type**: string (space-separated)
+* **Required**: No
+* **Options**: `username`, `fullname`, `email`, `room`, `position`, `building`, `department`, `computername`, `assettag`
+* **Example**:
+
+  ```bash
+  --requiredFields username fullname email
+  ```
+
+#### `--disableFields [string]`
+
+Specifies a space-separated list of fields that **will not** be shown in the dialog.
+
+* **Type**: string (space-separated)
+* **Required**: No
+* **Options**: `username`, `fullname`, `email`, `room`, `position`, `building`, `department`, `computername`, `assettag`
+* **Example**:
+
+  ```bash
+  --disableFields assettag department
+  ```
+
+#### `--phone [string]`
+
+Provides a default phone number to pre-populate the Phone field and to be referenced in your custom text via the `%=` variables.
+
+- **Type**: string  
+- **Required**: No  
+- **Example**:
+  ```bash
+  --phone "+1-555-123-4567"
+  ```
+
+* **Usage in templates**: you can reference this value in `--description` (or title, etc.) using the placeholder `%=PHONE%`.
+
+  ```bash
+  --description "Need help? Call us at %=PHONE%."
+  ```
+
+#### `--email [string]`
+
+Provides a default email address to pre-populate the E-Mail field and to be referenced in your custom text via the `%=` variables.
+
+* **Type**: string
+* **Required**: No
+* **Example**:
+
+  ```bash
+  --email "user@example.com"
+  ```
+* **Usage in templates**: you can reference this value in `--description` (or title, etc.) using the placeholder `%=EMAIL%`.
+
+  ```bash
+  --description "Questions? Email us at %=EMAIL%."
   ```
 
 #### `--logo [path]`
@@ -127,8 +186,8 @@ Welcome to your new %=MODEL%
 Defines the description text displayed in the dialog. If omitted, defaults to:
 
 ```
-Please enter the **required** (\*) information for your %=MODEL%, select your preferred
-**Configuration** then click **Continue** to start applying settings to your new Mac.
+Please enter the **required** (\*) information for your %=MODEL%, then click
+**Continue** to start applying settings to your new Mac.
 
 If you need assistance, please contact the **%=SUPPORTTEAM%**.
 ```
@@ -159,17 +218,6 @@ Specifies the height of the dialog box.
 - **Example**:
   ```bash
   --height 500
-  ```
-
-#### `--selection [building | department | both]`
-Determines whether the user selects a building, department, or both.
-
-- **Type**: string
-- **Choices**: `building`, `department`, `both`
-- **Default**: `both`
-- **Example**:
-  ```bash
-  --selection building
   ```
 
 #### `--dialogArgs [ARGS...]`
@@ -212,13 +260,15 @@ To create a fully customized dialog box for building and department selection, i
 sudo rocketman -l DEBUG EditUserProfile \
 --clientId "YOUR_CLIENT_ID" \
 --clientSecret "YOUR_CLIENT_SECRET" \
---selection both \
---supportTeamName "Support Department" \
---description "Please fill out the form below in order for IT to provide you with the applications and configurations you need.\n\nIf you need help, contact your hiring manager." \
---title " " \
---width 1000 \
---logo '/Users/admin-primary/Downloads/Rocketman R - Blue - Margins.png' \
---backgroundImage '/Users/admin-primary/Downloads/Google Docs Banner_ - Other Pages.png'
+--requiredFields username fullname email building department \
+--disableFields assettag \
+--phone "+1-555-123-4567" \
+--email "jane.doe@rocketman.tech" \
+--supportTeamName "IT Support" \
+--description "Welcome aboard! Please complete the **required** fields below to help us set up your account and hardware.\n\nIf you encounter any issues, reach out to the IT Support team.\n\nPhone: %=PHONE%\n\nEmail: %=EMAIL%" \
+--title "🚀 Rocketman Tech Profile Setup" \
+--width 800 \
+--height 700
 ```
 
 ## Important Notes
