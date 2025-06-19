@@ -22,8 +22,8 @@ Below is a Managed PLIST that can be deployed through a Configuration Profile to
   <dict>
     <key>passMethod</key>
     <string>nato</string>
-    <key>storage</key>
-    <string>local</string>
+    <key>saveToJamf</key>
+    <true />
     <key>shortName</key>
     <string>breakglass</string>
     <key>fullName</key>
