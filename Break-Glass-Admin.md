@@ -33,7 +33,7 @@ Below is a Managed PLIST that can be deployed through a Configuration Profile to
 ```
 
 ### Example Extension Attribute
-You will need to create an Extension Attribute to retrieve the backdoor admin password if param `--saveToJamf` is specified: 
+You will need to create an Extension Attribute to retrieve the backdoor admin password: 
 
 #### Jamf Extension Attribute Script
 
