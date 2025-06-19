@@ -73,18 +73,11 @@ Specifies the password generation method.
   --passMethod xkcd
   ```
 
-#### `--storage [local | remote | both]`
-Specifies where the password will be stored.
-> [!TIP]
-> For security and stability, use the `local` storage method. The `both` and `remote` options are advanced storage options provided only for legacy scenarios and migration from older LAPS methods.
-- **Default:** `local`
-- **Options:**
-  - `local`: Stores the password in a hidden, secure file on the system keychain. This file is accessible only by Rocketman Command Center and can (if desired) be synced to Jamf Pro through an Extension Attribute. For details on setting up this Extension Attribute, see [Get Backdoor Admin Password From Keychain](./Get-Backdoor-Admin-Password-From-Keychain).
-  - `remote`: Stores the password directly in Jamf Pro via the API as an Extension Attribute. This legacy method is less secure and stable than `local` storage because it involves sending Jamf Pro API credentials in plain text. It is only required in certain use cases. Requires `--clientId` and `--clientSecret`
-  - `both`: Stores the password in both the `local` system keychain and in the `remote` Jamf Pro Extension Attribute. This option is useful when migrating from older LAPS methods where the password is only stored within a Jamf Pro Extension Attribute. Once all passwords are stored locally, you can eliminate the API call and use the more secure `local` method exclusively. Requires `--clientId` and `--clientSecret`
+#### `--saveToJamf`
+Specifies if you want to save password into jamf extension attribute.
 - **Example:**
   ```
-  --storage local
+  --saveToJamf
   ```
 
 #### `--shortName [string]`
@@ -160,30 +153,22 @@ Only applicable when using `--passMethod custom`
 - `--minDigit [integer]`: Minimum number of digits. *(Default: 1)*
 - `--minSpecial [integer]`: Minimum number of special characters. *(Default: 1)*
 
-### Advanced / Legacy Parameters
+### Advanced
 
 > [!NOTE]
-> *These parameters are provided only for advanced configurations (typically when migrating from older LAPS methods). It is strongly recommended to use `local` storage exclusively for improved security and stability.*
+> *These parameters are provided only for advanced configurations (typically when migrating from older LAPS methods).
 
-#### `--clientId [string]`
-Jamf Pro API Client ID for remote storage configurations.
-- **Usage:** Required only when `--storage` is set to `remote` or `both` as part of a legacy setup.
+#### `--encryptedCredentialsPlistPath [string]`
+Specifies the encrypted credentials plist path for Jamf API authentication.
+- **Usage:** Required only when --saveToJamf is set.
 - **Example:**
   ```bash
-  --clientId ABCD1234
-  ```
-
-#### `--clientSecret [string]`
-Jamf Pro API Client Secret for remote storage configurations.
-- **Usage:** Required only when `--storage` is set to `remote` or `both` as part of a legacy setup.
-- **Example:**
-  ```bash
-  --clientSecret XYZ7890
+  --encryptedCredentialsPlistPath /my/path/to/encrypted-credentials.enc
   ```
 
 #### `--extAttr [string]`
 Specifies the name of the Jamf Pro Extension Attribute used to store the password when using `remote` or `both` storage.
-- **Default:** `RCC: Breakglass Admin Password - Commander`
+- **Default:** `RCC Break Glass Admin Password`
 - **Example:**
   ```bash
   --extAttr "RCC: Breakglass Admin Password - Commander"
