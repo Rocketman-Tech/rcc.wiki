@@ -37,8 +37,6 @@ You will need to create an Extension Attribute to retrieve the backdoor admin pa
 
 #### Jamf Extension Attribute Script
 
-See it in [this GitHub Gist](https://gist.github.com/rocketman-pat/967cfbd056e73c4ccfb78e1dc1c6b1f1).
-
 For details on setting up the Jamf Pro Extension Attribute with local keychain storage, visit:
 [Get Backdoor Admin Password From Keychain](./Get-Backdoor-Admin-Password-From-Keychain) 
 
