@@ -33,7 +33,7 @@ Below is a Managed PLIST that can be deployed through a Configuration Profile to
 ```
 
 ### Example Extension Attribute
-When using the `local` storage method for the backdoor admin password, you will need to create an Extension Attribute to retrieve the backdoor admin password: 
+You will need to create an Extension Attribute to retrieve the backdoor admin password: 
 
 #### Jamf Extension Attribute Script
 
