@@ -201,5 +201,7 @@ Specifies the domain for setting options in local or managed plists.
 
 ## Additional Resources
 
+When saving the backdoor admin password locally, it is saved in the keychain defined by the parameter (--keyChain) with the name defined by the parameter (--extAttr) for the Account defined by the parameter (--shortName). These fields must be defined in the plist /Library/Managed Preferences/tech.rocketman.breakglass.plist so that the GetBackdoorAdminPasswordFromKeychain tool can retrieve it and insert it into the Extension Attribute jamf defined in the parameter (--extAttr). By default `--keyChain` is `/Library/Keychains/System.keychain`, `--extAttr` is `BreakGlass Admin Password` and `--shortName` is `commander`
+
 - For details on setting up the Jamf Pro Extension Attribute with local keychain storage, visit:  
   [Get Backdoor Admin Password From Keychain](./Get-Backdoor-Admin-Password-From-Keychain)
