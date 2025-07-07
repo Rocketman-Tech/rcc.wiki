@@ -1,4 +1,4 @@
-## Need Support?
+## Support
 
 Professional setup, custom integrations, and SLA-backed support are available.
 
