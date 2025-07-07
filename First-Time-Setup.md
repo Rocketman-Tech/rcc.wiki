@@ -8,8 +8,3 @@ To ensure a smooth experience with RCC, please follow the initial setup steps:
 
 > [!IMPORTANT]
 > If your tool requires specific parameters or conditions, make sure to reference the [How to Create a Configuration Profile](./How-to-Create-a-Configuration-Profile) guide for step-by-step instructions.
-
-> [!NOTE]
-> Professional setup, custom integrations, and SLA-backed support are available.
-> 
-> ➡️ [Book a time](https://rkmn.tech/book-epl-wk)
