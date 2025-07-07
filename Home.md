@@ -92,3 +92,11 @@ _The RCC toolbox is modular and organized into individual tools, each tailored f
 ## 🌟 Inspiration
 
 Our documentation approach takes inspiration from tools like [`npm`](https://docs.npmjs.com/cli/v10/commands/npm), blending professionalism with user-friendly guidance.
+
+---
+
+## 💼 Support
+
+Professional setup, custom integrations, and SLA-backed support are available.
+
+➡️ [Book a time](https://rkmn.tech/book-epl)
