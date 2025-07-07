@@ -100,8 +100,3 @@ Ensure that all paths and options with spaces are enclosed in quotation marks.
 ## Default Behavior
 - `DEBUG` level logging can always be found at `/var/log/rocketman.log`
 - RCC installs itself and creates a global `rocketman` command alias, allowing you to invoke it from any location within Terminal.
-
-> [!NOTE]
-> Professional setup, custom integrations, and SLA-backed support are available.
-> 
-> ➡️ [Book a time](https://rkmn.tech/book-epl-wk)
