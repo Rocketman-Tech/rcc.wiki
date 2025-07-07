@@ -99,4 +99,4 @@ Our documentation approach takes inspiration from tools like [`npm`](https://doc
 
 Professional setup, custom integrations, and SLA-backed support are available.
 
-➡️ [Book a time](https://rkmn.tech/book-epl)
+➡️ [Book a time](https://rkmn.tech/book-epl-wk)
