@@ -8,14 +8,6 @@
 
 - [Support & Services](https://github.com/Rocketman-Tech/rcc/wiki/Support-&-Professional-Services)
 
-# Resources
-
-- [Download Releases](https://github.com/Rocketman-Tech/rcc/releases)
-- [Self Service Icons](./Self-Service-Icons-Repository)
-- [Troubleshooting](./Troubleshooting)
-- [License](https://github.com/Rocketman-Tech/rcc/blob/main/LICENSE.md)
-- [Privacy Policy](https://github.com/Rocketman-Tech/rcc/blob/main/PRIVACY.md)
-
 # Tools
 
 - [App Setup Helper](./App-Setup-Helper)  
@@ -48,6 +40,14 @@
   Uploads log files to Jamf.
 - [User Privilege Management](./User-Privilege-Management)  
   Adjusts user roles.
+
+# Resources
+
+- [Download Releases](https://github.com/Rocketman-Tech/rcc/releases)
+- [Self Service Icons](./Self-Service-Icons-Repository)
+- [Troubleshooting](./Troubleshooting)
+- [License](https://github.com/Rocketman-Tech/rcc/blob/main/LICENSE.md)
+- [Privacy Policy](https://github.com/Rocketman-Tech/rcc/blob/main/PRIVACY.md)
 
 # Misc
 
