@@ -1,6 +1,3 @@
 > [!TIP]
-> **💼 Support**
-> 
-> Professional setup, custom integrations, and SLA-backed support are available. 
->  
-> ➡️ [Book a time](https://rkmn.tech/book-epl-wk)
+> Professional setup, custom integrations, and SLA-backed support are available.  
+> ➡️ [Learn more](https://github.com/Rocketman-Tech/rcc/wiki/Support-&-Professional-Services)
