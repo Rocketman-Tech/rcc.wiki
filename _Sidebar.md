@@ -6,7 +6,7 @@
 
 # Support
 
-- Support & Services
+- [Support & Services](https://github.com/Rocketman-Tech/rcc/wiki/Support-&-Professional-Services)
 
 # Resources
 
