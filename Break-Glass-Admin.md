@@ -26,6 +26,10 @@ Below is a Managed PLIST that can be deployed through a Configuration Profile to
     <string>local</string>
     <key>shortName</key>
     <string>breakglass</string>
+    <key>extAttr</key>
+    <string>RCC Break Glass Admin Password</string>
+    <key>keyChain</key>
+    <string>/Library/Keychains/System.keychain</string>
     <key>fullName</key>
     <string>Break Glass Admin</string>
   </dict>
