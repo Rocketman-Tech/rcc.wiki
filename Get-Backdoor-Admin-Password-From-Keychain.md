@@ -12,11 +12,13 @@ To use this tool effectively within a Jamf extension attribute, refer to the fol
 BreakglassAdminUsername=$(defaults read /Library/Managed\Preferences/tech.rocketman.breakglass shortName)
 BreakglassAdminExtAttr=$(defaults read /Library/Managed\Preferences/tech.rocketman.breakglass extAttr)
 BreakglassAdminKeyChain=$(defaults read /Library/Managed\ Preferences/tech.rocketman.breakglass keyChain)
+
 # Check if rocketman (RCC) is installed
 if ! command -v rocketman &>/dev/null; then
   echo "<result>RCC Not Installed</result>"
   exit 0
 fi
+
 # Retrieve the password from the keychain
 BreakglassAdminPassword=$(
 rocketman GetBackdoorAdminPasswordFromKeychain\
@@ -26,6 +28,7 @@ rocketman GetBackdoorAdminPasswordFromKeychain\
   2>/dev/null
 )
 exitCode=$?
+
 # Evaluate the result
 if [[ $exitCode -eq 0 && -n "$BreakglassAdminPassword" ]]; then
   # Successfully retrieved password
