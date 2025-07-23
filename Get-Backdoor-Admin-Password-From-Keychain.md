@@ -43,7 +43,7 @@ fi
 ```
 
 This script:
-1. Sets the username for a backdoor admin account.
+1. Sets the username, extension attribute and keychain path for a backdoor admin account.
 2. Checks if the Rocketman Command Center (RCC) is installed and indicates if it is not.
 3. Attempts to securely retrieve the password for the specified account from the keychain using RCC.
 4. Outputs the password or a relevant status message in a format suitable for Jamf extension attributes.
