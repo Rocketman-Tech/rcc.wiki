@@ -6,32 +6,36 @@ To use this tool effectively within a Jamf extension attribute, refer to the fol
 
 ### Jamf Extension Attribute Script
 
-```bash
+```sh
 #!/bin/zsh
-
-# Define the username of the backdoor admin account
-BreakglassAdminUsername=$(defaults read "/Library/Managed Preferences/tech.rocketman.breakglass.plist" shortName)
-
+# Define the username, extension attribute, and key chain path of the backdoor admin account
+BreakglassAdminUsername=$(defaults read /Library/Managed\Preferences/tech.rocketman.breakglass shortName)
+BreakglassAdminExtAttr=$(defaults read /Library/Managed\Preferences/tech.rocketman.breakglass extAttr)
+BreakglassAdminKeyChain=$(defaults read /Library/Managed\ Preferences/tech.rocketman.breakglass keyChain)
 # Check if rocketman (RCC) is installed
 if ! command -v rocketman &>/dev/null; then
-    echo "<result>RCC Not Installed</result>"
-    exit 0
+  echo "<result>RCC Not Installed</result>"
+  exit 0
 fi
-
 # Retrieve the password from the keychain
-BreakglassAdminPassword=$(rocketman GetBackdoorAdminPasswordFromKeychain --shortName "${BreakglassAdminUsername}" 2>/dev/null)
+BreakglassAdminPassword=$(
+rocketman GetBackdoorAdminPasswordFromKeychain\
+  --shortName "$BreakglassAdminUsername" \
+  --extAttr "$BreakglassAdminExtAttr" \
+  --keyChain "$BreakglassAdminKeyChain" \
+  2>/dev/null
+)
 exitCode=$?
-
 # Evaluate the result
 if [[ $exitCode -eq 0 && -n "$BreakglassAdminPassword" ]]; then
-    # Successfully retrieved password
-    echo "<result>$BreakglassAdminPassword</result>"
+  # Successfully retrieved password
+  echo "<result>$BreakglassAdminPassword</result>"
 elif [[ $exitCode -eq 1 ]]; then
-    # Tool indicates no password set
-    echo "<result>No Backdoor Admin Password Set</result>"
+  # Tool indicates no password set
+  echo "<result>No Backdoor Admin Password Set</result>"
 else
-    # Any other non-zero exit code is considered an unknown error
-    echo "<result>Other Error Occurred</result>"
+  # Any other non-zero exit code is considered an unknown error
+  echo "<result>Other Error Occurred</result>"
 fi
 ```
 
