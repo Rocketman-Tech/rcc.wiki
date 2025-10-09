@@ -1,7 +1,7 @@
 Rocketman Command Center (RCC) is a versatile CLI tool that provides multiple functionalities through various sub-tools. These tools can be invoked using a specific structure:
 
 ```
-rocketman [global-options] <tool-name> [tool-specific-options]
+rocketman <tool-name> [global-options] [tool-specific-options]
 ```
 
 Here’s how it works:
@@ -13,53 +13,39 @@ Here’s how it works:
 For example, to run the `ListAllFileVaultEnabledUsers` tool with the DEBUG-level logging option:
 
 ```
-rocketman -l DEBUG ListAllFileVaultEnabledUsers
+rocketman ListAllFileVaultEnabledUsers --log debug
 ```
 
 ## General Options
 
-`-v, --version`
+`--version`
 
 Displays the version of the Rocketman Command Center.
 - Default: false
 - Type: boolean
 - Example:
     ```
-    rocketman -v
+    rocketman --version
     ```
 
-## Output and Logging Options
+`--log`
 
-`-o, --output`
-
-Specifies an additional log file location, in addition to the default logging at `/var/log/rocketman.log`.
-- Default: None
-- Type: string
-- Example:
-    ```
-    rocketman -o /path/to/logfile.txt <tool-name>
-    ```
-
-`-l, --log`
-
-Sets the console logging level for the program. Available levels are `DEBUG`, `INFO`, `WARNING`, `ERROR`, `SILENT`.
+Sets the console logging level for the program. Available levels are `DEBUG`, `INFO`, `WARNING`, `ERROR`.
 - Default: `INFO`
 - Type: string
 - Example:
     ```
-    rocketman -l SILENT <tool-name>
+    rocketman <tool-name> --log INFO
     ```
 
-## Execution Mode
+`--simulate`
 
-`-b, --background`
-
-Runs the program in background mode.
+Enables simulation mode, which prevents sending updates to Jamf Pro or to modify something.
 - Default: false
 - Type: boolean
 - Example:
     ```
-    rocketman -b <tool-name>
+    rocketman <tool-name> --simulate
     ```
 
 ## Configuration and Prioritization
@@ -71,7 +57,7 @@ Specifies the path to a `.plist` file for populating arguments.
 - Type: string
 - Example:
     ```
-    rocketman --plist /path/to/config.plist <tool-name>
+    rocketman <tool-name> --plist /path/to/config.plist
     ```
 
 `-p, --priorities`
@@ -81,13 +67,13 @@ Defines the priority order of argument sources to determine which source overrid
 - Type: array
 - Example:
     ```
-    rocketman -p argv local plist <tool-name>
+    rocketman <tool-name> --priorities argv local plist
     ```
 
 ## Note on Options Formatting
 
 Options can be entered in several formats depending on their requirements:
-- Single toggle options (like `--background`) do not require additional values. These are also referred to as `boolean` options
+- Single toggle options (like `--simulate`) do not require additional values. These are also referred to as `boolean` options
 - Options expecting a ***single*** value may be entered in any of the following formats:
   - `--key value`
   - `--key "value with spaces"`
@@ -98,5 +84,5 @@ Options can be entered in several formats depending on their requirements:
 Ensure that all paths and options with spaces are enclosed in quotation marks.
 
 ## Default Behavior
-- `DEBUG` level logging can always be found at `/var/log/rocketman.log`
+- `DEBUG` level logging can always be found at `/var/log/tech.rocketman.rcc.log`
 - RCC installs itself and creates a global `rocketman` command alias, allowing you to invoke it from any location within Terminal.

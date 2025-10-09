@@ -1,4 +1,4 @@
-The **App Setup Helper** tool guides users through enabling **Screen Recording** permissions for specified applications on macOS and consolidates permission requests into a single prompt for multiple applications. By leveraging macOS's Privacy & Security settings, this tool facilitates Screen Recording configuration to support applications such as video conferencing or screen sharing software. It utilizes **swiftDialog** to provide an intuitive user interface that presents a single consolidated prompt for all apps listed in the `--appNames` parameter, monitors their status, and updates the display dynamically.
+The **App Setup Helper** tool guides users through enabling **Screen Recording** permissions for specified applications on macOS and consolidates permission requests into a single prompt for multiple applications. By leveraging macOS's Privacy & Security settings, this tool facilitates Screen Recording configuration to support applications such as video conferencing or screen sharing software. It utilizes native **SwiftUI** to provide an intuitive user interface that presents a single consolidated prompt for all apps listed in the `--appNames` parameter, monitors their status, and updates the display dynamically.
 
 ## Quick Start
 
@@ -76,6 +76,7 @@ Defines the body text displayed within the dialog window.
 Provides the full path to an icon file to be displayed in the dialog window.
 
 - **Type**: string
+- **Default**: "/Library/Application Support/Rocketman/logo.png"
 - **Example**:
   ```bash
   rocketman AppSetupHelper --icon "/Library/Application Support/Rocketman/logo.png"
@@ -105,7 +106,7 @@ Sets the width of the dialog box in pixels.
 Sets the height of the dialog box in pixels.
 
 - **Type**: string
-- **Default**: "300"
+- **Default**: "615"
 - **Example**:
   ```bash
   rocketman AppSetupHelper --height "400"
@@ -131,11 +132,76 @@ rocketman AppSetupHelper \
   --title "Enable Screen Recording for Applications" \
   --message "Please allow screen recording for the applications listed below." \
   --icon "/Library/Application Support/Rocketman/logo.png" \
-  --width "650" \
-  --height "350" \
   --timeout 600
 ```
 
 ## CAUTION
 
 - When running this tool through **Terminal** for testing purposes, it will require Terminal to have *Full Disk Access*. This is because Terminal is technically executing the tool. However, if deployed more commonly through a Jamf Policy, this won't be an issue because Jamf Pro already has the required PPPC profile to run with full disk access.
+
+## JSON Scheme
+
+```json
+{
+  "title": "App Setup Helper (tech.rocketman.appsetuphelper)",
+  "description": "A tool that guides users through the process of enabling Screen Recording on their Macs.",
+  "properties": {
+    "appNames": {
+      "title": "App Names",
+      "description": "The Display Name and Bundle ID of the app(s) that you want the user to enable screen sharing for. This is done by defining both the display name that will be shown and the bundle ID of the app, separated by a colon. Note, this parameter can be used multiple times to define multiple applications.",
+      "property_order": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "title": "Application Name",
+        "default": "Google Chrome:com.google.chrome"
+      }
+    },
+    "title": {
+      "title": "Dialog Title",
+      "description": "The Title in the window that the user sees",
+      "property_order": 2,
+      "type": "string",
+      "default": "Enable Screen Recording for Apps"
+    },
+    "message": {
+      "title": "Dialog Message",
+      "description": "The body text of the dialog window",
+      "property_order": 3,
+      "type": "string",
+      "default": "Screen recording permissions are required for the following applications:"
+    },
+    "icon": {
+      "title": "Dialog Icon Path",
+      "description": "Full path to the icon added to the window",
+      "property_order": 4,
+      "type": "string",
+      "default": "/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/ToolbarInfo.icns"
+    },
+    "width": {
+      "title": "Dialog Width",
+      "description": "Width of dialog box",
+      "property_order": 5,
+      "type": "string",
+      "default": 700
+    },
+    "height": {
+      "title": "Dialog Height",
+      "description": "Height of dialog box",
+      "property_order": 6,
+      "type": "string",
+      "default": 400
+    },
+    "timeout": {
+      "title": "Dialog Timeout",
+      "description": "Time in seconds to wait for the user to enable screen recording before timing out.",
+      "property_order": 7,
+      "type": "integer",
+      "default": 600
+    }
+  },
+  "required": [
+    "appNames"
+  ]
+}
+```

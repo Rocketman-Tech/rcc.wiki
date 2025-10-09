@@ -28,15 +28,13 @@ Using **Temporary Admin** as an example, configure the script parameters as foll
 
 - **Parameter 5 (Tool-Specific Option - Sensitive Data)**:  
   ```bash
-  --clientId YOUR_CLIENT_ID
+  --encryptedCredentialsPlistPath /path/to/my/credentials.enc
   ```
 
 - **Parameter 6 (Tool-Specific Option - Sensitive Data)**:  
   ```bash
-  --clientSecret YOUR_CLIENT_SECRET
+  --removeGroup "Temporary Admin Privileges"
   ```
-
-> **IMPORTANT:** Never include sensitive information such as `clientId` or `clientSecret` in the **configuration profile**, as these will be stored in plaintext. Always place this data in Jamf Pro’s script parameter fields.
 
 ### 4. Create a Configuration Profile for the Tool
 
@@ -51,8 +49,6 @@ Create a configuration profile to specify non-sensitive, tool-specific options. 
     <string>promote</string>
     <key>timeMin</key>
     <integer>5</integer>
-    <key>askReason</key>
-    <true/>
     <key>removeGroup</key>
     <string>Temporary Admin Privileges</string>
   </dict>
@@ -62,7 +58,6 @@ Create a configuration profile to specify non-sensitive, tool-specific options. 
 This configuration profile:
 1. Specifies the action to promote the user to admin status.
 2. Grants admin rights for 5 minutes.
-3. Prompts the user for a reason, ensuring accountability.
 4. Removes the user from the specified group after admin access is granted.
 
 For detailed instructions on creating a configuration profile, refer to the [How to Create a Configuration Profile](./How-to-Create-a-Configuration-Profile) guide.
@@ -93,8 +88,7 @@ _For detailed guidance, refer to the sidebar to navigate to the specific tool do
 
 ## Best Practices for Parameter Management
 
-- **Credentials in Jamf Parameters**: Use Jamf Pro script parameters only for sensitive information, such as credentials (e.g., `clientID`, `clientSecret`) and tool selection.
-- **Configuration Profiles for Tool-Specific Parameters**: Define all other tool-specific options in a configuration profile applied to the devices.
+- **Configuration Profiles for Tool-Specific Parameters**: Define all tool-specific options in a configuration profile applied to the devices.
 - **Global Options**: Place global options in the Jamf Pro script parameter fields for clarity and consistency.
 
 ---

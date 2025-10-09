@@ -1,4 +1,4 @@
-The **Break Glass Admin** tool creates or manages a backdoor administrator account with a customizable, secure password. It supports both static and randomized password generation methods and is designed for emergency access to user devices. Passwords can be stored securely in the system keychain (`local`), in Jamf Pro as an Extension Attribute (`remote`), or in `both` locations.
+The **Break Glass Admin** tool creates or manages a backdoor administrator account with a customizable, secure password. It supports both static and randomized password generation methods and is designed for emergency access to user devices. Passwords can be stored securely in the system keychain and in Jamf Pro as an Extension Attribute.
 
 > [!NOTE]
 > If the specified backdoor admin account already exists on the system, Break Glass Admin will automatically rotate its password using the configured method. It will not delete or recreate the account unless the `--force` flag is provided *and* a password change attempt fails. This ensures a safe and non-destructive update flow by default.
@@ -22,8 +22,8 @@ Below is a Managed PLIST that can be deployed through a Configuration Profile to
   <dict>
     <key>passMethod</key>
     <string>nato</string>
-    <key>storage</key>
-    <string>local</string>
+    <key>--saveToJamf</key>
+    <true />
     <key>shortName</key>
     <string>breakglass</string>
     <key>extAttr</key>
@@ -37,11 +37,9 @@ Below is a Managed PLIST that can be deployed through a Configuration Profile to
 ```
 
 ### Example Extension Attribute
-When using the `local` storage method for the backdoor admin password, you will need to create an Extension Attribute to retrieve the backdoor admin password: 
+You will need to create an Extension Attribute to retrieve the backdoor admin password if param `--saveToJamf` is specified: 
 
 #### Jamf Extension Attribute Script
-
-See it in [this GitHub Gist](https://gist.github.com/rocketman-pat/967cfbd056e73c4ccfb78e1dc1c6b1f1).
 
 For details on setting up the Jamf Pro Extension Attribute with local keychain storage, visit:
 [Get Backdoor Admin Password From Keychain](./Get-Backdoor-Admin-Password-From-Keychain) 
@@ -77,18 +75,11 @@ Specifies the password generation method.
   --passMethod xkcd
   ```
 
-#### `--storage [local | remote | both]`
-Specifies where the password will be stored.
-> [!TIP]
-> For security and stability, use the `local` storage method. The `both` and `remote` options are advanced storage options provided only for legacy scenarios and migration from older LAPS methods.
-- **Default:** `local`
-- **Options:**
-  - `local`: Stores the password in a hidden, secure file on the system keychain. This file is accessible only by Rocketman Command Center and can (if desired) be synced to Jamf Pro through an Extension Attribute. For details on setting up this Extension Attribute, see [Get Backdoor Admin Password From Keychain](./Get-Backdoor-Admin-Password-From-Keychain).
-  - `remote`: Stores the password directly in Jamf Pro via the API as an Extension Attribute. This legacy method is less secure and stable than `local` storage because it involves sending Jamf Pro API credentials in plain text. It is only required in certain use cases. Requires `--clientId` and `--clientSecret`
-  - `both`: Stores the password in both the `local` system keychain and in the `remote` Jamf Pro Extension Attribute. This option is useful when migrating from older LAPS methods where the password is only stored within a Jamf Pro Extension Attribute. Once all passwords are stored locally, you can eliminate the API call and use the more secure `local` method exclusively. Requires `--clientId` and `--clientSecret`
+#### `--saveToJamf`
+Specifies if you want to save password into jamf extension attribute.
 - **Example:**
   ```
-  --storage local
+  --saveToJamf
   ```
 
 #### `--shortName [string]`
@@ -128,7 +119,7 @@ Only applicable when using `--passMethod static`
 #### `--num [integer]`
 Defines the number of words or characters in the generated password.
 - **Type**: integer
-- **Default:** Depends on the chosen `--passMethod`
+- **Default:** 12
 - **Example:**
   ```bash
   --num 4
@@ -164,30 +155,19 @@ Only applicable when using `--passMethod custom`
 - `--minDigit [integer]`: Minimum number of digits. *(Default: 1)*
 - `--minSpecial [integer]`: Minimum number of special characters. *(Default: 1)*
 
-### Advanced / Legacy Parameters
+### Advanced
 
-> [!NOTE]
-> *These parameters are provided only for advanced configurations (typically when migrating from older LAPS methods). It is strongly recommended to use `local` storage exclusively for improved security and stability.*
-
-#### `--clientId [string]`
-Jamf Pro API Client ID for remote storage configurations.
-- **Usage:** Required only when `--storage` is set to `remote` or `both` as part of a legacy setup.
+#### `--clientId and --clientSecret [string]`
+Specifies the credentials or encrypted credentials for Jamf API authentication.
+- **Usage:** Required only if you want to search for the password by the jamf extension attribute.
 - **Example:**
   ```bash
-  --clientId ABCD1234
-  ```
-
-#### `--clientSecret [string]`
-Jamf Pro API Client Secret for remote storage configurations.
-- **Usage:** Required only when `--storage` is set to `remote` or `both` as part of a legacy setup.
-- **Example:**
-  ```bash
-  --clientSecret XYZ7890
+  --clientId "..." --clientSecret "..."
   ```
 
 #### `--extAttr [string]`
-Specifies the name of the Jamf Pro Extension Attribute used to store the password when using `remote` or `both` storage.
-- **Default:** `RCC: Breakglass Admin Password - Commander`
+Specifies the name of the Jamf Pro Extension Attribute used to store the password into keychain and jamf.
+- **Default:** `RCC Break Glass Admin Password`
 - **Example:**
   ```bash
   --extAttr "RCC: Breakglass Admin Password - Commander"
@@ -205,7 +185,7 @@ Specifies the domain for setting options in local or managed plists.
 
 ## Additional Resources
 
-When saving the backdoor admin password locally, it is saved in the keychain defined by the parameter (--keyChain) with the name defined by the parameter (--extAttr) for the Account defined by the parameter (--shortName). These fields must be defined in the plist /Library/Managed Preferences/tech.rocketman.breakglass.plist so that the GetBackdoorAdminPasswordFromKeychain tool can retrieve it and insert it into the Extension Attribute jamf defined in the parameter (--extAttr). By default `--keyChain` is `/Library/Keychains/System.keychain`, `--extAttr` is `BreakGlass Admin Password` and `--shortName` is `commander`
+When saving the backdoor admin password locally, it is saved in the **keychain** defined by the parameter (`--keyChain`) with the name defined by the parameter (`--extAttr`) for the **Account** defined by the parameter (`--shortName`). These fields must be defined in the plist `/Library/Managed Preferences/tech.rocketman.breakglass.plist` so that the `GetBackdoorAdminPasswordFromKeychain` tool can retrieve it and insert it into the `Extension Attribute` **jamf** defined in the parameter (--extAttr).
 
-- For details on setting up the Jamf Pro Extension Attribute with local keychain storage, visit:  
+For details on setting up the Jamf Pro Extension Attribute with local keychain storage, visit:  
   [Get Backdoor Admin Password From Keychain](./Get-Backdoor-Admin-Password-From-Keychain)

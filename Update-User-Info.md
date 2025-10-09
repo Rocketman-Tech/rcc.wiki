@@ -29,6 +29,10 @@ Below is a Managed PLIST that can be deployed through a Configuration Profile to
       <string>breakglass</string>
       <string>commandcenter</string>
     </array>
+    <key>clientId</key>
+    <string>ENC:...</string>
+    <key>clientSecret</key>
+    <string>ENC:...</string>
   </dict>
 </plist>
 ```
@@ -48,36 +52,33 @@ When setting up the **Launch a Tool Script** in Jamf Pro, use the following scri
 When setting up the **Launch a Tool Script** in Jamf Pro, use the following script parameters:
 
 - **Parameter 4** (Global Options and Tool Name): `UpdateUserInfo`
-- **Parameter 5** (Tool-Specific Option): `--clientId YOUR_CLIENT_ID`
-- **Parameter 6** (Tool-Specific Option): `--clientSecret YOUR_CLIENT_SECRET`
-
-> **IMPORTANT:** Never include sensitive information such as `clientId` or `clientSecret` in the **configuration profile**, as these will be stored in plaintext. Always place this data in Jamf Pro’s script parameter fields.
+- **Parameter 5** (Tool-Specific Option): `--clientId ENC:...`
+- **Parameter 6** (Tool-Specific Option): `--clientSecret ENC:...`
 
 ## Command Options
 
 ### Required Parameters
 
 #### `--clientId [string]`
-Provides the Jamf API Client ID required to authenticate with the Jamf Pro API when performing directory lookups.  
+Specifies the encrypted credentials for Jamf API authentication.
 - **Type**: string
 - **Required**: Depends
   - **Required** when `--server` is set to `ldap`, `idp`, or `both`.  
   - **Not required** if `--server none` is specified.
 - **Example**:
   ```bash
-  --clientId "yourClientId"
+  --clientId "..." OR --clientId "ENC:..."
   ```
 
 #### `--clientSecret [string]`
-Supplies the Jamf API Client Secret for authentication, used in conjunction with the `--clientId`.  
-
+Specifies the encrypted credentials for Jamf API authentication.
 - **Type**: string
 - **Required**: Depends
   - **Required** when `--server` is set to `ldap`, `idp`, or `both`.  
   - **Not required** if `--server none` is specified.
 - **Example**:
   ```bash
-  --clientSecret "yourClientSecret"
+  --clientSecret "..." OR --clientSecret "ENC:..."
   ```
 
 ### Optional Parameters
@@ -97,11 +98,11 @@ Specifies the type of directory server lookup to perform before updating Jamf Pr
 - `ldap` – query an LDAP directory  
 - `idp` – query an Identity Provider  
 - `both` – perform both lookups in sequence  
-- `none` – **skip all directory lookups** and update Jamf Pro directly with the local username and full name
+- `none` – **skip all directory lookups** and update Jamf Pro directly with the local username and full name. Default
 
 **Example:**
 ```bash
-rocketman UpdateUserInfo --server none
+--server none
 ```
 
 #### `--domains [list of strings]`
@@ -150,8 +151,8 @@ Ensure that these permissions are assigned to your API client configuration in J
 rocketman UpdateUserInfo \
   --domains @rocketman.tech @anotherdomain.com \
   --server ldap \
-  --clientId "yourClientId" \
-  --clientSecret "yourClientSecret"
+  --clientId "..." \
+  --clientSecret ...
 ```
 
 This command attempts to resolve the logged-in user’s username by checking an LDAP server, appending each specified domain until a match is found.
@@ -162,8 +163,8 @@ This command attempts to resolve the logged-in user’s username by checking an 
 rocketman UpdateUserInfo \
   --domains @rocketman.tech \
   --server both \
-  --clientId "yourClientId" \
-  --clientSecret "yourClientSecret" \
+  --clientId "..." \
+  --clientSecret ... \
   --simulate
 ```
 

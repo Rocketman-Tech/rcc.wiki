@@ -4,12 +4,16 @@
 - [First Time Setup](./First-Time-Setup)
 - [Global Options](./Understand-RCC's-Global-Options)
 
-# Support
+# Resources
 
-- [Support & Services](https://github.com/Rocketman-Tech/rcc/wiki/Support-&-Professional-Services)
+- [Download Releases](https://github.com/Rocketman-Tech/rcc/releases)
+- [Self Service Icons](./Self-Service-Icons-Repository)
+- [Troubleshooting](./Troubleshooting)
 
 # Tools
 
+- [Encrypt](./Encrypt)  
+  Encrypt any string.
 - [App Setup Helper](./App-Setup-Helper)  
   Enables Screen Recording for apps.
 - [Break Glass Admin](./Break-Glass-Admin)  
@@ -40,18 +44,13 @@
   Uploads log files to Jamf.
 - [User Privilege Management](./User-Privilege-Management)  
   Adjusts user roles.
-
-# Resources
-
-- [Download Releases](https://github.com/Rocketman-Tech/rcc/releases)
-- [Self Service Icons](./Self-Service-Icons-Repository)
-- [Troubleshooting](./Troubleshooting)
-- [License](https://github.com/Rocketman-Tech/rcc/blob/main/LICENSE.md)
-- [Privacy Policy](https://github.com/Rocketman-Tech/rcc/blob/main/PRIVACY.md)
+- [Change Static Group Membership](./Change-static-group-membership)   
+  Change Static Group Membership
+- [Fetch Database](./Fetch-Database)   
+  Fetch Database
 
 # Misc
 
-- [Customizing swiftDialog](./Customizing-swiftDialog)
 - [How to Create a Configuration Profile](./How-to-Create-a-Configuration-Profile)
 
 # Pipeline

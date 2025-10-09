@@ -46,29 +46,27 @@ Specifies the naming scheme for the computer. The scheme supports tokens enclose
 - **Required**: Yes
 - **Example**:
   ```bash
-  rocketman RenameComputer --computerName %=MODEL:3%-%=BUILDINGNAME:3%-%=LOCALUSERNAME%
+  rocketman RenameComputer --computerName %=SERIAL:6%-%=LOCALUSERNAME:8%
   ```
 
 ### Optional Parameters
 
 #### `--clientId`
-Specifies the Jamf API Client ID.
+Specifies the encrypted credentials for Jamf API authentication.
 
 - **Type**: string
-- **Required**: Yes
 - **Example**:
   ```bash
-  --clientId "YOUR_CLIENT_ID"
+  --clientId "myclientId" OR --clientId "ENC:myencryptedclientid"
   ```
 
 #### `--clientSecret`
-Specifies the Jamf API Client Secret.
+Specifies the encrypted credentials for Jamf API authentication.
 
 - **Type**: string
-- **Required**: Yes
 - **Example**:
   ```bash
-  --clientSecret "YOUR_CLIENT_SECRET"
+  --clientSecret "myclientSecret" OR --clientSecret "ENC:myencryptedclientsecret"
   ```
 
 #### `--case`
@@ -110,7 +108,7 @@ Specifies one or more `alias:field` pairs used to retrieve additional data from 
   ```bash
   --computerRecordFieldPaths general.asset_tag SITE:general.site.name
   ```
-  In this example, the retrieved Jamf computer record fields are available as `%ASSET_TAG%` and `%SITE%` respectively.
+  In this example, the retrieved Jamf computer record fields are available as `%ASSET_TAG%` and `%SITE%` respectively by JAMF.
 
 ### Naming Scheme Tokens
 
@@ -132,6 +130,12 @@ For example, using:
 ```xml
 <key>computerName</key>
 <string>%=BUILDINGNAME:3%-%=USERNAME:5%</string>
+<key>computerRecordFieldPaths</key>
+<string>USERNAME:location.username BUILDINGNAME:location.building</string>
+<key>clientId</key>
+<string>...</string>
+<key>clientSecret</key>
+<string>ENC:...</string>
 ```
 will extract the first 3 characters of the `BUILDINGNAME` and the first 5 characters of the `USERNAME` values. If a variable does not exist, its literal string is used instead.
 
@@ -230,7 +234,9 @@ The following example renames the computer using complex formatting and substitu
 rocketman RenameComputer \
   --computerName %=MODEL:3%-%=BUILDINGNAME:3%-%=SERIAL:-4%-%=ASSET_TAG%-%=SITE% \
   --case lower \
-  --computerRecordFieldPaths general.asset_tag SITE:general.site.name \
+  --computerRecordFieldPaths general.asset_tag SITE:general.site.name BUILDINGNAME:location.building \
+  --clientId ... \
+  --clientSecret ... \
   --simulate
 ```
 
@@ -248,3 +254,96 @@ This outputs a simulated name like `mbp-fln-1hw9`.
 ## Inspiration
 
 The token substitution method used in this tool is inspired by the approach taken in [Setup Manager](https://github.com/jamf/Setup-Manager). More info about their implementation is available in the [ConfigurationProfile.md](https://github.com/jamf/Setup-Manager/blob/main/ConfigurationProfile.md#substitution) document.
+
+## JSON Scheme
+
+```json
+{
+  "title": "Rename Computer (tech.rocketman.rename)",
+  "description": "Programmatically renames the computer based on a customizable naming scheme. Supports local tokens, optional Jamf inventory field injection, case formatting, and dry-run simulation.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "computerName": {
+      "title": "Computer Name Scheme",
+      "description": "The naming scheme. Tokens must be written with an equals sign immediately after '%', e.g. %=SERIAL:6%-%=LOCALUSERNAME:8%. Substring modifiers like :6, :-4, :=3, and :wX:Y are supported by the substitution engine.",
+      "property_order": 1,
+      "type": "string",
+      "examples": [
+        "%=SERIAL:6%-%=LOCALUSERNAME:8%",
+        "%=MODEL:3%-%=SITE%-%=SERIAL:-4%"
+      ]
+    },
+    "case": {
+      "title": "Case",
+      "description": "Optional case transformation for the final name.",
+      "property_order": 2,
+      "type": "string",
+      "options": {
+        "enum_titles": [
+          "UPPER — Converts the name to uppercase",
+          "LOWER — Converts the name to lowercase",
+          "TITLE — Capitalizes the first letter of each token"
+        ]
+      },
+      "enum": [
+        "upper",
+        "lower",
+        "title"
+      ]
+    },
+    "computerRecordFieldPaths": {
+      "title": "Jamf Computer Record Field Paths",
+      "description": "Optional list of fields to pull from the Jamf computer record and expose as tokens. Use either 'ALIAS:path' or just 'path'. If no alias is given, the token defaults to the LAST path segment in UPPERCASE. Requires Client ID/Secret when provided.",
+      "property_order": 3,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "title": "Alias:Path or Path",
+        "examples": [
+          "general.asset_tag",
+          "SITE:general.site.name",
+          "BUILDINGNAME:location.building"
+        ]
+      },
+      "default": []
+    },
+    "clientId": {
+      "title": "Client ID",
+      "description": "Jamf API Client ID. Required when 'computerRecordFieldPaths' is provided.",
+      "property_order": 4,
+      "type": "string"
+    },
+    "clientSecret": {
+      "title": "Client Secret",
+      "description": "Jamf API Client Secret. Required when 'computerRecordFieldPaths' is provided.",
+      "property_order": 5,
+      "type": "string"
+    }
+  },
+  "required": [
+    "computerName"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "computerRecordFieldPaths": {
+            "type": "array",
+            "minItems": 1
+          }
+        },
+        "required": [
+          "computerRecordFieldPaths"
+        ]
+      },
+      "then": {
+        "required": [
+          "clientId",
+          "clientSecret"
+        ]
+      }
+    }
+  ]
+}
+```

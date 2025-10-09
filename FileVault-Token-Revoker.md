@@ -33,7 +33,7 @@ None. No required parameters are needed to execute this tool, though specifying 
 
 #### `--domain [string]`
 - Defines a custom domain identifier for the `.plist` configuration file.
-- Default: `tech.rocketman.fileVaultTokenRevoker.plist`
+- Default: `tech.rocketman.fileVaultTokenRevoker`
 - Example:
   ```bash
   rocketman FileVaultTokenRevoker --domain tech.rocketman.customDomain

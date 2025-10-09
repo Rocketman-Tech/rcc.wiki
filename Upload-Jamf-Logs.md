@@ -14,30 +14,47 @@ The tool handles multiple files or directories by automatically compressing them
 
 If you omit `--uploadDestination`, the default behavior is to upload to AWS S3. 
 
-Use your **AWS Access Key** and **AWS Secret Key** in place of `--clientId` and `--clientSecret`.
+Use your **AWS Access Key** and **AWS Secret Key** in place of `clientId` and `clientSecret` and bucket name in place of `bucketName` and aws region in place of `region` inside credentials plist file inside parameter `--credentialsPlistPath`.
 
 <!-- 1. [Create an AWS account](https://aws.amazon.com).
 2. Under [IAM](https://us-east-1.console.aws.amazon.com/iam/home), create a new user.  
    - Assign **AmazonS3FullAccess** permissions.
-3. Generate an **Access Key** and **Secret Key** for this user. These map to `--clientId` and `--clientSecret`, respectively.
+3. Generate an **Access Key** and **Secret Key** for this user. These map to `clientId` and `clientSecret`, respectively.
 4. [Create a new S3 bucket](https://us-east-1.console.aws.amazon.com/s3/home). -->
 
 **Example Command (AWS S3)**
 
 ```bash
 rocketman UploadJamfLogs \
-  --bucketName "your-s3-bucket" \
-  --awsRegion "us-east-1" \
-  --clientId "your_aws_access_key" \
-  --clientSecret "your_aws_secret_key" \
+  --credentialsPlistPath "/path/to/my/credentials-s3.plist" \
   --filePaths /var/log/jamf.log /var/log/rocketman.log \
   --uploadName "logs" \
-  --maxFileSize 50000
+  --maxFileSize 50000 \
+  --jamfLogGrabber
+```
+
+**Credentials plist file** passed to `--credentialsPlistPath`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>clientId</key>
+	<string>your_aws_access_key</string>
+	<key>clientSecret</key>
+	<string>your_aws_secret_key</string>
+	<key>region</key>
+	<string>us-east-1</string>
+	<key>bucketName</key>
+	<string>my-bucket-name</string>
+</dict>
+</plist>
 ```
 
 ### Uploading to Google Cloud Storage (GCS)
 
-To upload logs to a GCS bucket, set `--uploadDestination gcs` and use a **Service Account** JSON file as your `--clientSecret`.
+To upload logs to a GCS bucket, set `--uploadDestination gcs` and use a **Service Account** JSON file to create your PLIST file with this arguments: `clientEmail`, `privateKey` and `bucketName` and insert this plist file path into `--credentialsPlistPath`.
 
 <!-- Below is a quick outline:
 
@@ -47,23 +64,40 @@ To upload logs to a GCS bucket, set `--uploadDestination gcs` and use a **Servic
    - Create a Service Account (SA).  
    - Assign the **Storage Admin** role to the SA.  
 4. Under the **Keys** tab for the SA, create a JSON key. Save it in a `.json` file.
-5. The path to this JSON file will be passed via `--clientSecret`.
-6. [Create a Storage Bucket](https://console.cloud.google.com/storage/browser). -->
+5. [Create a Storage Bucket](https://console.cloud.google.com/storage/browser).
+6. Create your PLIST file with this arguments: `clientEmail`, `privateKey` and `bucketName` and insert this plist file path into `--credentialsPlistPath`. -->
 
 **Example Command (GCS)**
 
 ```bash
 rocketman UploadJamfLogs \
   --uploadDestination gcs \
-  --bucketName "your-gcs-bucket" \
-  --clientSecret "/path/to/service_account_credentials.json" \
+  --credentialsPlistPath "/path/to/my/credentials-gcs.plist" \
   --filePaths /var/log/jamf.log /var/log/rocketman.log \
-  --uploadName "logs"
+  --uploadName "logs" \
+  --jamfLogGrabber
+```
+
+**Credentials plist file** passed to `--credentialsPlistPath`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>clientEmail</key>
+	<string>your-service-account-client-email</string>
+	<key>privateKey</key>
+	<string>your-service-account-private-key</string>
+	<key>bucketName</key>
+	<string>my-bucket-name</string>
+</dict>
+</plist>
 ```
 
 ### Uploading to SharePoint
 
-To upload logs to SharePoint, set `--uploadDestination sharepoint` and specify the SharePoint site URL via `--sharepointSiteUrl`. The library or document folder name is specified by `--bucketName`.
+To upload logs to SharePoint, set `--uploadDestination sharepoint` and specify the specific arguments into the plist file defined at `--credentialsPlistPath`
 
 <!-- 1. Create a **Microsoft SharePoint** account.
 2. Create the appropriate **SharePoint site**.
@@ -76,12 +110,29 @@ To upload logs to SharePoint, set `--uploadDestination sharepoint` and specify t
 ```bash
 rocketman UploadJamfLogs \
   --uploadDestination sharepoint \
-  --bucketName "Documents" \
-  --sharepointSiteUrl "https://<domain>/sites/<site>" \
-  --clientId "your_client_id" \
-  --clientSecret "your_client_secret" \
+  --credentialsPlistPath "/path/to/my/credentials-sharepoint.plist" \
   --filePaths /var/log/jamf.log /var/log/rocketman.log \
-  --uploadName "logs"
+  --uploadName "logs" \
+  --jamfLogGrabber
+```
+
+**Credentials plist file** passed to `--credentialsPlistPath`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>clientId</key>
+	<string>your_client_id</string>
+	<key>clientSecret</key>
+	<string>your_client_secret</string>
+	<key>bucketName</key>
+	<string>Documents</string>
+        <key>sharepointSiteUrl</key>
+        <string>https://<domain>/sites/<site></string>
+</dict>
+</plist>
 ```
 
 ---
@@ -104,24 +155,15 @@ Specifies the target location for uploads. Valid options:
 rocketman UploadJamfLogs --uploadDestination s3
 ```
 
-#### `--clientId [string]`
-- **For AWS S3**: AWS **Access Key**.  
-- **For SharePoint**: SharePoint **App Client ID**.  
-- **Not used for GCS** (use `--clientSecret` with Service Account JSON only).
+#### `--credentialsPlistPath [string]`
+Path to the plist file with specific data and credentials for each type of upload destination.
+* gcs (clientEmail, privateKey, bucketName)
+* s3  (clientId, clientSecret, bucketName, region)
+* sharepoint (clientId, clientSecret, bucketName, sharepointSiteUrl)
 
 **Example**:
 ```bash
-rocketman UploadJamfLogs --clientId "AWS_ACCESS_KEY"
-```
-
-#### `--clientSecret [string]`
-- **For GCS**: Path to the **Service Account JSON** file.  
-- **For AWS S3**: AWS **Secret Key**.  
-- **For SharePoint**: SharePoint **App Client Secret**.
-
-**Example**:
-```bash
-rocketman UploadJamfLogs --clientSecret "/path/to/service_account.json"
+rocketman UploadJamfLogs --credentialsPlistPath "/path/to/my/credentials.plist"
 ```
 
 #### `--uploadName [string]`
@@ -145,34 +187,6 @@ A list of file or directory paths to be uploaded. If multiple files or directori
   rocketman UploadJamfLogs --filePaths /var/log/jamf.log /var/log/install.log
   ```
 
-#### `--bucketName [string]`
-Specifies the bucket (GCS/AWS) or site documents library (SharePoint) where files will be uploaded.
-
-- **For GCS**: GCS bucket name  
-- **For AWS S3**: S3 bucket name  
-- **For SharePoint**: Name of the SharePoint documents library/folder  
-
-**Example**:
-```bash
-rocketman UploadJamfLogs --uploadDestination gcs --bucketName "my-gcs-bucket"
-```
-
-#### `--awsRegion [string]`
-AWS region for S3. Only required if `--uploadDestination s3`.
-
-- **Example**:
-  ```bash
-  rocketman UploadJamfLogs --uploadDestination s3 --awsRegion "us-east-1"
-  ```
-
-#### `--sharepointSiteUrl [string]`
-Full URL for the SharePoint site. Only required if `--uploadDestination sharepoint`.
-
-- **Example**:
-  ```bash
-  rocketman UploadJamfLogs --uploadDestination sharepoint --sharepointSiteUrl "https://<domain>/sites/<site>"
-  ```
-
 #### `--maxFileSize [integer]`
 Defines the maximum allowable file size for the upload in kilobytes (KB). If the generated zip file exceeds this size, the upload will be aborted with an error message.
 
@@ -193,6 +207,15 @@ Specifies the domain for local or managed preference settings in plist files. Us
   rocketman UploadJamfLogs --domain "tech.rocketman.uploadJamfLogs"
   ```
 
+#### `--jamfLogGrabber`
+Execute jamf log grabber script to automatic get all jamf important file to zip.
+
+- **Type**: flag
+- **Example**:
+  ```bash
+  rocketman UploadJamfLogs --jamfLogGrabber
+  ```
+
 #### `--simulate`
 Runs the command in simulation mode, which processes files and checks parameters but does not upload any files.
 
@@ -201,3 +224,42 @@ Runs the command in simulation mode, which processes files and checks parameters
   ```bash
   rocketman UploadJamfLogs --simulate
   ```
+
+## JSON Scheme
+
+```json
+{
+  "title": "Upload Jamf Logs (tech.rocketman.uploadjamflogs)",
+  "description": "Commands to upload logs to jamf.",
+  "properties": {
+    "credentialsPlistPath": {
+      "title": "Credentials Plist Path",
+      "description": "Path to the plist file with specific data and credentials for each type of upload destination",
+      "property_order": 1,
+      "type": "string"
+    },
+    "uploadName": {
+      "title": "Upload Name",
+      "description": "Name of the zip file that will contain the files uploaded from --filePaths and stored in jamf",
+      "property_order": 2,
+      "type": "string"
+    },
+    "filePaths": {
+      "title": "File Paths",
+      "description": "Logs file paths to send to jamf.",
+      "property_order": 3,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "title": "Path"
+      }
+    },
+    "maxFileSize": {
+      "title": "Max File Size",
+      "description": "Defines the maximum allowable file size for the upload in kilobytes (KB)",
+      "property_order": 4,
+      "type": "integer"
+    }
+  }
+}
+```

@@ -19,10 +19,6 @@ Accompanying configuration profile:
     <string>promote</string>
     <key>username</key>
     <string>john_doe</string>
-    <key>excludes</key>
-    <array/>
-    <key>domain</key>
-    <string/>
   </dict>
 </plist>
 ```

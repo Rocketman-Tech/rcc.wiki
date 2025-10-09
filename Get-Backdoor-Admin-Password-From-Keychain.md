@@ -6,40 +6,43 @@ To use this tool effectively within a Jamf extension attribute, refer to the fol
 
 ### Jamf Extension Attribute Script
 
-```sh
+```bash
 #!/bin/zsh
-# Define the username, extension attribute, and key chain path of the backdoor admin account
-BreakglassAdminUsername=$(defaults read /Library/Managed\Preferences/tech.rocketman.breakglass shortName)
-BreakglassAdminExtAttr=$(defaults read /Library/Managed\Preferences/tech.rocketman.breakglass extAttr)
-BreakglassAdminKeyChain=$(defaults read /Library/Managed\ Preferences/tech.rocketman.breakglass keyChain)
+
+# Define the username, extension attribute and key chain path of the backdoor admin account
+BreakglassAdminUsername=$(defaults read "/Library/Managed Preferences/tech.rocketman.breakglass.plist" shortName)
+BreakglassAdminExtAttr=$(defaults read "/Library/Managed Preferences/tech.rocketman.breakglass.plist" extAttr)
+BreakglassAdminKeyChain=$(defaults read "/Library/Managed Preferences/tech.rocketman.breakglass.plist" keyChain)
 
 # Check if rocketman (RCC) is installed
 if ! command -v rocketman &>/dev/null; then
-  echo "<result>RCC Not Installed</result>"
-  exit 0
+    echo "<result>RCC Not Installed</result>"
+    exit 0
 fi
 
 # Retrieve the password from the keychain
-BreakglassAdminPassword=$(
-rocketman GetBackdoorAdminPasswordFromKeychain\
-  --shortName "$BreakglassAdminUsername" \
-  --extAttr "$BreakglassAdminExtAttr" \
-  --keyChain "$BreakglassAdminKeyChain" \
-  2>/dev/null
+BreakglassAdminLog=$(
+    rocketman GetBackdoorAdminPasswordFromKeychain \
+    --shortName "$BreakglassAdminUsername" \
+    --extAttr "$BreakglassAdminExtAttr" \
+    --keyChain "$BreakglassAdminKeyChain" \
+    2>/dev/null
 )
 exitCode=$?
 
+BreakglassAdminPassword=$(echo "$BreakglassAdminLog" | tail -n2 | head -n1)
+
 # Evaluate the result
 if [[ $exitCode -eq 0 && -n "$BreakglassAdminPassword" ]]; then
-  # Successfully retrieved password
-  echo "<result>$BreakglassAdminPassword</result>"
+    echo "<result>$BreakglassAdminPassword</result>"
 elif [[ $exitCode -eq 1 ]]; then
-  # Tool indicates no password set
-  echo "<result>No Backdoor Admin Password Set</result>"
+    # Tool indicates no password set
+    echo "<result>No Backdoor Admin Password Set</result>"
 else
-  # Any other non-zero exit code is considered an unknown error
-  echo "<result>Other Error Occurred</result>"
+    # Any other non-zero exit code is considered an unknown error
+    echo "<result>Other Error Occurred</result>"
 fi
+
 ```
 
 This script:
@@ -74,7 +77,7 @@ The short name or username of the admin account whose password is stored in the 
 The name of the extension attribute used to store the password in the keychain. This attribute enables precise retrieval of the password.
 
 - **Type**: string  
-- **Default**: `RCC: Breakglass Admin Password - Commander`  
+- **Default**: `RCC Break Glass Admin Password`  
 - **Example**:
   ```bash
   rocketman GetBackdoorAdminPasswordFromKeychain --extAttr "BreakGlass Admin Password"

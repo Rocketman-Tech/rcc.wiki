@@ -28,6 +28,10 @@ Below is a basic managed plist that can be deployed through a Configuration Prof
     <string>Please state your reason for needing admin rights.</string>
     <key>removeGroup</key>
     <string>Temporary Admin Privileges</string>
+    <key>clientId</key>
+    <string>ENC:...</string>
+    <key>clientSecret</key>
+    <string>ENC:...</string>
   </dict>
 </plist>
 ```
@@ -46,10 +50,10 @@ Create a Self Service Policy scoped to the Static Group you created. When settin
 #### Jamf Pro Script Parameters
 
 - **Parameter 4** (Global Options and Tool Name): `TemporaryAdmin`
-- **Parameter 5** (Tool-Specific Option): `--clientId YOUR_CLIENT_ID`
-- **Parameter 6** (Tool-Specific Option): `--clientSecret YOUR_CLIENT_SECRET`
+- **Parameter 5** (Tool-Specific Option): `--removeGroup YourJamfStaticGroup`
+- **Parameter 6** (Tool-Specific Option): `--clientId ENC:...`
+- **Parameter 7** (Tool-Specific Option): `--clientSecret ENC:...`
 
-> **IMPORTANT:** Never include sensitive information such as `clientId` or `clientSecret` in the **configuration profile**, as these will be stored in plaintext. Always place this data in Jamf Pro’s script parameter fields.
 
 ## Command Options
 
@@ -73,7 +77,7 @@ Specifies the duration of admin rights in minutes.
 Prompts the user with a custom question to justify their need for admin rights. The reason is logged for auditing purposes.
 
 - **Type**: string
-- **Default**: None (no prompt is shown unless specified)
+- **Default**: "Please briefly state why admin rights are needed: "
 - **Example**:
   ```bash
   --askReason "Please state your reason for needing admin rights."
@@ -99,19 +103,32 @@ Specifies the name of a static group from which the user will be removed after r
   --removeGroup "Temporary Admin Privileges"
   ```
 
-#### `--clientId [string]` and `--clientSecret [string]`
-Jamf API credentials are required if `--removeGroup` or `--uploadLog` is used to authenticate and perform group modifications or log uploads.
+#### `--clientId [string]`
+Specifies the Client ID for Jamf API authentication. Required if --removeGroup is used to authenticate and perform group modifications. It is recommended to Encrypt these credentials using RCC's Encrypt tool. 
 
 - **Type**: string
-- **Required**: Yes, if using `--removeGroup` or `--uploadLog`
+- **Required**: Yes, if using `--removeGroup`
 - **Permissions**: Create a New API Role with the following permissions:
     - Update Static Computer Groups
     - Read Static Computer Groups
     - Create Computers
 - **Example**:
   ```bash
-  --clientId "YourClientID" \
-  --clientSecret "YourClientSecret"
+  --clientId "..." OR --clientId "ENC:..."
+  ```
+
+#### `--clientSecret [string]`
+Specifies the Client Secret for Jamf API authentication. Required if --removeGroup is used to authenticate and perform group modifications. It is recommended to Encrypt these credentials using RCC's Encrypt tool. 
+
+- **Type**: string
+- **Required**: Yes, if using `--removeGroup`
+- **Permissions**: Create a New API Role with the following permissions:
+    - Update Static Computer Groups
+    - Read Static Computer Groups
+    - Create Computers
+- **Example**:
+  ```bash
+  --clientSecret "..." OR --clientSecret "ENC:..."
   ```
 
 #### `--domain [string]`
@@ -137,7 +154,7 @@ Path to a logo file for use in dialog boxes, useful for branding.
 Sets the width and height of dialog boxes for customized user prompts.
 
 - **Type**: string
-- **Default**: Width `615`, Height `300`
+- **Default**: None
 - **Example**:
   ```bash
   --width 800 \
@@ -155,79 +172,61 @@ Enables preview mode, allowing users to view potential changes without applying 
 
 ### Optional Upload Log Parameters
 
-#### `--uploadLog [sharepoint | s3 | gcs]`
+#### `--uploadDestination [sharepoint | s3 | gcs]`
 
 Defines the upload destination for logs collected during the admin session.
 
 * **Type**: string
 * **Choices**: `sharepoint`, `s3`, `gcs`
+* **Default**: s3
 * **Example**:
 
   ```bash
-  rocketman TemporaryAdmin --uploadLog gcs
+  --uploadDestination gcs
   ```
 
-#### `--filePaths [list of strings]`
+#### `--uploadCredentialsPlistPath [string]`
+
+Path to the plist file with specific data and credentials for each type of upload destination.
+
+* **Type**: string
+* **Choices**:
+  - gcs (clientEmail, privateKey, bucketName)
+  - s3  (clientId, clientSecret, bucketName, region)
+  - sharepoint (clientId, clientSecret, bucketName, sharepointSiteUrl)
+* **Default**: None
+* **Example**:
+
+  ```bash
+  --uploadCredentialsPlistPath /path/to/my/credentials-gcp.plist
+  ```
+
+#### `--uploadFilePaths [list of strings]`
 
 Absolute paths of log files to include in the upload bundle.
 
 * **Type**: array
-* **Required**: Yes, when `--uploadLog` is set
+* **Required**: Yes, when `--uploadJamfLogGrabber` is not set
+* **Default**: "/var/log/jamf.log"
 * **Example**:
 
   ```bash
-  --uploadLog s3 --filePaths /var/log/jamf.log /var/log/install.log
+  --uploadDestination s3 --uploadFilePaths /var/log/jamf.log /var/log/install.log
   ```
 
-#### `--bucketName [string]`
-
-Destination bucket name for `s3` or `gcs` uploads.
-
-* **Type**: string
-* **Required**: Yes for `s3` or `gcs`
-* **Example**:
-
-  ```bash
-  --bucketName my-logs-bucket
-  ```
-
-#### `--awsRegion [string]`
-
-AWS region of the S3 bucket.
-
-* **Type**: string
-* **Required**: Yes for `s3`
-* **Example**:
-
-  ```bash
-  --awsRegion us-east-1
-  ```
-
-#### `--sharepointSiteUrl [string]`
-
-SharePoint site URL for `sharepoint` uploads.
-
-* **Type**: string
-* **Required**: Yes for `sharepoint`
-* **Example**:
-
-  ```bash
-  --sharepointSiteUrl https://contoso.sharepoint.com/sites/logs
-  ```
-
-#### `--uploadName [string]`
+#### `--uploadFileName [string]`
 
 Filename for the ZIP archive containing the logs.
 
 * **Type**: string
-* **Default**: `upload-zip`
+* **Default**: `upload-files`
 * **Example**:
 
   ```bash
-  --uploadName admin-session-logs
+  --uploadFileName admin-session-logs
   ```
 
-#### `--maxFileSize [int]`
+#### `--uploadMaxFileSize [int]`
 
 Maximum allowed size (MB) per file in the upload bundle.
 
@@ -236,31 +235,19 @@ Maximum allowed size (MB) per file in the upload bundle.
 * **Example**:
 
   ```bash
-  --maxFileSize 100
+  --uploadMaxFileSize 100
   ```
 
-#### `--uploadClientId [string]`
+#### `--uploadJamfLogGrabber`
 
-Client ID or Access Key for the Upload Jamf Logs tool.
+Execute jamf log grabber script to automatic get all jamf important file to zip.
 
-* **Type**: string
-* **Required**: Yes when `--uploadLog` is set
+* **Type**: bool
+* **Required**: No, defaults to false
 * **Example**:
 
   ```bash
-  --uploadClientId YOUR_UPLOAD_TOOL_CLIENT_ID
-  ```
-
-#### `--uploadClientSecret [string]`
-
-Client Secret, Auth Token, or credentials path for the Upload Jamf Logs tool.
-
-* **Type**: string
-* **Required**: Yes when `--uploadLog` is set
-* **Example**:
-
-  ```bash
-  --uploadClientSecret /path/to/credentials.json
+  --uploadJamfLogGrabber
   ```
 
 ## Advanced Usage Example
@@ -283,50 +270,110 @@ Below is an advanced managed plist that can be deployed through a Configuration 
 
     <!-- Jamf API credentials for group modifications -->
     <key>clientId</key>
-    <string>YOUR_JAMF_CLIENT_ID</string>
+    <string>...</string>
     <key>clientSecret</key>
-    <string>YOUR_JAMF_CLIENT_SECRET</string>
+    <string>ENC:...</string>
 
     <!-- Upload Jamf Logs integration -->
-    <key>uploadLog</key>
+    <key>uploadDestination</key>
     <string>gcs</string>            <!-- one of "sharepoint", "s3", or "gcs" -->
-    <key>bucketName</key>
-    <string>rcc-logs</string>       <!-- for S3 or GCS -->
-    <key>uploadClientId</key>
-    <string>YOUR_UPLOAD_TOOL_CLIENT_ID</string>
-    <key>uploadClientSecret</key>
-    <string>/path/to/credentials.json</string>  <!-- for GCS or S3 secret key -->
-    <key>filePaths</key>
+    <key>uploadCredentialsPlistPath</key>
+    <string>/path/to/my/credentials-gcp.plist</string>
+    <key>uploadFilePaths</key>
     <array>
       <string>/var/log/jamf.log</string>
       <string>/var/log/rocketman.log</string>
     </array>
-    <key>uploadName</key>
+    <key>uploadFileName</key>
     <string>admin-session-logs</string>
-    <key>maxFileSize</key>
+    <key>uploadMaxFileSize</key>
     <integer>50</integer>           <!-- max MB per file -->
-
-    <!-- Optional for SharePoint or S3 -->
-    <key>sharepointSiteUrl</key>
-    <string>https://contoso.sharepoint.com/sites/logs</string>
-    <key>awsRegion</key>
-    <string>us-east-1</string>
+    <key>uploadJamfLogGrabber</key>
+    <false />
   </dict>
 </plist>
 ```
 
 ## Important Notes
 
-- **Jamf API Credentials**: `--clientId` and `--clientSecret` are required when using `--removeGroup` or `--uploadLog`.
-- **Terminal Access**: Terminal is blocked by default during the temporary admin period to prevent unauthorized command-line access.
+- **Jamf API Credentials**: `--clientId` and `--clientSecret` are required when using `--removeGroup`.
+- Some files for debugging:
+  - `cat /Library/Preferences/tech.rocketman.tempadmin.plist`
+  - `cat /Library/LaunchDaemons/tech.rocketman.tempadmin.plist`
+  - `cat /var/log/tempadmin_error.log`
+  - `cat /var/log/tempadmin.log`
+  - `cat /var/log/rcc.log`
+  - `launchctl list | grep tech.rocketman.tempadmin`
 
 ## Suggestions
 
 - Use the `--simulate` flag to test configurations before applying them in a live environment.
 - Deploy a **configuration profile** that locks key System Preferences panels during temporary admin periods. Scope it to the **Temporary Admin static group** so restrictions apply when users are added and lift when they're removed.
 
-## Advanced Dialog Customization
+## JSON Scheme
 
-- Append `--dialogArgs` to the end of your command, followed by any additional swiftDialog options.
-
-  **For more details, see our [Customizing swiftDialog](./Customizing-swiftDialog) guide.**
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Temporary Admin (tech.rocketman.tempadmin)",
+  "description": "Configuration for RCC's Temporary Admin tool. For more information on how to use this tool, visit https://github.com/Rocketman-Tech/rcc/wiki/Temporary-Admin",
+  "type": "object",
+  "properties": {
+    "timeMin": {
+      "title": "Admin Rights Duration",
+      "description": "Specifies the duration of admin rights in minutes.",
+      "property_order": 4,
+      "type": "integer",
+      "default": 15
+    },
+    "askReason": {
+      "title": "Ask For A Reason",
+      "description": "Prompts the user with a custom question to justify their need for admin rights. The reason is logged for auditing purposes.",
+      "property_order": 5,
+      "type": "string",
+      "default": "Please state your reason for needing admin rights."
+    },
+    "removeGroup": {
+      "title": "Temporary Admin Static Group Name",
+      "description": "Specifies the name of a static group from which the user will be removed after receiving admin rights, restricting future access.",
+      "property_order": 6,
+      "type": "string",
+      "default": "Temporary Admin Rights"
+    },
+    "logo": {
+      "title": "Path to Logo",
+      "description": "Path to a logo file for use in dialog boxes, useful for branding.",
+      "property_order": 8,
+      "type": "string",
+      "default": "/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/GroupIcon.icns"
+    },
+    "clientId": {
+      "title": "Client ID",
+      "description": "Specifies the Client ID for Jamf API authentication. Required if --removeGroup is used to authenticate and perform group modifications. It is recommended to Encrypt these credentials using RCC's Encrypt tool.",
+      "property_order": 10,
+      "type": "string"
+    },
+    "clientSecret": {
+      "title": "Client Secret",
+      "description": "Specifies the Client Secret for Jamf API authentication. Required if --removeGroup is used to authenticate and perform group modifications. It is recommended to Encrypt these credentials using RCC's Encrypt tool. ",
+      "property_order": 11,
+      "type": "string"
+    },
+    "width": {
+      "title": "Width",
+      "description": "Width of dialog box displayed to the user.",
+      "property_order": 12,
+      "type": "string",
+      "default": 400
+    },
+    "height": {
+      "title": "Height",
+      "description": "Height of dialog box displayed to the user.",
+      "property_order": 13,
+      "type": "string",
+      "default": 200
+    }
+  },
+  "additionalProperties": false
+}
+```

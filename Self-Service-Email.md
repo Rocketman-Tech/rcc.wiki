@@ -8,6 +8,8 @@ To quickly compose and open an email, run the following command:
 
 ```bash
 rocketman SelfServiceEmail \
+  --clientId ... \
+  --clientSecret ENC:... \
   --to "helpdesk@example.com" \
   --subject "Assistance Request" \
   --body "Please provide details about your issue."
@@ -19,34 +21,49 @@ This example creates an email addressed to `helpdesk@example.com` with the subje
 
 ### Required Parameters
 
+#### `--clientId [string]`
+Specifies the encrypted credentials for Jamf API authentication.
+
+- **Type**: string
+- **Example**:
+  ```bash
+  --clientId "..." OR --clientId "ENC:..."
+  ```
+
+#### `--clientSecret [string]`
+Specifies the encrypted credentials for Jamf API authentication.
+
+- **Type**: string
+- **Example**:
+  ```bash
+  --clientSecret "..." OR --clientSecret "ENC:..."
+  ```
+
 #### `--to [string]`
 Specifies the recipient's email address.
 
 - **Type**: string
-- **Default**: None
 - **Example**:
   ```bash
-  rocketman SelfServiceEmail --to "helpdesk@example.com"
+  --to "helpdesk@example.com"
   ```
 
 #### `--subject [string]`
 Sets the subject of the email.
 
 - **Type**: string
-- **Default**: None
 - **Example**:
   ```bash
-  rocketman SelfServiceEmail --subject "Assistance Request"
+  --subject "Assistance Request"
   ```
 
 #### `--body [string]`
 Defines the main content of the email.
 
 - **Type**: string
-- **Default**: None
 - **Example**:
   ```bash
-  rocketman SelfServiceEmail --body "Please provide details about your issue."
+  --body "Please provide details about your issue."
   ```
 
 ### Optional Parameters
@@ -58,7 +75,7 @@ Specifies additional recipients to be copied on the email. Separate multiple add
 - **Default**: None
 - **Example**:
   ```bash
-  rocketman SelfServiceEmail --cc "teamlead@example.com,manager@example.com"
+  --cc "teamlead@example.com,manager@example.com"
   ```
 
 #### `--bcc [string]`
@@ -68,7 +85,7 @@ Adds blind carbon copy recipients, whose addresses are hidden from other recipie
 - **Default**: None
 - **Example**:
   ```bash
-  rocketman SelfServiceEmail --bcc "admin@example.com"
+  --bcc "admin@example.com"
   ```
 
 #### `--simulate`
@@ -78,7 +95,7 @@ Simulates the email generation process without opening the email client.
 - **Default**: False
 - **Example**:
   ```bash
-  rocketman SelfServiceEmail --simulate
+  --simulate
   ```
 
 #### `--domain [string]`
@@ -88,27 +105,7 @@ Specifies the domain for settings in local or managed plists.
 - **Default**: `tech.rocketman.selfservicemail`
 - **Example**:
   ```bash
-  rocketman SelfServiceEmail --domain "custom.domain.selfservicemail"
-  ```
-
-#### `--clientId [string]`
-Jamf API Client ID for retrieving user or device information.
-
-- **Type**: string
-- **Default**: None
-- **Example**:
-  ```bash
-  rocketman SelfServiceEmail --clientId "YourClientID"
-  ```
-
-#### `--clientSecret [string]`
-Jamf API Client Secret for authentication.
-
-- **Type**: string
-- **Default**: None
-- **Example**:
-  ```bash
-  rocketman SelfServiceEmail --clientSecret "YourClientSecret"
+  --domain "custom.domain.selfservicemail"
   ```
 
 ## Advanced Usage Example
@@ -122,8 +119,8 @@ rocketman SelfServiceEmail \
   --bcc "admin@example.com" \
   --subject "Technical Support Needed" \
   --body "Please assist with the following issue: ..." \
-  --clientId "YourClientID" \
-  --clientSecret "YourClientSecret"
+  --clientId "..." \
+  --clientSecret "..."
 ```
 
 If the user’s default email client is not configured or fails to open, the email will be saved as a plain text file in `/tmp/EmailTemplate.txt` for manual use.
@@ -135,7 +132,7 @@ If the user’s default email client is not configured or fails to open, the ema
    - The text file is saved to: `/tmp/EmailTemplate.txt`.
 
 2. **Jamf API Integration**: 
-   - If `--clientId` and `--clientSecret` are provided, the tool retrieves user and device information from Jamf Pro to append additional context to the email body.
+   - If `--encryptedCredentialsPlistPath` are provided, the tool retrieves user and device information from Jamf Pro to append additional context to the email body.
    - Information added includes the user's full name, computer model, Jamf Pro Record ID, and Trellix GUID (if available).
 
 3. **Simulation Mode**: 

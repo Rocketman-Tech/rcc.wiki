@@ -32,6 +32,10 @@ Below is a Managed PLIST that can be deployed through a Configuration Profile to
     <string>Secure Token Grant</string>
     <key>dialogText</key>
     <string>Please enter your password to grant a secure token.</string>
+    <key>clientId</key>
+    <string>ENC:...</string>
+    <key>clientSecret</key>
+    <string>ENC:...</string>
   </dict>
 </plist>
 ```
@@ -51,13 +55,14 @@ In order to see if the command was successful, deploy this extension attribute t
 
 # Run the Rocketman tool
 result=$(rocketman ListAllFileVaultEnabledUsers)
+fileVaultEnabledUsers=$(echo "$result" | tail -n2 | head -n1)
 
 # Check for errors or empty output
-if [[ $? -ne 0 || -z "$result" ]]; then
+if [[ $? -ne 0 || -z "$fileVaultEnabledUsers" ]]; then
     result="Rocketman tool failed or returned no output"
 fi
 
-echo "<result>$result</result>"
+echo "<result>$fileVaultEnabledUsers</result>"
 ```
 
 For details on setting up the Jamf Pro Extension Attribute with local keychain storage, visit:
@@ -68,12 +73,24 @@ For details on setting up the Jamf Pro Extension Attribute with local keychain s
 
 ### Required Parameters
 
-#### `--secureTokenHolder [LAPS | Base64 | PromptUser]`
+#### Use Encrypted Credentials
+
+When using the credentials option for either `--secureTokenHolder` or `--grantSecureToken`, you must provide credentials in the format `username:password` or `username:ENC:...` or `ENC:...` created by [Encrypt](https://github.com/Rocketman-Tech/rcc-engine/wiki/Encrypt) tool.
+
+You can generate a encrypted string and copy it with:
+
+```bash
+sudo rocketman Encrypt --value username:password
+```
+
+#### `--secureTokenHolder [LAPS | credentials | PromptUser]`
 Specifies one or more accounts that hold a Secure Token, necessary for enabling token distribution.
 
-The `Base64` option requires credentials in the format `username:password` encoded in Base64.
+The `credentials` option requires credentials in the format `username:password` encrypted or not.
 
 If you’re uncertain which account holds a valid Secure Token, you can list multiple accounts, and the system will check each in order until it finds one with the correct permissions.
+
+If you want to use LAPS you will have to pass the credentials --clientId and --clientSecret
 
 Adding `PromptUser` as the final "last resort" option is a practical fallback—this will prompt the user for authentication if no specified accounts have a valid token.
 
@@ -81,33 +98,43 @@ Adding `PromptUser` as the final "last resort" option is a practical fallback—
 - **Default**: None
 - **Example**:
   ```bash
-  --secureTokenHolder LAPS dXNlcm5hbWU6cGFzc3dvcmQ= PromptUser
+  --secureTokenHolder LAPS username:ENC:... PromptUser
   ```
 
-#### `--grantSecureToken [LAPS | Base64 | PromptUser]`
+#### `--grantSecureToken [LAPS | credentials | PromptUser]`
 Designates one or more accounts to receive a Secure Token.
 
-The `Base64` option requires credentials in the format `username:password` encoded in Base64.
+The `credentials` option requires credentials in the format `username:password` encrypted or not.
+
+If you want to use LAPS you will have to pass the credentials --clientId and --clientSecret
 
 - **Type**: array
 - **Default**: None
 - **Example**:
   ```bash
-  --grantSecureToken LAPS dXNlcm5hbWU6cGFzc3dvcmQ= PromptUser
+  --grantSecureToken LAPS ENC:... PromptUser
   ```
 
 ### Optional Parameters
 
-#### `--basicAuth [Base64]`
-Provides Base64-encoded API credentials for authentication, required if using the `LAPS` method for Secure Token distribution.
-
-The `Base64` option requires credentials in the format `username:password` encoded in Base64.
+#### `--clientId [string]`
+Specifies the encrypted credentials for Jamf API authentication. Required if using the `LAPS` method for Secure Token distribution.
 
 - **Type**: string
 - **Required**: Yes, if `LAPS` is used
 - **Example**:
   ```bash
-  --basicAuth dXNlcm5hbWU6cGFzc3dvcmQ=
+  --clientId "myclientid" OR --clientId "ENC:myencryptedclientid"
+  ```
+
+#### `--clientSecret [string]`
+Specifies the encrypted credentials for Jamf API authentication. Required if using the `LAPS` method for Secure Token distribution.
+
+- **Type**: string
+- **Required**: Yes, if `LAPS` is used
+- **Example**:
+  ```bash
+  --clientSecret "myclientsecret" OR --clientSecret "ENC:myencryptedclientsecret"
   ```
 
 #### `--LAPSExtensionAttribute [string]`
@@ -178,9 +205,10 @@ The following example includes all parameters to enable Secure Token distributio
 
 ```bash
 rocketman SecureTokenSharingTool \
-  --secureTokenHolder LAPS dXNlcm5hbWU6cGFzc3dvcmQ= PromptUser \
-  --grantSecureToken LAPS dXNlcm5hbWU6cGFzc3dvcmQ= PromptUser \
-  --basicAuth dXNlcm5hbWU6cGFzc3dvcmQ= \
+  --secureTokenHolder LAPS ENC:... PromptUser \
+  --grantSecureToken LAPS ENC:... PromptUser \
+  --clientId ... \
+  --clientSecret ... \
   --LAPSExtensionAttribute "My Secret Extension Attribute" \
   --LAPSUsername LAPSAccountUsername \
   --dialogTitle "Secure Token Grant" \

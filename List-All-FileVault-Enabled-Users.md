@@ -2,7 +2,22 @@ The **List All FileVault Enabled Users** tool identifies and displays all user a
 
 ## Recommended Usage: Jamf Extension Attribute
 
-To integrate this tool into a Jamf extension attribute, use the script from [this GitHub Gist](https://gist.github.com/rocketman-pat/967cfbd056e73c4ccfb78e1dc1c6b1f1).
+To integrate this tool into a Jamf extension attribute, use the script below:
+
+```sh
+#!/bin/zsh
+
+# Run the Rocketman tool
+result=$(rocketman ListAllFileVaultEnabledUsers)
+fileVaultEnabledUsers=$(echo "$result" | tail -n2 | head -n1)
+
+# Check for errors or empty output
+if [[ $? -ne 0 || -z "$fileVaultEnabledUsers" ]]; then
+    result="Rocketman tool failed or returned no output"
+fi
+
+echo "<result>$fileVaultEnabledUsers</result>"
+```
 
 ## Quick Start
 

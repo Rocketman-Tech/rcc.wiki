@@ -39,13 +39,16 @@ Specifies the name of the managed plist to monitor.
 > For example, if you set `--plistName custom.response`, the corresponding LaunchDaemon will be named:  
 > `/Library/LaunchDaemons/custom.response.plist`
 
-#### `--action [load | unload | delete]`
+#### `--action [load | unload | delete | execute | status]`
 Defines the action to perform on the LaunchDaemon.
 - **Default:** `load`
 - **Options:**
   - **load:** Creates the LaunchDaemon if it does not exist, or loads it if it is not running.
   - **unload:** Unloads the LaunchDaemon if it is currently running.
   - **delete:** Unloads and then deletes the LaunchDaemon.
+  - **execute**: Execute script from Managed Plist deployed via a Jamf Pro Configuration Profile.
+  - **status**: Checks the status of the launch daemon
+
 - **Example:**
   ```bash
   --action unload
@@ -112,7 +115,7 @@ Rapid Response operates through the following process:
 > **Note:**  
 > It is possible to deploy multiple Rapid Response workflows concurrently, each monitoring a different plist. However, configuring multiple workflows to monitor the same plist may lead to conflicts.
 
-## Extension Attribute: RapidResponseStatus
+## Extension Attribute: RapidResponse Status
 
 To monitor the status of Rapid Response on each inventory update, use the **RapidResponseStatus** tool via an extension attribute. When executed, it outputs:
 
@@ -151,24 +154,52 @@ LD Status: | PLIST Status: | Last Run Time: | Next Run Time:
   LD Status: Absent | PLIST Status: | Last Run Time: | Next Run Time:
   ```
 
+### Script example
+
+```sh
+#!/bin/zsh
+
+# Define the plist name
+PlistName="tech.rocketman.rapidresponse"
+
+# Check if rocketman (RCC) is installed
+if ! command -v rocketman &>/dev/null; then
+    echo "<result>RCC Not Installed</result>"
+    exit 0
+fi
+
+# Get rapid response plist file status
+RapidResponseLog=$(rocketman RapidResponse --action status --plistName $PlistName 2>/dev/null)
+exitCode=$?
+
+RapidResponseStatus=$(echo "$RapidResponseLog" | tail -n2 | head -n1)
+
+# Evaluate the result
+if [[ $exitCode -eq 0 && -n "$RapidResponseStatus" ]]; then
+    echo "<result>$RapidResponseStatus</result>"
+elif [[ $exitCode -eq 1 ]]; then
+    echo "<result>Not found tech.rocketman.rapidresponse plist file</result>"
+else
+    # Any other non-zero exit code is considered an unknown error
+    echo "<result>Other Error Occurred</result>"
+fi
+```
+
+### How to run
+
 To run the status check:
 
 ```bash
-rocketman RapidResponseStatus --plistName tech.rocketman.rapidresponse
+rocketman RapidResponse --plistName tech.rocketman.rapidresponse --action status
 ```
 
-## RapidResponseExecution
+## RapidResponse Execution
 
-The **RapidResponseExecution** tool allows you to immediately execute the shell script specified in the managed plist.
+The **RapidResponse** tool allows you to immediately execute the shell script specified in the managed plist.
 
-### Parameter
-
-- **`--plistName [string]`**
-  - Identifies the managed plist to reference.
-  - **Default:** `tech.rocketman.rapidresponse`
 - **Example:**
   ```bash
-  rocketman RapidResponseExecution --plistName tech.rocketman.rapidresponse
+  rocketman RapidResponse --plistName tech.rocketman.rapidresponse --action execute
   ```
 
 ## Validations

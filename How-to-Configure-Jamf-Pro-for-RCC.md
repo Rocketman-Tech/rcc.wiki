@@ -10,7 +10,7 @@ Download the Rocketman Command Center package from [here](https://github.com/Roc
 
 ## 2. Deploy the Package to Your Macs
 
-Use a Jamf Policy to deploy the Rocketman Command Center package to your managed Macs. **Tip:** Include a Files and Processes payload to run `rocketman -v` immediately after installation. This forces RCC to unpack itself upon installation, ensuring it’s quickly ready to go upon first use.  
+Use a Jamf Policy to deploy the Rocketman Command Center package to your managed Macs. **Tip:** Include a Files and Processes payload to run `rocketman --version` immediately after installation. This forces RCC to unpack itself upon installation, ensuring it’s quickly ready to go upon first use.  
 
 <img src="https://github.com/user-attachments/assets/1ff6708f-2960-4a08-a6c5-777d59b693b3" width="600">
 
