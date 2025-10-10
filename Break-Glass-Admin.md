@@ -182,6 +182,132 @@ Specifies the domain for setting options in local or managed plists.
   ```bash
   --domain "tech.rocketman.customdomain"
   ```
+## JSON Scheme
+
+```json
+{
+  "title": "Break Glass Admin (tech.rocketman.breakglass)",
+  "description": "Creates or manages a backdoor admin account with a randomized or static password. Supports storing the password securely in the local keychain and in Jamf Pro via an Extension Attribute.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+      "passMethod": {
+      "title": "Password Method",
+      "description": "Defines how the password will be generated.",
+      "property_order": 1,
+      "type": "string",
+      "options": {
+        "enum_titles": [
+          "NATO — Uses words from the NATO phonetic alphabet (e.g., “WhiskeyTangoFoxtrot”).",
+          "XKCD — Random words in the style of the XKCD webcomic.",
+          "NAMES — Like XKCD but only proper names.",
+          "WOPR — Mimics launch codes from the movie WarGames (e.g., “CPE 1704 TKS”).",
+          "PSEUDO RANDOM — Follows University of Nebraska’s LAPS-style format.",
+          "CUSTOM — Fully customizable with minimum character class counts.",
+          "STATIC — Uses the admin-provided static password."
+        ]
+      },
+      "enum": [
+        "nato",
+        "xkcd",
+        "names",
+        "wopr",
+        "pseudoRandom",
+        "custom",
+        "static"
+      ],
+      "default": "nato"
+    },
+    "shortName": {
+      "title": "Username",
+      "description": "Username for the backdoor admin account.",
+      "property_order": 2,
+      "type": "string",
+      "default": "breakglass"
+    },
+    "fullName": {
+      "title": "Full Name",
+      "description": "Full name for the backdoor admin account.",
+      "property_order": 3,
+      "type": "string",
+      "default": "Breakglass Admin"
+    },
+    "adminVisible": {
+      "title": "Admin Visible",
+      "description": "If enabled, the account is visible. By default, the account is hidden.",
+      "property_order": 4,
+      "type": "boolean",
+      "default": false
+    },
+    "defaultPass": {
+      "title": "Default/Fallback Password",
+      "description": "Fallback password attempted if regular password retrieval fails.",
+      "property_order": 5,
+      "type": "string"
+    },
+    "num": {
+      "title": "Number of Words or Characters",
+      "description": "Number of randomized words or characters to use with the selected Password Method. If NATO, XKCD, NAMES, or WOPR is selected, it will be the number of words. If PSEUDO RANDOM or CUSTOM is selected, it will defined number of characters.",
+      "property_order": 6,
+      "type": "integer",
+      "minimum": 1,
+      "default": 4
+    },
+    "force": {
+      "title": "Delete and Rebuild Account (if necessary)",
+      "description": "If true, when changing the password, if the RCC stored password fails, it will delete and recreate the backdoor admin account. Warning: This will delete any files in the backdoor admin account's home folder, and will wipe out any secure tokens that exist.",
+      "property_order": 7,
+      "type": "boolean",
+      "default": false
+    },
+    "staticPassword": {
+      "title": "Static Password",
+      "description": "Defines a static password for the backdoor admin account. Only applicable when the Static Password Method is used.",
+      "property_order": 8,
+      "type": "string"
+    },
+    "minLower": {
+      "title": "Minimum Lowercase Characters",
+      "description": "Minimum number of required lowercase characters to be used in randomized password. Only applicable when the Custom Password Method is used.",
+      "property_order": 9,
+      "type": "integer",
+      "minimum": 0,
+      "default": 1
+    },
+    "minUpper": {
+      "title": "Minimum Uppercase Characters",
+      "description": "Minimum number of required uppercase characters to be used in randomized password. Only applicable when the Custom Password Method is used.",
+      "property_order": 10,
+      "type": "integer",
+      "minimum": 0,
+      "default": 1
+    },
+    "minDigit": {
+      "title": "Minimum Numbers",
+      "description": "Minimum number of required digits to be used in randomized password. Only applicable when the Custom Password Method is used.",
+      "property_order": 11,
+      "type": "integer",
+      "minimum": 0,
+      "default": 1
+    },
+    "minSpecial": {
+      "title": "Minimum Special Characters",
+      "description": "Minimum number of required special characters to be used in randomized password. Only applicable when the Custom Password Method is used.",
+      "property_order": 12,
+      "type": "integer",
+      "minimum": 0,
+      "default": 1
+    }
+  },
+  "required": [
+    "passMethod",
+    "shortName",
+    "fullName",
+    "num"
+  ]
+}
+```
+
 
 ## Additional Resources
 
