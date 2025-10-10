@@ -269,10 +269,7 @@ The token substitution method used in this tool is inspired by the approach take
       "description": "The naming scheme. Tokens must be written with an equals sign immediately after '%', e.g. %=SERIAL:6%-%=LOCALUSERNAME:8%. Substring modifiers like :6, :-4, :=3, and :wX:Y are supported by the substitution engine.",
       "property_order": 1,
       "type": "string",
-      "examples": [
-        "%=SERIAL:6%-%=LOCALUSERNAME:8%",
-        "%=MODEL:3%-%=SITE%-%=SERIAL:-4%"
-      ]
+      "default": "%=SERIAL:6%-%=LOCALUSERNAME:8%"
     },
     "case": {
       "title": "Case",
@@ -299,51 +296,25 @@ The token substitution method used in this tool is inspired by the approach take
       "type": "array",
       "items": {
         "type": "string",
-        "title": "Alias:Path or Path",
-        "examples": [
-          "general.asset_tag",
-          "SITE:general.site.name",
-          "BUILDINGNAME:location.building"
-        ]
-      },
-      "default": []
+        "title": "Field Path",
+        "default": "BUILDINGNAME:location.building"
+      }
     },
     "clientId": {
       "title": "Client ID",
-      "description": "Jamf API Client ID. Required when 'computerRecordFieldPaths' is provided.",
+      "description": "Specifies the Client ID for Jamf API authentication.  Required when 'computerRecordFieldPaths' is provided. It is recommended to Encrypt these credentials using RCC's Encrypt tool.",
       "property_order": 4,
       "type": "string"
     },
     "clientSecret": {
       "title": "Client Secret",
-      "description": "Jamf API Client Secret. Required when 'computerRecordFieldPaths' is provided.",
+      "description": "Specifies the Client Secret for Jamf API authentication.  Required when 'computerRecordFieldPaths' is provided. It is recommended to Encrypt these credentials using RCC's Encrypt tool.",
       "property_order": 5,
       "type": "string"
     }
   },
   "required": [
     "computerName"
-  ],
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "computerRecordFieldPaths": {
-            "type": "array",
-            "minItems": 1
-          }
-        },
-        "required": [
-          "computerRecordFieldPaths"
-        ]
-      },
-      "then": {
-        "required": [
-          "clientId",
-          "clientSecret"
-        ]
-      }
-    }
   ]
 }
 ```
