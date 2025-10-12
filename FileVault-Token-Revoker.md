@@ -42,4 +42,28 @@ None. No required parameters are needed to execute this tool, though specifying 
 ## Important Notes
 
 - **Token Revocation Scope**: The tool only removes FileVault secure tokens from specified users. If no users are specified via the `--username` option, the tool will default to user information found in the `.plist` file located at `/Library/Managed Preferences/tech.rocketman.fileVaultTokenRevoker.plist`.
-- **.plist Location**: Ensure any custom `.plist` files are stored in `/Library/Managed Preferences/` for correct domain identification.
+- **.plist Location**: Ensure any custom `.plist` files are stored in `/Library/Managed Preferences/` for correct domain identification.\
+
+## JSON Schema
+
+```
+{
+  "title": "FileVault Token Revoker (tech.rocketman.fileVaultTokenRevoker)",
+  "description": "Removes FileVault secure tokens from specified local user accounts. Complements the Secure Token Sharing Tool for full lifecycle token management.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "username": {
+      "title": "Usernames",
+      "description": "One or more local usernames whose FileVault secure tokens will be revoked. If empty, the tool will read usernames from the managed plist.",
+      "property_order": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "title": "Username",
+        "default" : "username"
+      }
+    }
+  }
+}
+```
