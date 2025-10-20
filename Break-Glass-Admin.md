@@ -302,8 +302,7 @@ Specifies the domain for setting options in local or managed plists.
   "required": [
     "passMethod",
     "shortName",
-    "fullName",
-    "num"
+    "fullName"
   ]
 }
 ```
