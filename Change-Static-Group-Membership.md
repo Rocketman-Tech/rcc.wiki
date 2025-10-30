@@ -2,6 +2,8 @@ This tool will add or remove the computer it is run on from a specific Static Gr
 
 ## Command Options
 
+`rocketman ChangeStaticGroupMembership`
+
 ### Required Parameters
 
 #### `--staticGroupName [string]`
