@@ -44,7 +44,7 @@ When setting up the **Launch a Tool Script** in Jamf Pro, use the following scri
 
 #### Jamf Pro Script Parameters
 
-- **Parameter 4** (Global Options and Tool Name): `SecureTokenSharing`
+- **Parameter 4** (Global Options and Tool Name): `SecureTokenSharingTool`
 
 ### Example Extension Attribute
 In order to see if the command was successful, deploy this extension attribute to get a list of all FileVault Enabled Users:
