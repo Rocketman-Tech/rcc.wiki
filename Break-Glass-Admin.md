@@ -22,7 +22,7 @@ Below is a Managed PLIST that can be deployed through a Configuration Profile to
   <dict>
     <key>passMethod</key>
     <string>nato</string>
-    <key>--saveToJamf</key>
+    <key>saveToJamf</key>
     <true />
     <key>shortName</key>
     <string>breakglass</string>
@@ -126,7 +126,7 @@ Defines the number of words or characters in the generated password.
   ```
 
 #### `--force`
-Forces account recreation if the password retrieval process fails.
+Recreates the account when the password cannot be retrieved. **This deletes the existing account and its home directory**, so any data in it — and its FileVault secure token — is lost.
 - **Type**: boolean
 - **Example:**
   ```bash
@@ -182,6 +182,15 @@ Specifies the domain for setting options in local or managed plists.
   ```bash
   --domain "tech.rocketman.customdomain"
   ```
+## Behaviour worth knowing
+
+- **`--defaultPass` accepts more than one value.** Each is tried in turn, and each may be an encrypted string.
+- **The password is always stored in the Mac's System keychain** on success. `--saveToJamf` does not write the Extension Attribute itself — it triggers an inventory update so the Extension Attribute script can read the value from the keychain.
+- **The account's login keychain is deleted after a successful password change.** It cannot be carried across a password reset, and leaving it behind would lock the account out of its own saved items.
+- **An unrecognised `--passMethod` falls back to `custom`** rather than being rejected.
+- **`--num` is the number of words for the word-based methods, and the number of characters for `custom` and `pseudoRandom`.**
+- **With `--passMethod custom`, all four minimums must be at least 1.** A zero stops the run.
+
 ## JSON Scheme
 
 ```json
@@ -189,7 +198,6 @@ Specifies the domain for setting options in local or managed plists.
   "title": "Break Glass Admin (tech.rocketman.breakglass)",
   "description": "Creates or manages a backdoor admin account with a randomized or static password. Supports storing the password securely in the local keychain and in Jamf Pro via an Extension Attribute.",
   "type": "object",
-  "additionalProperties": false,
   "properties": {
       "passMethod": {
       "title": "Password Method",
@@ -223,7 +231,7 @@ Specifies the domain for setting options in local or managed plists.
       "description": "Username for the backdoor admin account.",
       "property_order": 2,
       "type": "string",
-      "default": "breakglass"
+      "default": "commander"
     },
     "fullName": {
       "title": "Full Name",
@@ -251,7 +259,7 @@ Specifies the domain for setting options in local or managed plists.
       "property_order": 6,
       "type": "integer",
       "minimum": 1,
-      "default": 4
+      "default": 12
     },
     "force": {
       "title": "Delete and Rebuild Account (if necessary)",
@@ -271,7 +279,7 @@ Specifies the domain for setting options in local or managed plists.
       "description": "Minimum number of required lowercase characters to be used in randomized password. Only applicable when the Custom Password Method is used.",
       "property_order": 9,
       "type": "integer",
-      "minimum": 0,
+      "minimum": 1,
       "default": 1
     },
     "minUpper": {
@@ -279,7 +287,7 @@ Specifies the domain for setting options in local or managed plists.
       "description": "Minimum number of required uppercase characters to be used in randomized password. Only applicable when the Custom Password Method is used.",
       "property_order": 10,
       "type": "integer",
-      "minimum": 0,
+      "minimum": 1,
       "default": 1
     },
     "minDigit": {
@@ -287,7 +295,7 @@ Specifies the domain for setting options in local or managed plists.
       "description": "Minimum number of required digits to be used in randomized password. Only applicable when the Custom Password Method is used.",
       "property_order": 11,
       "type": "integer",
-      "minimum": 0,
+      "minimum": 1,
       "default": 1
     },
     "minSpecial": {
@@ -295,18 +303,12 @@ Specifies the domain for setting options in local or managed plists.
       "description": "Minimum number of required special characters to be used in randomized password. Only applicable when the Custom Password Method is used.",
       "property_order": 12,
       "type": "integer",
-      "minimum": 0,
+      "minimum": 1,
       "default": 1
     }
-  },
-  "required": [
-    "passMethod",
-    "shortName",
-    "fullName"
-  ]
+  }
 }
 ```
-
 
 ## Additional Resources
 

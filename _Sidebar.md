@@ -9,6 +9,7 @@
 - [Download Releases](https://github.com/Rocketman-Tech/rcc/releases)
 - [Self Service Icons](./Self-Service-Icons-Repository)
 - [Troubleshooting](./Troubleshooting)
+- [Uninstall RCC](./Uninstall)
 
 # Tools
 
@@ -18,14 +19,20 @@
   Enables Screen Recording for apps.
 - [Break Glass Admin](./Break-Glass-Admin)  
   Manages emergency admin accounts.
+- [Change Static Group Membership](./Change-Static-Group-Membership)  
+  Adds or removes the Mac from a static group.
 - [Edit User Profile](./Edit-User-Profile)  
   Updates building and department info.
+- [Fetch Database](./Fetch-Database)  
+  Reads a stored value for use in a script.
 - [FileVault Token Revoker](./FileVault-Token-Revoker)  
   Removes FileVault tokens.
 - [Get Backdoor Admin Password From Keychain](./Get-Backdoor-Admin-Password-From-Keychain)  
   Retrieves backdoor admin passwords.
 - [List All FileVault Enabled Users](./List-All-FileVault-Enabled-Users)  
   Lists FileVault-enabled users.
+- [Network Migration](./Network-Migration)  
+  Moves a Mac between 802.1x profiles.
 - [Rapid Response](./Rapid-Response)  
   Triggers scripts immediately.
 - [Rename Computer](./Rename-Computer)  
@@ -36,6 +43,12 @@
   Grants secure tokens.
 - [Self Service Email](./Self-Service-Email)  
   Creates pre-filled emails.
+- [Set Time Zone](./Set-Time-Zone)  
+  Sets time zone and NTP server.
+- [Set User Icon](./Set-User-Icon)  
+  Sets a user's account picture.
+- [Super](./Super)  
+  Runs SUPER with encrypted credentials.
 - [Temporary Admin](./Temporary-Admin)  
   Grants temporary admin rights.
 - [Update User Info](./Update-User-Info)  
@@ -44,10 +57,8 @@
   Uploads log files to Jamf.
 - [User Privilege Management](./User-Privilege-Management)  
   Adjusts user roles.
-- [Change Static Group Membership](./Change-static-group-membership)   
-  Change Static Group Membership
-- [Fetch Database](./Fetch-Database)   
-  Fetch Database
+- [Warning Timer](./Warning-Timer)  
+  Blocks with a countdown dialog.
 
 # Misc
 

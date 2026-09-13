@@ -92,25 +92,25 @@ Specifies the domain for storing options in local or managed plists. This settin
   rocketman AppSetupHelper --domain "tech.rocketman.customdomain"
   ```
 
-#### `--width [string]`
-Sets the width of the dialog box in pixels.
+#### `--pppc [ScreenRecording|RemoteDesktop]`
+Which permission the prompt walks the user through.
 
 - **Type**: string
-- **Default**: "615"
+- **Choices**: `ScreenRecording`, `RemoteDesktop`
+- **Default**: `ScreenRecording`
 - **Example**:
   ```bash
-  rocketman AppSetupHelper --width "700"
+  rocketman AppSetupHelper --pppc RemoteDesktop --appNames "com.example.app"
   ```
 
-#### `--height [string]`
-Sets the height of the dialog box in pixels.
+> [!IMPORTANT]
+> **`RemoteDesktop` temporarily grants admin rights.** macOS only lets an administrator change the Remote Management settings, so when the console user is a standard user the tool promotes them for the duration of the prompt and demotes them again when it finishes, times out, or is cancelled.
+>
+> If the demotion fails, the user is **left as an administrator** and a `CRITICAL` line is written to `/var/log/tech.rocketman.rcc.log`. Check that log after deploying this mode.
+>
+> `ScreenRecording` does not change anyone's privileges.
 
-- **Type**: string
-- **Default**: "615"
-- **Example**:
-  ```bash
-  rocketman AppSetupHelper --height "400"
-  ```
+The defaults for `--title` and `--message` follow this setting, so a `RemoteDesktop` prompt reads as Remote Desktop unless you override them.
 
 #### `--timeout [integer]`
 Defines the time in seconds to wait for the user to enable Screen Recording for the listed applications. After this period, the tool will exit.
@@ -134,6 +134,12 @@ rocketman AppSetupHelper \
   --icon "/Library/Application Support/Rocketman/logo.png" \
   --timeout 600
 ```
+
+## Behaviour worth knowing
+
+- **Applications that are not installed are skipped silently.** If none of `--appNames` is installed, nothing is shown and the run finishes successfully — there is nothing to grant.
+- **A timeout is reported as a failure.** If the user does not finish before `--timeout`, the run exits with a non-zero status and the Jamf policy shows a failure.
+- **The defaults for `--title` and `--message` follow `--pppc`**, so a Remote Desktop prompt reads as Remote Desktop unless you override them.
 
 ## CAUTION
 
@@ -162,42 +168,39 @@ rocketman AppSetupHelper \
       "description": "The Title in the window that the user sees",
       "property_order": 2,
       "type": "string",
-      "default": "Enable Screen Recording for Apps"
+      "default": "Enable Screen Sharing"
     },
     "message": {
       "title": "Dialog Message",
       "description": "The body text of the dialog window",
       "property_order": 3,
       "type": "string",
-      "default": "Screen recording permissions are required for the following applications:"
+      "default": "Screen sharing needs to be enabled for the following application(s)."
     },
     "icon": {
       "title": "Dialog Icon Path",
       "description": "Full path to the icon added to the window",
       "property_order": 4,
       "type": "string",
-      "default": "/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/ToolbarInfo.icns"
+      "default": "/Library/Application Support/Rocketman/logo.png"
     },
-    "width": {
-      "title": "Dialog Width",
-      "description": "Width of dialog box",
-      "property_order": 5,
+    "pppc": {
+      "title": "Permission",
+      "description": "Which permission the prompt walks the user through: ScreenRecording (default) or RemoteDesktop. RemoteDesktop temporarily promotes a standard console user to administrator for the duration of the prompt.",
       "type": "string",
-      "default": 700
-    },
-    "height": {
-      "title": "Dialog Height",
-      "description": "Height of dialog box",
-      "property_order": 6,
-      "type": "string",
-      "default": 400
+      "enum": [
+        "ScreenRecording",
+        "RemoteDesktop"
+      ],
+      "default": "ScreenRecording",
+      "property_order": 5
     },
     "timeout": {
       "title": "Dialog Timeout",
       "description": "Time in seconds to wait for the user to enable screen recording before timing out.",
       "property_order": 7,
       "type": "integer",
-      "default": 600
+      "default": 300
     }
   },
   "required": [

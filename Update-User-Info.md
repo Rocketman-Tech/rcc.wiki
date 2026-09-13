@@ -57,7 +57,9 @@ When setting up the **Launch a Tool Script** in Jamf Pro, use the following scri
 
 ## Command Options
 
-### Required Parameters
+### Key Parameters
+
+Neither credential is enforced by the command line — `--server none` works without them — but any directory lookup needs both.
 
 #### `--clientId [string]`
 Specifies the encrypted credentials for Jamf API authentication.
@@ -116,7 +118,11 @@ A list of domains to append to the username for more accurate matching in system
   ```
 
 #### `--ignore [list of strings]`
-Specifies local accounts (such as backdoor admin accounts) to ignore when determining the logged-in user.
+Local accounts (such as break glass admin accounts) that must never be written to Jamf.
+
+When the logged-in user is one of these, the tool **stops and exits with a non-zero status** rather than continuing — so a Jamf policy shows a failure for that Mac. That is the intended signal: nothing was recorded, on purpose.
+
+The check only runs when a directory lookup is actually performed, so with `--server none`, or with the credentials omitted, the list is never consulted.
 
 - **Type**: array
 - **Example**:
@@ -124,22 +130,20 @@ Specifies local accounts (such as backdoor admin accounts) to ignore when determ
   --ignore admin backup
   ```
 
-#### `--simulate`
-Runs the tool in simulation mode, displaying the actions that would be performed without making any actual changes to Jamf Pro.
+## Behaviour worth knowing
 
-- **Type**: boolean (flag)
-- **Example**:
-  ```bash
-  --simulate
-  ```
+- **Accounts with a user ID of 500 or lower are never written to Jamf**, whether or not they appear in `--ignore`. The run stops with a non-zero status, the same as an ignored account.
+- **`--server idp` and `--server ldap` fall back to each other.** If the requested directory returns no server, the other is tried, so the four values are preferences rather than hard restrictions.
+- **A Mac already signed in with Jamf Connect skips the directory lookup entirely.** When the Jamf Connect state matches the logged-in user, that identity is written straight to Jamf.
+- **An unrecognised `--server` value is not rejected up front** — it fails once the lookup begins. Use one of the four documented values.
+- **If no match is found, the tool exits with a non-zero status** after logging how many candidates it tried. Run with `--log debug` to see the candidates themselves.
 
 ## Required API Permissions
 
 The Jamf Pro API Roles and Clients for this tool must have the following permissions to ensure proper functionality:
 
 - **Read LDAP Servers**
-- **Update LDAP Servers**
-- **Read Computers**
+- **Read Cloud Identity Providers** — needed for `--server idp` and `--server both`
 
 Ensure that these permissions are assigned to your API client configuration in Jamf Pro prior to executing the tool.
 
@@ -157,18 +161,13 @@ rocketman UpdateUserInfo \
 
 This command attempts to resolve the logged-in user’s username by checking an LDAP server, appending each specified domain until a match is found.
 
-### Example 2: Using Both Directory Types with Simulate Mode
-
 ```bash
 rocketman UpdateUserInfo \
   --domains @rocketman.tech \
   --server both \
   --clientId "..." \
-  --clientSecret ... \
-  --simulate
+  --clientSecret ...
 ```
-
-This example performs a simulated lookup on both LDAP and IDP servers, previewing changes without sending updates to Jamf Pro.
 
 ### Example 3: Local Recon without API Credentials
 
@@ -187,8 +186,11 @@ to update the computer’s inventory record with the logged‑in user’s local 
 
 ## Important Notes
 
-- **Domain Cycling**: Each provided domain is appended to the username in succession until a match is found. This process is repeated for each directory server (LDAP and/or IDP).
-- **Error Handling**: If no match is found, the tool outputs a summary of all attempted username guesses and an error message.
+- **Matching happens in three passes**, stopping at the first hit, and repeating for each directory server (LDAP and/or Cloud IdP):
+  1. the bare local username;
+  2. the username with each `--domains` value appended;
+  3. variations built from the account's full name — `first.last`, `firstlast`, initials, first name only, last name only, and the same again with each domain.
+- **Error Handling**: If no match is found, the tool logs how many candidates it tried and exits with a non-zero status. Run with `--log debug` to see the candidates themselves.
 - **No Directory Integration**: If `--server none` is used or API credentials are omitted, the tool bypasses all directory checks and runs:
 
   ```bash
@@ -196,3 +198,59 @@ to update the computer’s inventory record with the logged‑in user’s local 
   ```
 
   to populate the Computer Inventory record directly with the local user’s name.
+
+## JSON Scheme
+
+```json
+{
+  "title": "Update User Info (tech.rocketman.updateUserInfo)",
+  "description": "Resolves the logged-in user against LDAP or a Cloud Identity Provider and records the result in the Mac's Jamf Pro inventory record.",
+  "properties": {
+    "server": {
+      "title": "Directory Type",
+      "description": "Which directory to search. 'none' skips the lookup and records the local user as-is. 'idp' and 'ldap' fall back to one another when the requested type returns no server.",
+      "type": "string",
+      "enum": [
+        "ldap",
+        "idp",
+        "both",
+        "none"
+      ],
+      "default": "none",
+      "property_order": 1
+    },
+    "clientId": {
+      "title": "Client ID",
+      "description": "Client ID for Jamf API authentication. Required for any directory lookup. It is recommended to encrypt these credentials using RCC's Encrypt tool.",
+      "type": "string",
+      "property_order": 2
+    },
+    "clientSecret": {
+      "title": "Client Secret",
+      "description": "Client secret for Jamf API authentication. Required for any directory lookup. It is highly recommended to encrypt these credentials using RCC's Encrypt tool.",
+      "type": "string",
+      "property_order": 3
+    },
+    "domains": {
+      "title": "Domains",
+      "description": "Domains appended to the username while searching, for example company.com.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "title": "Domain"
+      },
+      "property_order": 4
+    },
+    "ignore": {
+      "title": "Ignored Accounts",
+      "description": "Local accounts that must never be written to Jamf. When the logged-in user is one of these, the run stops with a non-zero status.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "title": "Username"
+      },
+      "property_order": 5
+    }
+  }
+}
+```

@@ -68,14 +68,15 @@ echo "<result>$fileVaultEnabledUsers</result>"
 For details on setting up the Jamf Pro Extension Attribute with local keychain storage, visit:
 [List All FileVault Enabled Users](./List-All-FileVault-Enabled-Users) 
 
-
 ## Command Options
 
-### Required Parameters
+### Key Parameters
+
+Neither is enforced by the command line, but a run with no secure token holder cannot do anything and stops with an error.
 
 #### Use Encrypted Credentials
 
-When using the credentials option for either `--secureTokenHolder` or `--grantSecureToken`, you must provide credentials in the format `username:password` or `username:ENC:...` or `ENC:...` created by [Encrypt](https://github.com/Rocketman-Tech/rcc-engine/wiki/Encrypt) tool.
+When using the credentials option for either `--secureTokenHolder` or `--grantSecureToken`, you must provide credentials in the format `username:password` or `username:ENC:...` or `ENC:...` created by [Encrypt](./Encrypt) tool.
 
 You can generate a encrypted string and copy it with:
 
@@ -141,7 +142,7 @@ Specifies the encrypted credentials for Jamf API authentication. Required if usi
 Specifies the extension attribute where the Local Administrator Password Solution (LAPS) password is stored.
 
 - **Type**: string
-- **Required**: Yes, for `LAPS`
+- **Default**: `RCC Break Glass Admin Password`
 - **Example**:
   ```bash
   --LAPSExtensionAttribute "Attribute Name"
@@ -173,7 +174,7 @@ Specifies the domain for setting options in local or managed plists.
 Sets the title of the dialog box presented to the user during authentication.
 
 - **Type**: string
-- **Default**: None
+- **Default**: `FileVault`
 - **Example**:
   ```bash
   --dialogTitle "Secure Token Grant"
@@ -183,10 +184,20 @@ Sets the title of the dialog box presented to the user during authentication.
 Specifies custom text to display within the user prompt dialog.
 
 - **Type**: string
-- **Default**: None
+- **Default**: `Please enter the password you use to log into this computer`
 - **Example**:
   ```bash
   --dialogText "Please authenticate to grant a secure token."
+  ```
+
+#### `--dialogButtonText [string]`
+Label for the button that submits the password prompt.
+
+- **Type**: string
+- **Default**: `Enter`
+- **Example**:
+  ```bash
+  --dialogButtonText "Continue"
   ```
 
 #### `--dialogLogo [path]`
@@ -216,12 +227,22 @@ rocketman SecureTokenSharingTool \
   --dialogLogo /path/to/logo.png
 ```
 
+## Behaviour worth knowing
+
+- **A token holder who is not an administrator is promoted for the duration.** macOS only lets an administrator pass a secure token on, so if the chosen holder holds a token but is a standard user, the tool promotes them, grants the token, and demotes them again when it finishes.
+  If the demotion fails, that user is **left as an administrator** and a `CRITICAL` line is written to `/var/log/tech.rocketman.rcc.log`. Check that log after a run.
+- **FileVault being off is only a warning.** Secure tokens still apply, so the run continues.
+- **The password prompt allows five attempts**, then the run fails.
+- **The prompt is skipped entirely** when there is no logged-in user, when the logged-in user holds no token (holder path), or when they already have one (grantee path).
+- **Every grant is verified afterwards**, and the run only reports success when a holder was found and every attempted grant is confirmed.
+- **`PromptUser` is matched case-insensitively**, and `prompt` works as a shorthand.
+
 ## Important Notes
 
 - Ensure a valid Secure Token holder is specified; without this, Secure Token granting will fail.
 - Use configuration `.plist` files for enhanced security and organizational consistency, especially when storing sensitive credentials.
 
-## JSON Schema
+## JSON Scheme
 
 ```
 {
@@ -279,14 +300,21 @@ rocketman SecureTokenSharingTool \
       "description": "Title of the dialog used to prompt the user for their password. Only shown if the 'Prompt User' option is used.",
       "type": "string",
       "property_order": 7,
-      "default": "Secure Token Grant"
+      "default": "FileVault"
     },
     "dialogText": {
       "title": "Dialog Text",
       "description": "Custom message used to prompt the user for their password. Only shown if the 'Prompt User' option is used.",
       "type": "string",
       "property_order": 8,
-      "default": "Please authenticate to grant a secure token."
+      "default": "Please enter the password you use to log into this computer"
+    },
+    "dialogButtonText": {
+      "title": "Dialog Button Text",
+      "description": "Label for the button that submits the password prompt.",
+      "type": "string",
+      "default": "Enter",
+      "property_order": 8
     },
     "dialogLogo": {
       "title": "Dialog Logo Path",

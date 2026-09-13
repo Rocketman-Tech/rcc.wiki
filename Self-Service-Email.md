@@ -88,16 +88,6 @@ Adds blind carbon copy recipients, whose addresses are hidden from other recipie
   --bcc "admin@example.com"
   ```
 
-#### `--simulate`
-Simulates the email generation process without opening the email client.
-
-- **Type**: flag
-- **Default**: False
-- **Example**:
-  ```bash
-  --simulate
-  ```
-
 #### `--domain [string]`
 Specifies the domain for settings in local or managed plists.
 
@@ -123,20 +113,19 @@ rocketman SelfServiceEmail \
   --clientSecret "..."
 ```
 
-If the user’s default email client is not configured or fails to open, the email will be saved as a plain text file in `/tmp/EmailTemplate.txt` for manual use.
+If the default email client cannot be opened, the email is written to a text file named `EmailTemplate.txt` in the user's temporary folder and opened for them, so the details can be copied by hand.
 
 ## Important Notes
 
-1. **Fallback for Missing Email Client**: 
-   - If no email client is configured, the tool saves the email content as a text file. The file includes all recipients, subject, and body content, allowing users to manually copy and paste the details into another platform.
-   - The text file is saved to: `/tmp/EmailTemplate.txt`.
+1. **Fallback when the email client cannot be opened**:
+   - The message is written to `EmailTemplate.txt` in the user's temporary folder and opened for them. It contains the recipient, CC, subject and body.
+   - BCC recipients are not carried into the file.
+   - This only happens when opening the email client actually fails — not merely because a particular client is unusual.
 
-2. **Jamf API Integration**: 
-   - If `--encryptedCredentialsPlistPath` are provided, the tool retrieves user and device information from Jamf Pro to append additional context to the email body.
-   - Information added includes the user's full name, computer model, Jamf Pro Record ID, and Trellix GUID (if available).
-
-3. **Simulation Mode**: 
-   - Use the `--simulate` flag to validate configurations and view outputs without opening the email client.
+2. **Jamf Pro lookup is not optional**:
+   - `--clientId` and `--clientSecret` are always required, and the lookup always runs. If the Mac's record cannot be read, no email is produced at all.
+   - The details appended to the body include the user's full name, computer model and Jamf Pro record ID.
+   - Some deployments also append a value taken from an Extension Attribute. Where that attribute is not present, the value is simply left empty.
 
 4. **Platform Limitations**: 
    - The tool relies on the `mailto` protocol to interact with the default email client, which may behave differently across platforms. Ensure the default email client is properly configured.
@@ -144,3 +133,63 @@ If the user’s default email client is not configured or fails to open, the ema
 ## Inspiration
 
 Inspired by @emily's Jamf Nation Post: [Sending Emails via JSS](https://www.jamf.com/jamf-nation/discussions/12166/sending-emails-via-jss)
+
+## JSON Scheme
+
+```json
+{
+  "title": "Self Service Email (tech.rocketman.selfservicemail)",
+  "description": "Opens the user's email client with a pre-filled message, enriched with details from the Mac's Jamf Pro record.",
+  "properties": {
+    "to": {
+      "title": "To",
+      "description": "Recipient address.",
+      "type": "string",
+      "property_order": 1
+    },
+    "subject": {
+      "title": "Subject",
+      "description": "Subject line.",
+      "type": "string",
+      "property_order": 2
+    },
+    "body": {
+      "title": "Body",
+      "description": "Body text. Details from the Jamf Pro record are appended to it.",
+      "type": "string",
+      "property_order": 3
+    },
+    "cc": {
+      "title": "CC",
+      "description": "Carbon copy recipients.",
+      "type": "string",
+      "property_order": 4
+    },
+    "bcc": {
+      "title": "BCC",
+      "description": "Blind carbon copy recipients. Not carried into the fallback text file.",
+      "type": "string",
+      "property_order": 5
+    },
+    "clientId": {
+      "title": "Client ID",
+      "description": "Client ID for Jamf API authentication. It is recommended to encrypt these credentials using RCC's Encrypt tool.",
+      "type": "string",
+      "property_order": 6
+    },
+    "clientSecret": {
+      "title": "Client Secret",
+      "description": "Client secret for Jamf API authentication. It is highly recommended to encrypt these credentials using RCC's Encrypt tool.",
+      "type": "string",
+      "property_order": 7
+    }
+  },
+  "required": [
+    "to",
+    "subject",
+    "body",
+    "clientId",
+    "clientSecret"
+  ]
+}
+```

@@ -37,7 +37,7 @@ This command will:
 
 ## Command Options
 
-### Required Parameters
+### Key Parameters
 
 #### `--enableFields [string]`
 
@@ -61,11 +61,11 @@ Specifies the Client ID for Jamf API authentication. Required if `building`, `de
 
 - **Type**: string
 - **Permissions**: Create a New API Role with the following permissions:
-    - Read Buildings (If `building` is selected for `--enabledFields`)
-    - Read Departments (If `department` are selected for `--enabledFields`)
-    - Read Sites (If `site` are selected for `--enabledFields`)
-    - Read Computers (If `assettag` is selected for `--enabledFields`, or if `extensionAttribute` is configured)
-    - Update Computers (If `assettag` is selected for `--enabledFields`, or if `extensionAttribute` is configured)
+    - Read Buildings (If `building` is selected for `--enableFields`)
+    - Read Departments (If `department` are selected for `--enableFields`)
+    - Read Sites (If `site` are selected for `--enableFields`)
+    - Read Computers (If `assettag` is selected for `--enableFields`, or if `extensionAttribute` is configured)
+    - Update Computers (If `assettag` is selected for `--enableFields`, or if `extensionAttribute` is configured)
     - Read Extension Attributes (If `extensionAttribute` is configured)
 - **Example**:
   ```bash
@@ -77,11 +77,11 @@ Specifies the Client Secret for Jamf API authentication. Required if `building`,
 
 - **Type**: string
 - **Permissions**: Create a New API Role with the following permissions:
-    - Read Buildings (If `building` is selected for `--enabledFields`)
-    - Read Departments (If `department` are selected for `--enabledFields`)
-    - Read Sites (If `site` are selected for `--enabledFields`)
-    - Read Computers (If `assettag` is selected for `--enabledFields`, or if `extensionAttribute` is configured)
-    - Update Computers (If `assettag` is selected for `--enabledFields`, or if `extensionAttribute` is configured)
+    - Read Buildings (If `building` is selected for `--enableFields`)
+    - Read Departments (If `department` are selected for `--enableFields`)
+    - Read Sites (If `site` are selected for `--enableFields`)
+    - Read Computers (If `assettag` is selected for `--enableFields`, or if `extensionAttribute` is configured)
+    - Update Computers (If `assettag` is selected for `--enableFields`, or if `extensionAttribute` is configured)
     - Read Extension Attributes (If `extensionAttribute` is configured)
 - **Example**:
   ```bash
@@ -115,7 +115,7 @@ Specifies a space-separated list of fields that the user **must** complete befor
 
 #### `--phone [string]`
 
-Provides a default phone number to pre-populate the Phone field and to be referenced in your custom text via the `%=` variables.
+Supplies a phone number for use in your own text through the `%=PHONE%` placeholder. There is no Phone field in the dialog — this value is only substituted into the title, subtitle or description.
 
 - **Type**: string  
 - **Required**: No  
@@ -145,6 +145,44 @@ Provides a default email address to pre-populate the E-Mail field and to be refe
 
   ```bash
   --description "Questions? Email us at %=EMAIL%."
+  ```
+
+#### `--subtitle [string]`
+Second line shown under the title.
+
+- **Type**: string
+- **Default**: `Welcome to your new %=MODEL%`
+- **Example**:
+  ```bash
+  --subtitle "Let's get you set up"
+  ```
+
+#### `--extensionAttribute [string]`
+Adds a field backed by a Jamf Pro Extension Attribute. Give each one as `name:<label>,id:<extension attribute id>`, optionally with `,required:true`.
+
+- **Type**: array
+- **Example**:
+  ```bash
+  --extensionAttribute "name:Cost Center,id:42,required:true"
+  ```
+
+#### `--quitButton`
+Adds a Quit button, letting the user close the dialog without filling it in.
+
+- **Type**: flag
+- **Default**: false
+- **Example**:
+  ```bash
+  --quitButton
+  ```
+
+#### `--headerBackgroundColor [string]` and `--headerTextColor [string]`
+Hex colours for the header. When unset, the header is transparent with the standard text colour.
+
+- **Type**: string
+- **Example**:
+  ```bash
+  --headerBackgroundColor "#0B3D91" --headerTextColor "#FFFFFF"
   ```
 
 #### `--logo [path]`
@@ -183,12 +221,13 @@ Specifies the name of the support team for use in the default description templa
 Sets the title of the dialog window. If omitted, defaults to:
 
 ```
-Happy %=WEEKDAY%!, %=LOCALUSERNAME%! 
-Welcome to your new %=MODEL%
+Happy %=WEEKDAY%, %=LOCALUSERNAME%!
 ```
 
+The second line shown in the dialog comes from `--subtitle`, which is a separate option.
+
 * **Type**: string
-* **Default**: the template shown above. (requires `--clientId` and --clientSecret to populate `%=MODEL%` if `--title` is omitted)
+* **Default**: the template shown above
 * **Example**:
 
   ```bash
@@ -234,26 +273,15 @@ Specifies the height of the dialog box.
   --height 500
   ```
 
-#### `--simulate`
-Enables simulation mode, which prevents sending updates to Jamf Pro.
-
-- **Type**: flag
-- **Default**: False
-- **Example**:
-  ```bash
-  --simulate
-  ```
-
 ## Required API Permissions
 
 The Jamf Pro API Roles and Clients used with **Edit User Profile** must have the following permissions to ensure proper functionality:
 
-
-* **Read Buildings** (If `building` is selected for `--enabledFields`)
-* **Read Departments** (If `department` are selected for `--enabledFields`)
-* **Read Sites** (If `site` are selected for `--enabledFields`)
-* **Read Computers** (If `assettag` is selected for `--enabledFields`, or if `extensionAttribute` is configured)
-* **Update Computers** (If `assettag` is selected for `--enabledFields`, or if `extensionAttribute` is configured)
+* **Read Buildings** (If `building` is selected for `--enableFields`)
+* **Read Departments** (If `department` are selected for `--enableFields`)
+* **Read Sites** (If `site` are selected for `--enableFields`)
+* **Read Computers** (If `assettag` is selected for `--enableFields`, or if `extensionAttribute` is configured)
+* **Update Computers** (If `assettag` is selected for `--enableFields`, or if `extensionAttribute` is configured)
 * **Read Extension Attributes** (If `extensionAttribute` is configured)
 
 Ensure that these permissions are assigned to your API client configuration in Jamf Pro prior to executing the tool.
@@ -277,8 +305,6 @@ sudo rocketman EditUserProfile \
 ```
 
 ## Important Notes
-
-- **Simulation Mode**: Use `--simulate` for testing the dialog configuration without affecting Jamf Pro data.
 
 ## JSON Scheme
 
@@ -421,9 +447,12 @@ sudo rocketman EditUserProfile \
       "default": "720",
       "pattern": "^[0-9]{2,4}$"
     }
-  },
-  "required": [
-    "enableFields"
-  ]
+  }
 }
 ```
+
+## Behaviour worth knowing
+
+- **`--requiredFields` only makes sense for fields that are also in `--enableFields`.** A field that is required but not enabled is never shown, so the form can never be completed.
+- **Closing the dialog is not a failure.** If the user cancels, the tool exits successfully without writing anything.
+- **Values are stored on the Mac as well as sent to Jamf**, which is what [Fetch Database](./Fetch-Database) reads back.

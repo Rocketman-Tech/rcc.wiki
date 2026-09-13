@@ -85,7 +85,7 @@ Specifies the domain for setting options in local or managed plists.
     },
     "clientSecret": {
       "title": "Client Secret",
-      "description": "Specifies the Client ID for Jamf API authentication. Permissions needed: Update Static Computer Groups, Read Static Groups, Create Computers. It is highly recommended to Encrypt these credentials using RCC's Encrypt tool.",
+      "description": "Specifies the Client Secret for Jamf API authentication. Permissions needed: Update Static Computer Groups, Read Static Groups, Create Computers. It is highly recommended to Encrypt these credentials using RCC's Encrypt tool.",
       "type": "string",
       "property_order": 3
     },

@@ -116,3 +116,41 @@ Path to the keychain file where the password is stored. Typically set to `/Libra
 ## Screenshot Example
 
 <img width="546" alt="image" src="https://github.com/user-attachments/assets/03bae968-3749-4dc5-a863-72164d4fb9b9">
+
+## Output
+
+The password is written to **standard output** on its own; everything else — progress, warnings, errors — goes to standard error. That separation is what lets an Extension Attribute capture the value cleanly.
+
+If no password is stored, the tool exits with a non-zero status and explains why on standard error, so the Extension Attribute can report "no password set" rather than an empty value.
+
+## JSON Scheme
+
+```json
+{
+  "title": "Get Backdoor Admin Password From Keychain (tech.rocketman.getbdadminpassfromkeychain)",
+  "description": "Retrieves the break glass admin password from the System keychain, for use in a Jamf Pro Extension Attribute.",
+  "properties": {
+    "shortName": {
+      "title": "Short Name",
+      "description": "Short name of the break glass account whose password is retrieved. Must match the account created by Break Glass Admin.",
+      "type": "string",
+      "default": "commander",
+      "property_order": 1
+    },
+    "extAttr": {
+      "title": "Keychain Service Name",
+      "description": "Name of the keychain entry holding the password. Case-sensitive, and must match what Break Glass Admin used.",
+      "type": "string",
+      "default": "RCC Break Glass Admin Password",
+      "property_order": 2
+    },
+    "keyChain": {
+      "title": "Keychain Path",
+      "description": "Keychain the password is read from.",
+      "type": "string",
+      "default": "/Library/Keychains/System.keychain",
+      "property_order": 3
+    }
+  }
+}
+```

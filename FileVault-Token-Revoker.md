@@ -41,10 +41,12 @@ None. No required parameters are needed to execute this tool, though specifying 
 
 ## Important Notes
 
+- **FileVault must already be enabled.** The tool checks first and stops immediately if FileVault is off on the Mac, without changing anything.
+- **A user that has no secure token is skipped.** The run continues with the remaining users, and the reason is written to `/var/log/tech.rocketman.rcc.log`. Check the log to confirm what was actually revoked.
 - **Token Revocation Scope**: The tool only removes FileVault secure tokens from specified users. If no users are specified via the `--username` option, the tool will default to user information found in the `.plist` file located at `/Library/Managed Preferences/tech.rocketman.fileVaultTokenRevoker.plist`.
-- **.plist Location**: Ensure any custom `.plist` files are stored in `/Library/Managed Preferences/` for correct domain identification.\
+- **.plist Location**: Ensure any custom `.plist` files are stored in `/Library/Managed Preferences/` for correct domain identification.
 
-## JSON Schema
+## JSON Scheme
 
 ```
 {

@@ -54,7 +54,6 @@ Create a Self Service Policy scoped to the Static Group you created. When settin
 - **Parameter 6** (Tool-Specific Option): `--clientId ENC:...`
 - **Parameter 7** (Tool-Specific Option): `--clientSecret ENC:...`
 
-
 ## Command Options
 
 ### Required Parameters
@@ -95,7 +94,7 @@ Defines the action for the tool, either to `promote` to admin or `demote` to rev
   ```
 
 #### `--removeGroup [string]`
-Specifies the name of a static group from which the user will be removed after receiving admin rights, restricting future access.
+Name of a static group the **computer** is removed from once the timer expires and admin rights are taken away. Scope the Self Service policy to this group so a Mac can only request temporary admin again after it is added back.
 
 - **Type**: string
 - **Example**:
@@ -150,24 +149,15 @@ Path to a logo file for use in dialog boxes, useful for branding.
   --logo /path/to/logo.png
   ```
 
-#### `--width [string]` and `--height [string]`
-Sets the width and height of dialog boxes for customized user prompts.
+#### `--width [integer]` and `--height [integer]`
+Sets the width and height of the dialog boxes, in pixels.
 
-- **Type**: string
-- **Default**: None
+- **Type**: integer
+- **Default**: 800 wide, 300 tall
 - **Example**:
   ```bash
   --width 800 \
   --height 400
-  ```
-
-#### `--simulate`
-Enables preview mode, allowing users to view potential changes without applying them, which is useful for testing.
-
-- **Type**: boolean flag
-- **Example**:
-  ```bash
-  --simulate
   ```
 
 ### Optional Upload Log Parameters
@@ -294,6 +284,15 @@ Below is an advanced managed plist that can be deployed through a Configuration 
 </plist>
 ```
 
+## Behaviour worth knowing
+
+- **Demotion is automatic and cannot be triggered by hand.** `--action demote` is used by the scheduled job RCC installs when it promotes someone; running it yourself stops with an error. To end a session early, demote the account with [User Privilege Management](./User-Privilege-Management).
+- **The reason prompt is mandatory.** An empty reason ends the run without granting anything, and there is no option to skip it.
+- **Promoting someone who is already an administrator does nothing** — no timer, no scheduled demotion — and reports success.
+- **The whole upload feature is off unless `--uploadCredentialsPlistPath` is set.** Every other `upload*` option is ignored without it.
+- **`--uploadJamfLogGrabber` adds to `--uploadFilePaths`, it does not replace them**, and it also collects a sysdiagnose — which takes a while and produces a large bundle.
+- **A path in `--uploadFilePaths` that does not exist ends the run.**
+
 ## Important Notes
 
 - **Jamf API Credentials**: `--clientId` and `--clientSecret` are required when using `--removeGroup`.
@@ -302,12 +301,11 @@ Below is an advanced managed plist that can be deployed through a Configuration 
   - `cat /Library/LaunchDaemons/tech.rocketman.tempadmin.plist`
   - `cat /var/log/tempadmin_error.log`
   - `cat /var/log/tempadmin.log`
-  - `cat /var/log/rcc.log`
+  - `cat /var/log/tech.rocketman.rcc.log`
   - `launchctl list | grep tech.rocketman.tempadmin`
 
 ## Suggestions
 
-- Use the `--simulate` flag to test configurations before applying them in a live environment.
 - Deploy a **configuration profile** that locks key System Preferences panels during temporary admin periods. Scope it to the **Temporary Admin static group** so restrictions apply when users are added and lift when they're removed.
 
 ## JSON Scheme
@@ -324,28 +322,26 @@ Below is an advanced managed plist that can be deployed through a Configuration 
       "description": "Specifies the duration of admin rights in minutes.",
       "property_order": 4,
       "type": "integer",
-      "default": 15
+      "default": 5
     },
     "askReason": {
       "title": "Ask For A Reason",
       "description": "Prompts the user with a custom question to justify their need for admin rights. The reason is logged for auditing purposes.",
       "property_order": 5,
       "type": "string",
-      "default": "Please state your reason for needing admin rights."
+      "default": "Please briefly state why admin rights are needed: "
     },
     "removeGroup": {
       "title": "Temporary Admin Static Group Name",
-      "description": "Specifies the name of a static group from which the user will be removed after receiving admin rights, restricting future access.",
+      "description": "Name of a static group the computer is removed from once the timer expires and admin rights are taken away.",
       "property_order": 6,
-      "type": "string",
-      "default": "Temporary Admin Rights"
+      "type": "string"
     },
     "logo": {
       "title": "Path to Logo",
       "description": "Path to a logo file for use in dialog boxes, useful for branding.",
       "property_order": 8,
-      "type": "string",
-      "default": "/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/GroupIcon.icns"
+      "type": "string"
     },
     "clientId": {
       "title": "Client ID",
@@ -363,17 +359,16 @@ Below is an advanced managed plist that can be deployed through a Configuration 
       "title": "Width",
       "description": "Width of dialog box displayed to the user.",
       "property_order": 12,
-      "type": "string",
-      "default": 400
+      "type": "integer",
+      "default": 800
     },
     "height": {
       "title": "Height",
       "description": "Height of dialog box displayed to the user.",
       "property_order": 13,
-      "type": "string",
-      "default": 200
+      "type": "integer",
+      "default": 300
     }
-  },
-  "additionalProperties": false
+  }
 }
 ```

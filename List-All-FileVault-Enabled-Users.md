@@ -37,7 +37,15 @@ None. This tool operates without requiring additional parameters or arguments.
 
 ### Optional Parameters
 
-None. This tool operates without additional optional parameters or arguments.
+#### `--domain [string]`
+Specifies the domain for setting options in local or managed plists.
+
+- **Type**: string
+- **Default**: `tech.rocketman.listallfilevaultenabledusers`
+- **Example**:
+  ```bash
+  --domain "tech.rocketman.customdomain"
+  ```
 
 ## Practical Use Case
 
@@ -51,6 +59,7 @@ In an environment that requires full-disk encryption for compliance, this tool c
 ## Important Notes
 
 1. **Jamf Integration Recommended**: While usable from the CLI, the tool is optimized for use within Jamf Pro extension attributes for reporting and automation.
+2. **A Mac with FileVault off produces an empty result.** There are no FileVault-enabled users to list, so the tool prints an empty line rather than reporting an error. An Extension Attribute built on it reports an empty value for those Macs, which is the correct answer rather than a failure.
 
 ## Screenshot Example
 

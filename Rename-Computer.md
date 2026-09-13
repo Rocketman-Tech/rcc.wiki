@@ -4,7 +4,7 @@ The **Rename Computer** tool programmatically renames macOS computers based on a
 
 This quick start guide will show you how to programmatically rename the computer with the first 6 characters of the Serial Number, followed by a dash, followed by the first 8 characters of their Local Username, all in uppercase. 
 
-For example, a computer might be renamed to `MX59HX-CHRISSCH`.
+For example, a computer might be renamed to `C02XY1234-JDOE`.
 
 To do this, we will need to create the following: 
 
@@ -20,7 +20,7 @@ Below is a Managed PLIST that can be deployed through a Configuration Profile to
 <plist version="1.0">
   <dict>
     <key>computerName</key>
-    <string>%=SERIAL:6%-%=LOCALUSERNAME:8%</string>
+    <string>%SERIAL:6%-%LOCALUSERNAME:8%</string>
     <key>case</key>
     <string>upper</string>
   </dict>
@@ -40,13 +40,13 @@ hen setting up the **Launch a Tool Script** in Jamf Pro, use the following scrip
 ### Required Parameters
 
 #### `--computerName`
-Specifies the naming scheme for the computer. The scheme supports tokens enclosed in `%` that are replaced with values derived from local and managed sources. **Important:** All tokens that are intended for dynamic substitution **must include an equals sign (`=`) immediately after the opening `%`**. Tokens written without the equals sign will be treated as literal text.
+Specifies the naming scheme for the computer. Tokens are written between percent signs — for example `%SERIAL%` — and are replaced with values collected from the Mac itself or from its Jamf record. Anything that is not a recognised token is kept as literal text.
 
 - **Type**: string
 - **Required**: Yes
 - **Example**:
   ```bash
-  rocketman RenameComputer --computerName %=SERIAL:6%-%=LOCALUSERNAME:8%
+  rocketman RenameComputer --computerName %SERIAL:6%-%LOCALUSERNAME:8%
   ```
 
 ### Optional Parameters
@@ -84,31 +84,22 @@ Specifies how the computer name is formatted:
   rocketman RenameComputer --case title
   ```
 
-#### `--simulate`
-Simulates renaming the computer without applying changes. This is useful for testing the naming scheme.
+#### `--managedSubstitution [json]`
+Supplies your own substitution rules as a JSON object, for naming schemes that need values RCC does not collect on its own.
 
-- **Type**: flag
-- **Default**: False
+- **Type**: string (JSON)
 - **Example**:
   ```bash
-  rocketman RenameComputer --simulate
+  --managedSubstitution '{"SITECODE":["NYC"]}'
   ```
 
-#### `--computerRecordFieldPaths`
-Specifies one or more `alias:field` pairs used to retrieve additional data from Jamf's computer record via the API, which then become available as tokens in the naming scheme. Provide each field as either an `alias:field` combo or simply as a field path using dot notation (e.g. `general.asset_tag`).
+### Values pulled from the Jamf computer record
 
-> [!NOTE]
-> If no alias is provided (i.e. no colon is present), the token defaults to the last segment of the field path (delimited by a dot) and uppercase.
+These tokens are filled in from the Mac's record in Jamf Pro. Using any of them requires `--clientId` and `--clientSecret`; without them the tool stops with an error.
 
-> [!IMPORTANT]
-> This requires API credentials to authenticate with Jamf and retrieve the specified fields.
+`%ASSETTAG%` · `%ASSET_TAG%` · `%SITE%` · `%USERNAME%` · `%FULLNAME%` · `%EMAIL%` · `%PHONE%` · `%POSITION%` · `%DEPARTMENT%` · `%BUILDING%`
 
-- **Type**: List of strings
-- **Example**:
-  ```bash
-  --computerRecordFieldPaths general.asset_tag SITE:general.site.name
-  ```
-  In this example, the retrieved Jamf computer record fields are available as `%ASSET_TAG%` and `%SITE%` respectively by JAMF.
+Extension Attributes are available by ID, as `%EA_<id>%` — for example `%EA_39%`.
 
 ### Naming Scheme Tokens
 
@@ -117,114 +108,44 @@ Tokens enclosed in `%` that are replaced with corresponding values can be format
 - **`:n`**: Uses the first `n` characters.
 - **`:-n`**: Uses the last `n` characters.
 - **`:=n`**: Uses the center `n` characters.
-- **`:wX:Y`**: Extracts `Y` characters starting at the beginning of the `X`-th word.
-  For example, `%=LOCALFULLNAME:w1:1%` gets the **first letter of the first word**, and `%=LOCALFULLNAME:w2:4%` gets the **first 4 letters of the second word**.
-
-If a token cannot be resolved, the tool logs an error and exits.
+If a token has no value, it is replaced with an empty string and the run continues. Build your scheme so that a missing value still yields a usable name — the run only fails if the finished name is empty.
 
 #### Flexible Token Substitution for Managed Variables
 
-The tool supports injecting any managed configuration variable directly into the naming scheme using an extended syntax. **All such tokens (both local and managed) must include an equals sign (`=`) immediately after the opening `%` to be substituted with their corresponding values.** Tokens without the equals sign will be interpreted as literal strings.
+Tokens are written between percent signs. Anything that is not a recognised token is kept as literal text.
 
 For example, using:
 ```xml
 <key>computerName</key>
-<string>%=BUILDINGNAME:3%-%=USERNAME:5%</string>
-<key>computerRecordFieldPaths</key>
-<string>USERNAME:location.username BUILDINGNAME:location.building</string>
+<string>%BUILDING:3%-%USERNAME:5%</string>
 <key>clientId</key>
 <string>...</string>
 <key>clientSecret</key>
 <string>ENC:...</string>
 ```
-will extract the first 3 characters of the `BUILDINGNAME` and the first 5 characters of the `USERNAME` values. If a variable does not exist, its literal string is used instead.
+will extract the first 3 characters of the `BUILDING` value and the first 5 characters of the `USERNAME` value. A token with no value resolves to an empty string, so plan your scheme so that a missing value still produces a usable name.
 
 #### Local Computer Variables
 
-These tokens are available on every system. **Remember: to have these tokens substituted dynamically, they must be prefixed with an equals sign (`=`) immediately after the opening `%`.** For example:
+These tokens are available on every system:
 
-- **`%=SERIAL%`**: Device serial number.
-- **`%=MAC%`**: MAC address of the primary network interface.
-- **`%=UDID%`**: Unique Device Identifier.
-- **`%=LOCALUSERNAME%`**: Currently logged-in user’s short username.
-- **`%=LOCALFULLNAME%`**: Currently logged-in user’s full name.
-- **`%=MODEL%`**: Model identifier.
-- **`%=ARCH%`**: Architecture type.
-
-#### Managed Plist Variables
-
-To access these tokens, deploy a configuration profile with the domain `tech.rocketman.computerinventory`. For example:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-  <dict>
-    <key>MANAGEMENTID</key>
-    <string>RM123456</string>
-    <key>SITENAME</key>
-    <string>RocketSite</string>
-    <key>SITEID</key>
-    <string>RS001</string>
-    <key>EMAIL</key>
-    <string>admin@rocketman.com</string>
-    <!--... and so on... -->
-  </dict>
-</plist>
-```
-
-Once this configuration profile is deployed, the following tokens become available for dynamic substitution (remember to prefix them with the equals sign `=` when using them in your naming scheme):
-
-- **`%=MANAGEMENTID%`**: Device management ID assigned by Jamf Pro
-- **`%=SITENAME%`**: Site Name  
-- **`%=SITEID%`**: Site ID  
-- **`%=EMAIL%`**: Email Address
-- ... and so on...
-
-> [!NOTE]
-> **Data Sourcing Order**
-> 
-> The tool populates token values using a cascading fallback:
-> - **Local Data**: Data is first retrieved from the local system.
-> - **Managed Preferences**: If a token isn’t found locally, the tool checks the managed preferences plist (`tech.rocketman.computerinventory`).
-> - **Jamf Inventory**: Finally, if still unresolved (and if API credentials are provided), data is fetched from Jamf Inventory (including General, Location, and Hardware information).
-> 
-> This layered approach ensures that the most relevant data is used for naming, with graceful fallbacks if certain values are missing.
+- **`%SERIAL%`**: Device serial number.
+- **`%MAC%`**: MAC address of the primary network interface.
+- **`%UDID%`**: Unique Device Identifier.
+- **`%LOCALUSERNAME%`**: Currently logged-in user’s short username.
+- **`%LOCALFULLNAME%`**: Currently logged-in user’s full name.
+- **`%MODEL%`**: Model identifier.
+- **`%ARCH%`**: Architecture type.
 
 ## Redefining Token Values
 
-You can redefine token values using substitution rules stored in a managed plist named `tech.rocketman.tokensubstitution` (this filename cannot be changed).
+Use `--managedSubstitution` to supply your own values as a JSON object, for anything RCC does not collect itself:
 
-> [!TIP]
-> Wildcard matching is supported—use the asterisk (`*`) as a wildcard at the beginning or end of the string to match any characters.
-
-> [!IMPORTANT]
-> Rules are processed in order, so ensure that any default or catch-all rule is placed last.
-
-For example, to handle variations in model names (such as `Mac mini (M2, 2023)` or `Mac mini (M1, 2020)`) you can define the following:
-
-### Managed Substitution Example
-```xml
-<plist version="1.0">
-  <dict>
-    <key>BUILDINGNAME</key>
-    <array>
-      <string>Minneapolis:MSP</string>
-      <string>Denver:DEN</string>
-    </array>
-    <key>MODEL</key>
-    <array>
-      <string>MacBook Pro*:MBP</string>
-      <string>MacBook Air*:MBA</string>
-      <string>iMac*:IMC</string>
-      <string>Mac Mini*:MCM</string>
-      <string>*:UNK</string>
-    </array>
-  </dict>
-</plist>
+```bash
+--managedSubstitution '{"SITECODE":["NYC"],"REGION":["EMEA"]}'
 ```
 
-This configuration replaces `Minneapolis` with `MSP` and `MacBook Pro` with `MBP` in the naming scheme.
+Those keys then become tokens in the naming scheme, for example `%SITECODE%`.
 
 ## Advanced Usage Example
 
@@ -232,15 +153,11 @@ The following example renames the computer using complex formatting and substitu
 
 ```bash
 rocketman RenameComputer \
-  --computerName %=MODEL:3%-%=BUILDINGNAME:3%-%=SERIAL:-4%-%=ASSET_TAG%-%=SITE% \
+  --computerName %MODEL:3%-%BUILDINGNAME:3%-%SERIAL:-4%-%ASSET_TAG%-%SITE% \
   --case lower \
-  --computerRecordFieldPaths general.asset_tag SITE:general.site.name BUILDINGNAME:location.building \
   --clientId ... \
-  --clientSecret ... \
-  --simulate
+  --clientSecret ...
 ```
-
-This outputs a simulated name like `mbp-fln-1hw9`.
 
 ## Important Notes
 
@@ -248,8 +165,7 @@ This outputs a simulated name like `mbp-fln-1hw9`.
    ```bash
    jamf setComputerName -name $COMPUTERNAME
    ```
-2. **Testing**: Use `--simulate` to verify the naming scheme before applying changes.
-3. **Substitution Scope**: Substitution only applies to tokens written with the equals sign (e.g. `%=VARIABLE%`). Tokens without the equals sign are treated as literal text and will not be substituted.
+3. **Substitution Scope**: Substitution applies only to recognised tokens (e.g. `%SERIAL%`). Anything else is kept as literal text.
 
 ## Inspiration
 
@@ -260,16 +176,14 @@ The token substitution method used in this tool is inspired by the approach take
 ```json
 {
   "title": "Rename Computer (tech.rocketman.rename)",
-  "description": "Programmatically renames the computer based on a customizable naming scheme. Supports local tokens, optional Jamf inventory field injection, case formatting, and dry-run simulation.",
   "type": "object",
-  "additionalProperties": false,
   "properties": {
     "computerName": {
       "title": "Computer Name Scheme",
-      "description": "The naming scheme. Tokens must be written with an equals sign immediately after '%', e.g. %=SERIAL:6%-%=LOCALUSERNAME:8%. Substring modifiers like :6, :-4, :=3, and :wX:Y are supported by the substitution engine.",
+      "description": "The naming scheme. Tokens are written between percent signs, e.g. %SERIAL:6%-%LOCALUSERNAME:8%. Substring modifiers :6 (first n), :-4 (last n) and :=3 (centre n) are supported.",
       "property_order": 1,
       "type": "string",
-      "default": "%=SERIAL:6%-%=LOCALUSERNAME:8%"
+      "default": "%SERIAL:6%-%LOCALUSERNAME:8%"
     },
     "case": {
       "title": "Case",
@@ -289,26 +203,15 @@ The token substitution method used in this tool is inspired by the approach take
         "title"
       ]
     },
-    "computerRecordFieldPaths": {
-      "title": "Jamf Computer Record Field Paths",
-      "description": "Optional list of fields to pull from the Jamf computer record and expose as tokens. Use either 'ALIAS:path' or just 'path'. If no alias is given, the token defaults to the LAST path segment in UPPERCASE. Requires Client ID/Secret when provided.",
-      "property_order": 3,
-      "type": "array",
-      "items": {
-        "type": "string",
-        "title": "Field Path",
-        "default": "BUILDINGNAME:location.building"
-      }
-    },
     "clientId": {
       "title": "Client ID",
-      "description": "Specifies the Client ID for Jamf API authentication.  Required when 'computerRecordFieldPaths' is provided. It is recommended to Encrypt these credentials using RCC's Encrypt tool.",
+      "description": "Specifies the Client ID for Jamf API authentication.  Required when the naming scheme uses any value from the Jamf computer record. It is recommended to Encrypt these credentials using RCC's Encrypt tool.",
       "property_order": 4,
       "type": "string"
     },
     "clientSecret": {
       "title": "Client Secret",
-      "description": "Specifies the Client Secret for Jamf API authentication.  Required when 'computerRecordFieldPaths' is provided. It is recommended to Encrypt these credentials using RCC's Encrypt tool.",
+      "description": "Specifies the Client Secret for Jamf API authentication.  Required when the naming scheme uses any value from the Jamf computer record. It is recommended to Encrypt these credentials using RCC's Encrypt tool.",
       "property_order": 5,
       "type": "string"
     }

@@ -1,2 +1,4 @@
-- **Bad CPU Error on Apple Silicon Devices:** Some users have reported encountering a "bad CPU error" when running commands on devices that require Rosetta.  
-  - **Workaround:** Update Rosetta on the affected device.
+- **"RCC commands must be run as root":** RCC tools need root. Jamf Pro policies already run as root; from Terminal, use `sudo`.
+- **Where to look:** every run is logged to `/var/log/tech.rocketman.rcc.log`. Add `--log debug` for more detail.
+- **Which version is installed:** `rocketman --version`.
+- **`rocketman --update` fails on an older Mac:** `--update` exists from RCC 2.23.0. Deploy the current package with a Jamf Pro policy instead — see [Keeping RCC Up to Date](./Understand-RCC's-Global-Options#keeping-rcc-up-to-date).

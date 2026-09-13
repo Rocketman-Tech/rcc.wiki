@@ -60,10 +60,10 @@ Rapid Response relies on a managed plist—deployed via a Jamf Pro Configuration
 
 ### Key Options
 
-- **Frequency (Default: once)**
+- **Frequency** (required — a managed plist without both `frequency` and `script` stops the run with an error)
   - Specifies how often the script should run while the managed plist remains deployed.
   - **Options:**
-    - `once`: Execute the script one time per computer.
+    - `once`: Execute the script one time per computer. Afterwards RCC installs a short-lived second LaunchDaemon that removes the watcher, so a later status check reports `LD Status: Absent` — that is the expected end state, not a fault.
     - `hourly`: Execute every hour.
     - `daily`: Execute every day.
     - `weekly`: Execute every week.
@@ -115,12 +115,12 @@ Rapid Response operates through the following process:
 > **Note:**  
 > It is possible to deploy multiple Rapid Response workflows concurrently, each monitoring a different plist. However, configuring multiple workflows to monitor the same plist may lead to conflicts.
 
-## Extension Attribute: RapidResponse Status
+## Extension Attribute: Rapid Response Status
 
-To monitor the status of Rapid Response on each inventory update, use the **RapidResponseStatus** tool via an extension attribute. When executed, it outputs:
+To monitor the status of Rapid Response on each inventory update, use the `RapidResponse --action status` command via an extension attribute. When executed, it outputs:
 
 ```
-LD Status: | PLIST Status: | Last Run Time: | Next Run Time:
+LD Status: <status> | PLIST Status: <status> | Last Run Time: <time> | Next Run Time: <time>
 ```
 
 ### Status Definitions
@@ -129,11 +129,9 @@ LD Status: | PLIST Status: | Last Run Time: | Next Run Time:
   - **Watching:** The LaunchDaemon is loaded.
   - **Unloaded:** The LaunchDaemon is not running.
   - **Absent:** The LaunchDaemon does not exist.
-  - **Error:** An issue was detected with the LaunchDaemon.
 - **PLIST Status:**
-  - **Detected:** The managed plist is present.
+  - **Detected:** The managed plist is present **and** contains a `frequency` key.
   - **Undetected:** The managed plist is absent.
-  - **Error:** An error occurred while checking the plist.
 - **Last Run Time:**  
   Displays the timestamp of the last execution in `YYYY-MMM-DD HH:MM UTC` format, or `Never` if it hasn’t run.
 - **Next Run Time:**  
@@ -151,7 +149,7 @@ LD Status: | PLIST Status: | Last Run Time: | Next Run Time:
   ```
 - If the LaunchDaemon is missing:
   ```
-  LD Status: Absent | PLIST Status: | Last Run Time: | Next Run Time:
+  LD Status: Absent | PLIST Status: Undetected | Last Run Time: Never | Next Run Time: Immediately
   ```
 
 ### Script example
@@ -172,11 +170,11 @@ fi
 RapidResponseLog=$(rocketman RapidResponse --action status --plistName $PlistName 2>/dev/null)
 exitCode=$?
 
-RapidResponseStatus=$(echo "$RapidResponseLog" | tail -n2 | head -n1)
+RapidResponse --action status=$(echo "$RapidResponseLog" | tail -n2 | head -n1)
 
 # Evaluate the result
-if [[ $exitCode -eq 0 && -n "$RapidResponseStatus" ]]; then
-    echo "<result>$RapidResponseStatus</result>"
+if [[ $exitCode -eq 0 && -n "$RapidResponse --action status" ]]; then
+    echo "<result>$RapidResponse --action status</result>"
 elif [[ $exitCode -eq 1 ]]; then
     echo "<result>Not found tech.rocketman.rapidresponse plist file</result>"
 else
@@ -222,7 +220,7 @@ After deploying Rapid Response, verify its proper operation using these checks:
   Monitor these logs for troubleshooting:
   - Main log:  
     ```bash
-    tail -f /var/log/rocketman.log
+    tail -f /var/log/tech.rocketman.rcc.log
     ```
   - Execution log:  
     ```bash
@@ -230,7 +228,7 @@ After deploying Rapid Response, verify its proper operation using these checks:
     ```
   - Error log:  
     ```bash
-    tail -f /var/log/tech.rocketman.rapidresponse_error.log
+    tail -f /var/log/tech.rocketman.rapidresponse_output.log
     ```
 
 ---

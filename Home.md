@@ -11,7 +11,7 @@ The **Rocketman Command Center (RCC)** is your streamlined solution for macOS de
 - **Enhance Automation**: Integrate seamlessly with Jamf Pro, leveraging API-driven workflows for precision and control.
 - **Improve Security**: Use best practices like secure token handling and encrypted API credentials for secure operations.
 - **Global Configuration Options**: Manage settings via `.plist` files, Jamf parameters, or a combination of both.
-- **User-Friendly Prompts**: Create SwiftDialog-based interfaces to collect input directly from end users.
+- **User-Friendly Prompts**: Native dialogs collect input directly from end users.
 
 ---
 
@@ -38,8 +38,17 @@ _The RCC toolbox is modular and organized into individual tools, each tailored f
 - **[Break Glass Admin](./Break-Glass-Admin)**  
   Manages a secure backdoor admin account for emergency access to user devices.
 
+- **[Change Static Group Membership](./Change-Static-Group-Membership)**  
+  Adds or removes the Mac it runs on from a Jamf Pro static group, by group name.
+
 - **[Edit User Profile](./Edit-User-Profile)**  
   Allows users to select their building and department, updating this information in Jamf Pro.
+
+- **[Encrypt](./Encrypt)**  
+  Encrypts a value so credentials can live in a policy as ciphertext instead of clear text.
+
+- **[Fetch Database](./Fetch-Database)**  
+  Reads a stored value back out, for use inside a script.
 
 - **[FileVault Token Revoker](./FileVault-Token-Revoker)**  
   Removes FileVault secure tokens from specified user accounts to manage encryption access.
@@ -49,6 +58,9 @@ _The RCC toolbox is modular and organized into individual tools, each tailored f
 
 - **[List All FileVault Enabled Users](./List-All-FileVault-Enabled-Users)**  
   Displays all user accounts on a macOS device that have FileVault enabled for compliance monitoring.
+
+- **[Network Migration](./Network-Migration)**  
+  Moves a Mac between two 802.1x configuration profiles without anyone touching the device.
 
 - **[Rapid Response](./Rapid-Response)**  
   Runs scripts as soon as a config profile deploys—no waiting around for a Jamf check-in.
@@ -65,6 +77,15 @@ _The RCC toolbox is modular and organized into individual tools, each tailored f
 - **[Self Service Email](./Self-Service-Email)**  
   Generates pre-filled email templates for users to send via their email client or save as plain text.
 
+- **[Set Time Zone](./Set-Time-Zone)**  
+  Sets the system time zone, the automatic time zone toggle, and the NTP server.
+
+- **[Set User Icon](./Set-User-Icon)**  
+  Sets a user account's picture.
+
+- **[Super](./Super)**  
+  Runs the SUPER macOS update tool with encrypted credentials instead of a plaintext password.
+
 - **[Temporary Admin](./Temporary-Admin)**  
   Grants users temporary administrative rights while maintaining security controls.
 
@@ -76,6 +97,9 @@ _The RCC toolbox is modular and organized into individual tools, each tailored f
 
 - **[User Privilege Management](./User-Privilege-Management)**  
   Controls user privileges by promoting or demoting user accounts between standard and admin roles.
+
+- **[Warning Timer](./Warning-Timer)**  
+  Shows a countdown dialog and blocks until it finishes, so a disruptive action is always warned about first.
 
 ---
 

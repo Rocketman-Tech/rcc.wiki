@@ -3,6 +3,7 @@ The **Upload Jamf Logs** tool supports **multiple upload destinations** for spec
 - **Amazon Web Services (AWS S3)** (default, if `--uploadDestination` is omitted)
 - **Google Cloud Storage (GCS)**
 - **Microsoft SharePoint**
+- **Cloudflare R2**
 
 The tool handles multiple files or directories by automatically compressing them into a single zip file before upload if needed. It also enforces file size limits to prevent oversized uploads.
 
@@ -29,7 +30,7 @@ rocketman UploadJamfLogs \
   --credentialsPlistPath "/path/to/my/credentials-s3.plist" \
   --filePaths /var/log/jamf.log /var/log/rocketman.log \
   --uploadName "logs" \
-  --maxFileSize 50000 \
+  --maxFileSize 1024 \
   --jamfLogGrabber
 ```
 
@@ -149,6 +150,9 @@ Specifies the target location for uploads. Valid options:
 - `gcs` (Google Cloud Storage)
 - `s3` (AWS S3) - _default if omitted_
 - `sharepoint` (Microsoft SharePoint)
+- `r2` (Cloudflare R2)
+
+> A destination name that is not in this list is not treated as an error: nothing is uploaded and the command still finishes successfully. Check the spelling if a run appears to do nothing.
 
 **Example**:
 ```bash
@@ -156,24 +160,46 @@ rocketman UploadJamfLogs --uploadDestination s3
 ```
 
 #### `--credentialsPlistPath [string]`
-Path to the plist file with specific data and credentials for each type of upload destination.
+Path to the plist file holding the credentials for the chosen destination. Required for `gcs`, `s3` and `sharepoint`. For `r2` it is optional — you can pass the credentials directly on the command line instead (see below).
+
 * gcs (clientEmail, privateKey, bucketName)
 * s3  (clientId, clientSecret, bucketName, region)
 * sharepoint (clientId, clientSecret, bucketName, sharepointSiteUrl)
+* r2  (accessKeyId, secretAccessKey, accountId, bucketName)
+
+Any credential value in the plist may be stored as an encrypted string produced by the [Encrypt](./Encrypt) tool, instead of in clear text.
 
 **Example**:
 ```bash
 rocketman UploadJamfLogs --credentialsPlistPath "/path/to/my/credentials.plist"
 ```
 
+#### `--accessKeyId`, `--secretAccessKey`, `--accountId`, `--bucketName` (Cloudflare R2 only)
+The R2 credentials, passed directly rather than through a plist. **All four must be supplied together.** When they are, they are used and `--credentialsPlistPath` is not needed; if any is missing, the tool falls back to the plist.
+
+Encrypt the secret with the [Encrypt](./Encrypt) tool.
+
+**Example**:
+```bash
+rocketman UploadJamfLogs \
+  --uploadDestination r2 \
+  --accessKeyId "..." \
+  --secretAccessKey "ENC:..." \
+  --accountId "..." \
+  --bucketName "my-bucket"
+```
+
 #### `--uploadName [string]`
-Specifies the name of the zip file that will be created and uploaded. This zip file will contain all files specified by `--filePaths`.
+Name for the zip file that gets created and uploaded, containing everything listed in `--filePaths`. Give it a name **without** an extension — `.zip` is appended for you.
 
 - **Type**: string
+- **Default**: `upload-files`
 - **Example**:
   ```bash
-  rocketman UploadJamfLogs --uploadName "log_backup.zip"
+  rocketman UploadJamfLogs --uploadName "log_backup"
   ```
+
+> Uploads to Cloudflare R2 ignore this name. R2 objects are stored as `<device serial number>/<timestamp>.zip`, so uploads from a fleet sort themselves by device.
 
 ### Optional Parameters
 
@@ -188,13 +214,13 @@ A list of file or directory paths to be uploaded. If multiple files or directori
   ```
 
 #### `--maxFileSize [integer]`
-Defines the maximum allowable file size for the upload in kilobytes (KB). If the generated zip file exceeds this size, the upload will be aborted with an error message.
+Defines the maximum allowable file size for the upload in megabytes (MB). If the generated zip file exceeds this size, the upload will be aborted with an error message.
 
 - **Type**: integer
-- **Default**: 50000 (approximately 50 MB)
+- **Default**: 1024 (1 GB)
 - **Example**:
   ```bash
-  rocketman UploadJamfLogs --maxFileSize 50000
+  rocketman UploadJamfLogs --maxFileSize 1024
   ```
 
 #### `--domain [string]`
@@ -208,6 +234,9 @@ Specifies the domain for local or managed preference settings in plist files. Us
   ```
 
 #### `--jamfLogGrabber`
+
+> Also collects a **sysdiagnose** and protected diagnostics. That takes several minutes and produces a large bundle — size your `--maxFileSize` accordingly.
+
 Execute jamf log grabber script to automatic get all jamf important file to zip.
 
 - **Type**: flag
@@ -216,20 +245,11 @@ Execute jamf log grabber script to automatic get all jamf important file to zip.
   rocketman UploadJamfLogs --jamfLogGrabber
   ```
 
-#### `--simulate`
-Runs the command in simulation mode, which processes files and checks parameters but does not upload any files.
-
-- **Type**: flag
-- **Example**:
-  ```bash
-  rocketman UploadJamfLogs --simulate
-  ```
-
 ## JSON Scheme
 
 ```json
 {
-  "title": "Upload Jamf Logs (tech.rocketman.uploadjamflogs)",
+  "title": "Upload Jamf Logs (tech.rocketman.uploadJamfLogs)",
   "description": "Commands to upload logs to jamf.",
   "properties": {
     "credentialsPlistPath": {
@@ -256,7 +276,7 @@ Runs the command in simulation mode, which processes files and checks parameters
     },
     "maxFileSize": {
       "title": "Max File Size",
-      "description": "Defines the maximum allowable file size for the upload in kilobytes (KB)",
+      "description": "Defines the maximum allowable file size for the upload in megabytes (MB)",
       "property_order": 4,
       "type": "integer"
     }

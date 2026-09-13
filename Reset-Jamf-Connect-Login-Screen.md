@@ -43,18 +43,30 @@ Defines a list of usernames that are exempt from triggering the reset. If the cu
   rocketman ResetJamfConnectLoginScreen --exceptions jamfsupport mfe test admin
   ```
 
-#### `--simulate`
-Runs the tool in simulation mode, displaying the actions that would be performed without applying any changes. This is useful for testing or validating commands without affecting the system state.
-
-- **Type**: flag
-- **Default**: Disabled
-- **Example**:
-  ```bash
-  rocketman ResetJamfConnectLoginScreen --simulate
-  ```
-
 ## Important Notes
 
 - **User Check**: This tool performs a safety check to ensure it only runs if a user is logged in. If no user is logged in, the tool exits with an error.
-- **Exemption Criteria**: If the currently logged-in user is an exempted user or has a user ID less than 500, the reset does not occur.
+- **Exemption Criteria**: If the currently logged-in user is an exempted user or has a user ID of 500 or lower, the reset does not occur.
+- **An exempted Mac reports a failed policy.** Skipping is signalled with a non-zero exit, so a Jamf policy scoped across a mixed fleet shows failures for the machines that were deliberately left alone. Read the reason in `/var/log/tech.rocketman.rcc.log` before treating one as a problem.
 - **Command Requirement**: The tool uses the command `/usr/local/bin/authchanger -reset` to remove Jamf Connect and revert to the macOS login screen.
+
+## JSON Scheme
+
+```json
+{
+  "title": "Reset Jamf Connect Login Screen (tech.rocketman.resetJamfConnectLoginScreen)",
+  "description": "Reverts the login window from Jamf Connect back to the native macOS login, unless the logged-in user is exempted.",
+  "properties": {
+    "exceptions": {
+      "title": "Exceptions",
+      "description": "Usernames that must never trigger the reset. Matched exactly, and case-sensitively, against the logged-in user.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "title": "Username"
+      },
+      "property_order": 1
+    }
+  }
+}
+```

@@ -21,7 +21,6 @@ Accompanying configuration profile:
     <string>john_doe</string>
   </dict>
 </plist>
-```
 
 ## Command Options
 
@@ -69,16 +68,6 @@ Lists one or more usernames to exclude from the action, helping prevent inadvert
   UserPrivilegeManagement --action demote --excludes backdoor_admin service_account
   ```
 
-#### `--simulate`
-Runs the tool in simulation mode, allowing you to preview the changes without applying them. This can help verify the impact of commands before execution.
-
-- **Type**: boolean flag
-- **Default**: Disabled
-- **Example**:
-  ```bash
-  UserPrivilegeManagement --action demote --simulate
-  ```
-
 ## Examples
 
 ### Demote the currently logged-in user to a standard user
@@ -102,15 +91,53 @@ This example demotes the currently logged-in user but excludes the `backdoor_adm
 UserPrivilegeManagement --action demote --excludes backdoor_admin special_account
 ```
 
-### Preview changes in simulation mode
-Use the `--simulate` option to check the potential effects of a demotion action without actually applying any changes.
-
-```bash
-UserPrivilegeManagement --action demote --simulate
-```
-
 ## Important Notes
 
 - If the `--username` flag is omitted, the tool will act on the currently logged-in user.
 - Use the `--excludes` option cautiously to prevent unintended demotion or promotion of critical accounts.
-- The `--simulate` flag is highly recommended when testing configurations, as it allows you to preview changes safely before committing them.
+
+## Behaviour worth knowing
+
+- **An excluded user is a deliberate no-op, and reports success.** `--excludes` skips the account and exits 0, so a Jamf policy shows success rather than a failure. The reason is written to `/var/log/tech.rocketman.rcc.log`.
+- **Promoting someone who is already an admin, or demoting someone who is not, does nothing and also reports success.** Neither case is treated as an error.
+- **The change is verified before the tool exits.** After adjusting the group it re-checks membership for a few seconds; if the change has not taken effect it exits non-zero. On a Mac where directory services are slow to update, that surfaces as a failed policy even though the change eventually lands.
+- **Demoting a user who is currently logged in does not end their session.** They keep their existing admin rights in that session until they log out and back in — standard macOS behaviour.
+
+## JSON Scheme
+
+```json
+{
+  "title": "User Privilege Management (tech.rocketman.userprivilegemanagement)",
+  "description": "Promotes or demotes a local user account between standard and administrator.",
+  "properties": {
+    "action": {
+      "title": "Action",
+      "description": "Whether to promote the account to administrator or demote it to standard.",
+      "type": "string",
+      "enum": [
+        "promote",
+        "demote"
+      ],
+      "property_order": 1
+    },
+    "username": {
+      "title": "Username",
+      "description": "Account to act on. When omitted, the currently logged-in user is used.",
+      "type": "string",
+      "property_order": 2
+    },
+    "excludes": {
+      "title": "Excluded Users",
+      "description": "Accounts that must never be promoted or demoted. An excluded account is skipped and the run still reports success.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "title": "Username"
+      },
+      "property_order": 3
+    }
+  },
+  "required": [
+    "action"
+  ]
+}
